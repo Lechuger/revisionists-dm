@@ -100,6 +100,7 @@ aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid va
 .brand h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em}
 .badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
 .badge.dm{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.pagepick{display:flex;flex-direction:column;gap:4px}.pagepick label{font-size:12px;font-weight:600;color:var(--muted)}
 .pages{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 8px;font-size:14px;cursor:pointer}
 .sbox{position:relative}
 .sbox input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 64px 0 34px;background:var(--bg);font-size:15px}
@@ -181,10 +182,10 @@ section>h2:hover .lk{opacity:1}
 <div class="app">
 <aside>
   <div class="brand"><h1>Adventure guide</h1><span class="badge dm">DM only</span></div>
-  <select class="pages noprint" aria-label="Go to page" onchange="location.href=this.value"><option value="Player%20Guide.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="index.html">DM guide</option><option value="Campaign%20Bible.html">Campaign bible</option><option value="03%20Story%20and%20secrets.html">Story and secrets</option><option value="11%20NPC%20roster.html">NPC roster</option><option value="12%20Adventure%20guide.html" selected>Adventure guide</option><option value="13%20Bestiary.html">Bestiary</option><option value="14%20Maps%20tables%20and%20handouts.html">Maps and handouts</option><option value="Character%20Sheet.html">Character sheet</option></select>
+  <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="Player%20Guide.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="index.html">DM guide</option><option value="Campaign%20Bible.html">Campaign bible</option><option value="03%20Story%20and%20secrets.html">Story and secrets</option><option value="11%20NPC%20roster.html">NPC roster</option><option value="12%20Adventure%20guide.html" selected>Adventure guide</option><option value="13%20Bestiary.html">Bestiary</option><option value="14%20Maps%20tables%20and%20handouts.html">Maps and handouts</option><option value="Character%20Sheet.html">Character sheet</option></select></div>
   <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
   <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
-  <nav id="nav"><div class="grp"><a href="#session-0"><span>Session 0</span><span class="n"></span></a></div><div class="grp"><a href="#act-1-stranded"><span>Act 1: Stranded</span><span class="n"></span></a><div class="subs"><a href="#act-1-stranded-session-1-the-raid-and-the-fall">Session 1: The Raid and the Fall</a><a href="#act-1-stranded-session-2-nobody-from-nowhere">Session 2: Nobody from Nowhere</a><a href="#act-1-stranded-session-3-the-clockmaker">Session 3: The Clockmaker</a><a href="#act-1-stranded-session-4-the-second-page">Session 4: The Second Page</a></div></div><div class="grp"><a href="#act-2-the-startup"><span>Act 2: The Startup</span><span class="n"></span></a><div class="subs"><a href="#act-2-the-startup-session-5-inside-ennis-amp-corr">Session 5: Inside Ennis &amp;amp; Corr</a><a href="#act-2-the-startup-session-6-the-blackout-job-august-14">Session 6: The Blackout Job (August 14)</a><a href="#act-2-the-startup-session-7-thorne-s-gala-september-5">Session 7: Thorne&#x27;s Gala (September 5)</a><a href="#act-2-the-startup-session-8-the-loop-september-23">Session 8: The Loop (September 23)</a><a href="#act-2-the-startup-session-9-mass-effect-arrives-october-10">Session 9: Mass Effect Arrives (October 10)</a><a href="#act-2-the-startup-session-10-the-curator-s-notes">Session 10: The Curator&#x27;s Notes</a></div></div><div class="grp"><a href="#act-3-the-edit-and-the-endings"><span>Act 3: The Edit, and the endings</span><span class="n"></span></a><div class="subs"><a href="#act-3-the-edit-and-the-endings-session-11-first-jump">Session 11: First Jump</a><a href="#act-3-the-edit-and-the-endings-session-12-october-31">Session 12: October 31</a><a href="#act-3-the-edit-and-the-endings-session-13-fracture">Session 13: Fracture</a><a href="#act-3-the-edit-and-the-endings-session-14-the-editor">Session 14: The Editor</a><a href="#act-3-the-edit-and-the-endings-session-15-revision">Session 15: Revision</a></div></div></nav>
+  <nav id="nav"><div class="grp"><a href="#session-0"><span>Session 0</span><span class="n"></span></a></div><div class="grp"><a href="#act-1-stranded"><span>Act 1: Stranded</span><span class="n"></span></a><div class="subs"><a href="#act-1-stranded-session-1-the-raid-and-the-fall">Session 1: The Raid and the Fall</a><a href="#act-1-stranded-session-2-nobody-from-nowhere">Session 2: Nobody from Nowhere</a><a href="#act-1-stranded-session-3-the-clockmaker">Session 3: The Clockmaker</a><a href="#act-1-stranded-session-4-the-second-page">Session 4: The Second Page</a></div></div><div class="grp"><a href="#side-quests-for-act-1"><span>Side quests for Act 1</span><span class="n"></span></a><div class="subs"><a href="#side-quests-for-act-1-the-swindle-homage-to-swindle-2013">The Swindle (homage to Swindle, 2013)</a><a href="#side-quests-for-act-1-best-player-homage-to-best-player-2011">Best Player (homage to Best Player, 2011)</a></div></div><div class="grp"><a href="#act-2-the-startup"><span>Act 2: The Startup</span><span class="n"></span></a><div class="subs"><a href="#act-2-the-startup-session-5-inside-ennis-amp-corr">Session 5: Inside Ennis &amp;amp; Corr</a><a href="#act-2-the-startup-session-6-the-blackout-job-august-14">Session 6: The Blackout Job (August 14)</a><a href="#act-2-the-startup-session-7-thorne-s-gala-september-5">Session 7: Thorne&#x27;s Gala (September 5)</a><a href="#act-2-the-startup-session-8-the-loop-september-23">Session 8: The Loop (September 23)</a><a href="#act-2-the-startup-session-9-mass-effect-arrives-october-10">Session 9: Mass Effect Arrives (October 10)</a><a href="#act-2-the-startup-session-10-the-curator-s-notes">Session 10: The Curator&#x27;s Notes</a></div></div><div class="grp"><a href="#act-3-the-edit-and-the-endings"><span>Act 3: The Edit, and the endings</span><span class="n"></span></a><div class="subs"><a href="#act-3-the-edit-and-the-endings-session-11-first-jump">Session 11: First Jump</a><a href="#act-3-the-edit-and-the-endings-session-12-october-31">Session 12: October 31</a><a href="#act-3-the-edit-and-the-endings-session-13-fracture">Session 13: Fracture</a><a href="#act-3-the-edit-and-the-endings-session-14-the-editor">Session 14: The Editor</a><a href="#act-3-the-edit-and-the-endings-session-15-revision">Session 15: Revision</a></div></div></nav>
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
@@ -230,7 +231,98 @@ section>h2:hover .lk{opacity:1}
 <li><strong>Ambush.</strong> Drake IceMan attacks and demands the Orb. If the party spares him, his redemption arc begins.</li>
 <li><strong>The first Stitcher sighting:</strong> the party spots a man who seems to be in two places at once.</li>
 <li><strong>The party reaches level 5,</strong> and Tier 2 unlocks for any powers that have awakened.</li>
-</ul></div></section><section id="act-2-the-startup"><h2><span class="num">03</span>Act 2: The Startup<a class="lk noprint" href="#act-2-the-startup" aria-label="Link to this section">#</a></h2><div class="body"><p>Act 2 covers sessions 5 to 10 and takes the party from level 5 to 9. They get inside Ennis &amp; Corr, rebuild the Inkwell and discover that the Continuity Office is already in 2003.</p>
+</ul></div></section><section id="side-quests-for-act-1"><h2><span class="num">03</span>Side quests for Act 1<a class="lk noprint" href="#side-quests-for-act-1" aria-label="Link to this section">#</a></h2><div class="body"><p>These two side quests fit anywhere between sessions 2 and 4, while the party is still broke, new to 2003 and looking for money and allies. Each runs in a single session at level 3 or 4, pays into the Mission Fund, and leaves the party with a useful contact. Both are homages to Nickelodeon TV movies: play up the reference as much or as little as your table enjoys.</p>
+<h3 id="side-quests-for-act-1-the-swindle-homage-to-swindle-2013">The Swindle (homage to <em>Swindle</em>, 2013)</h3>
+<p><strong>The pitch.</strong> A 13-year-old fixer named Griff Bingham found a rare 1914 Babe Ruth baseball card in an attic. He took it to Wendell Pallomar, the friendly owner of Pallomar's Collectibles on Old Harbor's antique row, who told him it was a worthless reprint and bought it for $120. A week later Griff saw the same card listed for a private auction worth hundreds of thousands of dollars. The police won't help a kid with no receipt, so Griff is putting together a crew to steal it back, and he's heard the party can do things nobody else can.</p>
+<p><strong>How the party gets involved.</strong> Griff approaches them at the Byte Me Cyber Café, or anywhere they've been seen doing something strange. He's polite, organized and owed favors by half the kids in Halden Bay. He offers the party 10% of the auction price if they help, which comes to about $15,000 for the Mission Fund once the card sells. A 2003 local character in the party might already know Griff as the kid who fixes everyone's problems.</p>
+<p><strong>Griff's crew.</strong> Each kid has one skill the plan needs. Let the players lead, with the kids as eager, slightly chaotic help.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kid</th>
+<th>What they bring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Griff Bingham</td>
+<td>The plan, the blueprints and a binder full of favors</td>
+</tr>
+<tr>
+<td>Mel Dukakis</td>
+<td>A quiet computer whiz who can get into Pallomar's dial-up security system, if someone keeps watch</td>
+</tr>
+<tr>
+<td>Savannah Drysdale</td>
+<td>Has a way with animals, which matters because of the dog</td>
+</tr>
+<tr>
+<td>Darren Vader</td>
+<td>The school bully, who only joins because he wants a cut; he might sell the plan to Pallomar</td>
+</tr>
+<tr>
+<td>Ben Slovak</td>
+<td>Small enough to fit through an air vent</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The target.</strong> Pallomar keeps the card in a wall safe in the back office of his shop until the auction on Saturday. The shop has a 2003 alarm system (motion sensors and a VHS security camera), a reinforced back door, and a huge guard dog named Lex who sleeps in the office at night.</p>
+<p><strong>Running the heist.</strong> Use the heist rules from the Money, heists and downtime page, with these specifics:</p>
+<ul>
+<li><strong>Recon.</strong> Casing the shop, chatting up Pallomar as fake collectors, or having Mel peek at his alarm company records each add 1 Prep. A good Insight check (DC 13) during a visit reveals that Pallomar is nervous: someone else wants the card too.</li>
+<li><strong>The dog.</strong> Lex can be calmed with Animal Handling (DC 14, or DC 10 with Savannah's help and a bag of dog treats), put to sleep, distracted, or outrun. If the party hurts Lex, Griff's crew is horrified and the reward drops by half.</li>
+<li><strong>The alarm.</strong> Bypassing it is an Int + electronics tools check (DC 15), or three stages of hacking through the shop's dial-up line. A 20XX-born hacker has advantage, because the system is decades old to them.</li>
+<li><strong>The safe.</strong> Cracking it takes a DC 15 Dex check with thieves' tools, or the right combination, which Pallomar wrote on a sticky note under his desk drawer (Investigation DC 12).</li>
+<li><strong>The twist.</strong> The card isn't in the safe. The safe holds a convincing fake, and the real card is hidden inside the office wall, behind a framed photo of Pallomar shaking hands with a famous ballplayer. A character who searches the room (Investigation DC 15) notices the frame is slightly crooked, or notices the fresh plaster dust on the floor.</li>
+</ul>
+<p><strong>Complications.</strong> When the heist stalls or a roll fails, use the heist complication table or one of these:</p>
+<ol>
+<li>Darren tipped off Pallomar, who is waiting in the shop with a flashlight and a baseball bat.</li>
+<li>Vinnie Castellano's men arrive to collect the card for their boss's buyer, at exactly the wrong moment.</li>
+<li>A patrol car slows down outside, and someone has to give the officer a reason to keep driving (Deception DC 13).</li>
+<li>Lex wakes up.</li>
+</ol>
+<p><strong>Rewards.</strong> If the card goes back to Griff, the auction pays the party about $15,000 into the Mission Fund two weeks later. More usefully, Griff becomes a contact: once per session his network of kids can watch a building, follow someone or find a rumor, no roll needed. Robbing a crook adds only 1 Heat, since Pallomar can't report a card he stole.</p>
+<p><strong>Ties to the main plot.</strong> Pallomar is one of Vinnie Castellano's fences, so the job gives the party a way to learn how Vinnie moves goods for Gordon Thorne. If you want a time-travel touch, a 20XX character recognizes the card: it hangs in an E-Corp executive's office in the future, which means someone in the original timeline got it away from Griff for good.</p>
+<h3 id="side-quests-for-act-1-best-player-homage-to-best-player-2011">Best Player (homage to <em>Best Player</em>, 2011)</h3>
+<p><strong>The pitch.</strong> Quentin "Q" Jameson is a thirty-something baggage handler at Halden Bay's airport who still lives in his parents' basement. Online, he's a legend: the undefeated champion of <em>Event Horizon</em>, a new multiplayer space shooter. His parents are selling the house, and Q has one plan to avoid moving with them: win the <em>Event Horizon</em> Invitational, a live tournament at the Byte Me Cyber Café with a $25,000 grand prize. The problem is that a new player called Prodigy has been beating him online for weeks, and Q has no idea who Prodigy is.</p>
+<p><strong>How the party gets involved.</strong> Q hears there's a group of strangers in town who know computers better than anyone, and he wants to hire them to find out who Prodigy is, train him, or help him win any way they can. He offers half his prize money. Alternatively, a party member with gaming experience can enter the tournament themselves, which turns Q into a rival instead of a client.</p>
+<p><strong>Who Prodigy really is.</strong> Prodigy is Tina Sanders, a 14-year-old girl from University Heights who plays from her bedroom. She's brilliant, sarcastic and lonely, and her mom thinks she's doing homework. She's entering to win the prize for her family, who are struggling with medical bills. Finding her takes a little investigation: a DC 13 Technology check to trace her login to a neighborhood, then a visit to the local schools or the Byte Me's regulars.</p>
+<p><strong>Running the tournament.</strong> The tournament runs in three rounds, each a contest between the competitors. A round is won by the best of three rolls, using Int or Dex plus a gaming set (players who are proficient with Technology can use that instead). Let the players describe their tactics, and give advantage for clever ideas, scouting an opponent's habits beforehand, or good teamwork in the doubles round.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Format</th>
+<th>Who you face</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qualifier</td>
+<td>Free-for-all against eight players</td>
+<td>Local regulars; a DC 12 check is enough to advance</td>
+</tr>
+<tr>
+<td>Semifinal</td>
+<td>Two-on-two</td>
+<td>A pair of cocky college students who cheat by using a wallhack</td>
+</tr>
+<tr>
+<td>Final</td>
+<td>One-on-one in front of a crowd</td>
+<td>Prodigy, with a +6 bonus to her rolls</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Choices that matter.</strong></p>
+<ul>
+<li><strong>Cheating.</strong> A hacker in the party can tamper with the café's network to help Q win (three hacking stages at DC 15). It works, but if Trace reaches 3 the cheat is exposed in front of everyone, Q is disqualified and Heat goes up by 1.</li>
+<li><strong>Q's real problem.</strong> Q is great online but falls apart in person. Every time he has to talk to someone face to face, he freezes. A character who coaches him, earns his trust or helps him talk to Tina honestly can give him advantage in the final.</li>
+<li><strong>The fair ending.</strong> If the party learns why Tina is playing, they may want Q to lose, or to split the prize. The best version of this quest ends with Q and Tina teaming up, and Q getting a job as her coach.</li>
+</ul>
+<p><strong>Rewards.</strong> If Q wins, the party gets $12,500 for the Mission Fund. If Q and Tina team up instead, the party gets $5,000, and Tina becomes a contact: she's the best young hacker in 2003 Halden Bay, and she can help with any Technology check once per session. Either way, Q works baggage at the airport and can quietly move almost anything through it, once.</p>
+<p><strong>Ties to the main plot.</strong> The tournament is sponsored by Ennis &amp; Corr, which is quietly testing an early version of Harvest on the café's machines to record every player's habits. A character who looks at the game client's code (Technology DC 15) finds the hidden tracking, an early clue to what Harvest really does. A 20XX character may also recognize <em>Event Horizon</em>: in their time, E-Corp owns it, and it's the most popular game on E-Stream.</p></div></section><section id="act-2-the-startup"><h2><span class="num">04</span>Act 2: The Startup<a class="lk noprint" href="#act-2-the-startup" aria-label="Link to this section">#</a></h2><div class="body"><p>Act 2 covers sessions 5 to 10 and takes the party from level 5 to 9. They get inside Ennis &amp; Corr, rebuild the Inkwell and discover that the Continuity Office is already in 2003.</p>
 <h3 id="act-2-the-startup-session-5-inside-ennis-amp-corr">Session 5: Inside Ennis &amp; Corr</h3>
 <p>The party can get jobs there, pose as investors or break in at night using the infiltration rules. They meet Marcus, Delia and young Tom, and this is the time to drop hints that Tom is the Curator: the humming, the way he says "my dear," the tea. It's also their first look at Harvest's code, which records everything.</p>
 <h3 id="act-2-the-startup-session-6-the-blackout-job-august-14">Session 6: The Blackout Job (August 14)</h3>
@@ -242,7 +334,7 @@ section>h2:hover .lk{opacity:1}
 <h3 id="act-2-the-startup-session-9-mass-effect-arrives-october-10">Session 9: Mass Effect Arrives (October 10)</h3>
 <p>Inspector Mass Effect arrives with a Goon squad and a Continuity pod, leading to a set-piece fight in a parking garage. The pod can serve as the Anchor, the Inkwell component that tells it where "home" is so jumps can return. Drake has to choose a side.</p>
 <h3 id="act-2-the-startup-session-10-the-curator-s-notes">Session 10: The Curator's Notes</h3>
-<p>In the pod's logs, the party finds the Curator's selection criteria: "Minimal historical weight. Acceptable losses." Give the players a moment to sit with it. Then the Inkwell's last component clicks into place, and with the Nib, ink reservoir, power core, navigation lattice and Anchor all installed, the time machine works. <strong>The party reaches level 9.</strong></p></div></section><section id="act-3-the-edit-and-the-endings"><h2><span class="num">04</span>Act 3: The Edit, and the endings<a class="lk noprint" href="#act-3-the-edit-and-the-endings" aria-label="Link to this section">#</a></h2><div class="body"><p>Act 3 covers sessions 11 to 15 and takes the party from level 9 to 12. They travel in time, face October 31 and decide what future to write.</p>
+<p>In the pod's logs, the party finds the Curator's selection criteria: "Minimal historical weight. Acceptable losses." Give the players a moment to sit with it. Then the Inkwell's last component clicks into place, and with the Nib, ink reservoir, power core, navigation lattice and Anchor all installed, the time machine works. <strong>The party reaches level 9.</strong></p></div></section><section id="act-3-the-edit-and-the-endings"><h2><span class="num">05</span>Act 3: The Edit, and the endings<a class="lk noprint" href="#act-3-the-edit-and-the-endings" aria-label="Link to this section">#</a></h2><div class="body"><p>Act 3 covers sessions 11 to 15 and takes the party from level 9 to 12. They travel in time, face October 31 and decide what future to write.</p>
 <h3 id="act-3-the-edit-and-the-endings-session-11-first-jump">Session 11: First Jump</h3>
 <p>The party tests the Inkwell. They can land in 1972 to watch Wren defect, or in 2008 to see what their changes have done. Either way, they find a future that's worse in a way they didn't expect.</p>
 <h3 id="act-3-the-edit-and-the-endings-session-12-october-31">Session 12: October 31</h3>
@@ -293,7 +385,11 @@ let ticking=false;
 function iosTick(){if(ticking)return;ticking=true;try{if(!hsw){const l=document.createElement('label');l.id='hapticSwitch';l.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';l.setAttribute('aria-hidden','true');const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;
   // the switch's own clicks must never reach the page (they'd close menus or re-trigger haptics)
   ['click','change','input'].forEach(t=>{l.addEventListener(t,e=>e.stopPropagation());i.addEventListener(t,e=>e.stopPropagation())});
-  l.appendChild(i);document.body.appendChild(l);hsw=l}hsw.click()}catch(e){}ticking=false}
+  l.appendChild(i);document.body.appendChild(l);hsw=l}
+  const act=document.activeElement;
+  // never tick while a dropdown or text field is focused: the switch would steal focus and close it (iPhone)
+  if(act&&act.matches&&act.matches('select,input:not([type=checkbox]),textarea')){ticking=false;return}
+  hsw.click();if(act&&act!==document.activeElement&&act.focus)try{act.focus({preventScroll:true})}catch(e){}}catch(e){}ticking=false}
 window.isHapticEvent=e=>!!(e&&e.target&&e.target.closest&&e.target.closest('#hapticSwitch'));
 const HP={tap:[8],select:[12],roll:[6,40,6,40,10],land:[18],crit:[30,60,30,60,60],fail:[90],hurt:[40,30,40],heal:[15,60,15],done:[20,80,20]};
 window.haptic=function(kind){if(st.get('haptics')==='off')return;const p=HP[kind]||HP.tap;
@@ -320,7 +416,7 @@ document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(wrap
   const m=document.querySelector('meta[name=rev-home]');if(m){const h=m.content,here=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
     if(decodeURIComponent(h)!==here&&!(h==='index.html'&&here==='')){const a=wrap.querySelector('#homeBtn');a.href=h;a.hidden=false;a.title=m.dataset.label||'Home';a.querySelector('span').textContent=m.dataset.label||'Home';a.addEventListener('click',()=>haptic('select'))}}
   // light tap on every button and nav link
-  document.addEventListener('click',e=>{if(isHapticEvent(e)||!e.isTrusted)return;const t=e.target.closest('button,.btn,nav a,.tabs a,select,summary,input[type=checkbox]');if(t&&!t.closest('#dice'))haptic('tap')},true);
+  document.addEventListener('click',e=>{if(isHapticEvent(e)||!e.isTrusted)return;const t=e.target.closest('button,.btn,nav a,.tabs a,summary,input[type=checkbox]');if(t&&!t.closest('#dice'))haptic('tap')},true);
   document.addEventListener('change',e=>{if(isHapticEvent(e))return;if(e.target.matches('select'))haptic('select')},true)});
 let mode='norm';
 const $=id=>wrap.querySelector('#'+id);
