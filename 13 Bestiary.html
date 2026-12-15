@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: Bestiary</title>
-<meta name="claude:search" content="Bestiary: a page of The Revisionists, a time-travel tabletop RPG campaign. Stat blocks for every enemy, including the Editor. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="Bestiary: a page of The Revisionists, a time-travel tabletop RPG campaign. Stat blocks for every enemy the party will face, up to and including the Editor. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,8 +188,8 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Bestiary</h2><p>Stat blocks for every enemy, including the Editor.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="2003-opponents"><h2><span class="num">01</span>2003 opponents<a class="lk noprint" href="#2003-opponents" aria-label="Link to this section">#</a></h2><div class="body"><p>Six stat blocks cover everyone the party fights in 2003. Attack bonuses include proficiency; damage includes the modifier. Most 2003 opponents flee or surrender at half HP.</p>
+  <div class="intro"><h2>The Revisionists: Bestiary</h2><p>Stat blocks for every enemy the party will face, up to and including the Editor.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="2003-opponents"><h2><span class="num">01</span>2003 opponents<a class="lk noprint" href="#2003-opponents" aria-label="Link to this section">#</a></h2><div class="body"><p>Six stat blocks cover everyone the party fights in 2003. Attack bonuses already include proficiency, and damage already includes the modifier. Most 2003 opponents will run or surrender once they're down to half HP.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -256,10 +268,10 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="2003-opponents-named-variants">Named variants</h3>
 <ul>
-<li><strong>Lt. Ray Colombo:</strong> patrol officer with 45 HP, +6 Insight and Investigation, and a .357 (2d8+2).</li>
-<li><strong>Agent Kay Prentiss:</strong> task force agent with 60 HP and a dart gun of sedatives (Con DC 14 or unconscious for 1 minute; powered targets have disadvantage).</li>
-<li><strong>Vinnie Castellano:</strong> never fights. Four mob enforcers are in the Sorrento Club at any time.</li>
-</ul></div></section><section id="e-corp-forces"><h2><span class="num">02</span>E-Corp forces<a class="lk noprint" href="#e-corp-forces" aria-label="Link to this section">#</a></h2><div class="body"><p>E-Corp troops outgun anything in 2003. Throw Goon minions in groups of four and keep the named enemies rare.</p>
+<li><strong>Lt. Ray Colombo:</strong> use the patrol officer stats with 45 HP, +6 to Insight and Investigation, and a .357 revolver that deals 2d8+2.</li>
+<li><strong>Agent Kay Prentiss:</strong> use the task force agent stats with 60 HP. She carries a dart gun loaded with sedatives: a target must pass a DC 14 Con save or fall unconscious for 1 minute, and powered targets make the save with disadvantage.</li>
+<li><strong>Vinnie Castellano</strong> never fights himself. There are always four mob enforcers at the Sorrento Club to do it for him.</li>
+</ul></div></section><section id="e-corp-forces"><h2><span class="num">02</span>E-Corp forces<a class="lk noprint" href="#e-corp-forces" aria-label="Link to this section">#</a></h2><div class="body"><p>E-Corp's troops outgun anything that exists in 2003. Send Goon minions in groups of four, and keep the named enemies rare so they feel dangerous.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -356,7 +368,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>If you use the twist that Mass Effect is a speedster (see <em>Story and secrets</em>), her countdown is Time Dilation: on "three" she takes two turns in a row instead.</p></div></section><section id="anomalies-and-the-final-boss"><h2><span class="num">03</span>Anomalies and the final boss<a class="lk noprint" href="#anomalies-and-the-final-boss" aria-label="Link to this section">#</a></h2><div class="body"><p>Anomalies are half creature, half broken physics. Each has an era trick that makes it fall apart, so reward players who figure it out.</p>
+<p>If you use the twist where Mass Effect is a speedster (see the Story and secrets page), her countdown becomes Time Dilation: when she reaches "three," she takes two turns in a row.</p></div></section><section id="anomalies-and-the-final-boss"><h2><span class="num">03</span>Anomalies and the final boss<a class="lk noprint" href="#anomalies-and-the-final-boss" aria-label="Link to this section">#</a></h2><div class="body"><p>Anomalies are half creature and half broken physics. Each one has an era-based weakness that makes it fall apart, so reward players who work it out.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -424,14 +436,14 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="anomalies-and-the-final-boss-the-editor-cr-12">The Editor (CR 12)</h3>
-<p>AC 18, 220 HP, speed 30, blink 60. Saves: Int +9, Wis +8, Cha +9.</p>
+<p>The Editor has AC 18, 220 HP, a speed of 30 ft and can blink 60 ft. Saving throws: Int +9, Wis +8, Cha +9.</p>
 <ul>
-<li><strong>Multiattack:</strong> three red-ink lances, +10 to hit, 120 ft, 3d10 necrotic each.</li>
-<li><strong>Redaction (recharge 5–6):</strong> one creature makes a Wis save DC 18 or is erased for a round; it reappears on its next turn having lost its action.</li>
-<li><strong>Legendary actions (3 per round):</strong> move 30 ft; force one reroll of any roll; or summon two Goon minions from another year.</li>
-<li><strong>Weakness:</strong> spending the Orb's spark on the Editor removes their legendary actions for the fight.</li>
-<li><strong>Lair, the Ink Room:</strong> on initiative 20 the room changes era. Roll a d3: forest (heavily obscured), glass (all ranged attacks have advantage), fire (2d6 fire to everyone not behind cover).</li>
-<li><strong>Twist variants:</strong> if the Editor is a speedster, replace blink with Time Dilation once per round as a legendary action (costs 3). If the Editor is two people fused, at half HP they split into two CR 9 creatures with 110 HP each.</li>
+<li><strong>Multiattack:</strong> the Editor throws three lances of red ink, each +10 to hit with a range of 120 ft, dealing 3d10 necrotic damage.</li>
+<li><strong>Redaction (recharge 5–6):</strong> one creature must pass a DC 18 Wis save or be erased from existence for a round. It reappears on its next turn, having lost its action.</li>
+<li><strong>Legendary actions (3 per round):</strong> the Editor can move 30 ft, force any one roll to be rerolled, or summon two Goon minions from another year.</li>
+<li><strong>Weakness:</strong> if the party spends the Orb's spark on the Editor, the Editor loses their legendary actions for the rest of the fight.</li>
+<li><strong>Lair, the Ink Room:</strong> on initiative count 20 each round, the room shifts to another era. Roll a d3: a forest that heavily obscures everything, a glass world where all ranged attacks have advantage, or fire that deals 2d6 fire damage to everyone not behind cover.</li>
+<li><strong>Twist variants:</strong> if the Editor is a speedster, swap the blink for Time Dilation, usable once per round as a legendary action that costs 3 actions. If the Editor is two people fused together, they split into two CR 9 creatures with 110 HP each when they drop to half HP.</li>
 </ul></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
@@ -511,6 +523,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: Adventure guide</title>
-<meta name="claude:search" content="Adventure guide: a page of The Revisionists, a time-travel tabletop RPG campaign. Session-by-session play across three acts. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="Adventure guide: a page of The Revisionists, a time-travel tabletop RPG campaign. How to run each session, act by act, from session 0 to the final scene. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,69 +188,69 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Adventure guide</h2><p>Session-by-session play across three acts.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="session-0"><h2><span class="num">01</span>Session 0<a class="lk noprint" href="#session-0" aria-label="Link to this section">#</a></h2><div class="body"><p>Session 0 builds characters, sets expectations and hands out the dossier. Budget about two hours.</p>
+  <div class="intro"><h2>The Revisionists: Adventure guide</h2><p>How to run each session, act by act, from session 0 to the final scene.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="session-0"><h2><span class="num">01</span>Session 0<a class="lk noprint" href="#session-0" aria-label="Link to this section">#</a></h2><div class="body"><p>Session 0 is for building characters, setting expectations and handing out the dossier. Plan for about two hours.</p>
 <ol>
-<li><strong>Pitch the campaign.</strong> Read the pitch: you were born in 20XX, a world owned by E-Corp; a man called the Curator says you were chosen; tonight you go back in time to kill the future before it starts; tonight, the Goons kick the door in.</li>
-<li><strong>Agree on tone and safety.</strong> Lines and veils, an X-card or equivalent. Flag that the campaign includes gunfire, corporate cruelty and time-related identity questions.</li>
+<li><strong>Pitch the campaign.</strong> Read the pitch aloud: they were born in 20XX, in a world owned by E-Corp. A man called the Curator says they were chosen, and tonight they're going back in time to kill the future before it starts. And tonight, the Goons kick the door in.</li>
+<li><strong>Agree on tone and safety.</strong> Set lines and veils, and use an X-card or something similar. Let everyone know the campaign includes gunfire, corporate cruelty and questions about identity that come with time travel.</li>
 <li><strong>Build characters</strong> with the player's guide. Each player picks their issued item and fills in the character sheet.</li>
-<li><strong>Ask every player:</strong> what did E-Corp take from you? Write the answers down; they come back in Act 3.</li>
-<li><strong>Connect the party.</strong> Each PC names one other PC they met in the Revisionist cell, and one thing they don't trust about them.</li>
-<li><strong>Hand out the dossier pages.</strong> Each page praises a talent the PC may not have (see the handouts doc).</li>
-<li><strong>Explain the three tracks:</strong> Paradox, Heat and the Mission Fund.</li>
-</ol></div></section><section id="act-1-stranded"><h2><span class="num">02</span>Act 1: Stranded<a class="lk noprint" href="#act-1-stranded" aria-label="Link to this section">#</a></h2><div class="body"><p>Sessions 1 to 4, levels 3 to 5. The party arrives with nothing and must build a life, a fund and a lead on the Inkwell.</p>
+<li><strong>Ask every player what E-Corp took from them.</strong> Write the answers down, because they come back in Act 3.</li>
+<li><strong>Connect the party.</strong> Each player names one other character they met in the Revisionist cell, and one thing they don't trust about them.</li>
+<li><strong>Hand out the dossier pages.</strong> Each page praises a talent the character may not actually have. The handouts are on the Maps, tables and handouts page.</li>
+<li><strong>Explain the three things the party tracks together:</strong> Paradox, Heat and the Mission Fund.</li>
+</ol></div></section><section id="act-1-stranded"><h2><span class="num">02</span>Act 1: Stranded<a class="lk noprint" href="#act-1-stranded" aria-label="Link to this section">#</a></h2><div class="body"><p>Act 1 covers sessions 1 to 4 and takes the party from level 3 to 5. They arrive with nothing and have to build a life, a fund and a lead on the Inkwell.</p>
 <h3 id="act-1-stranded-session-1-the-raid-and-the-fall">Session 1: The Raid and the Fall</h3>
 <ul>
-<li><strong>Open in 20XX</strong> mid-briefing in a concrete safehouse. The Curator talks for two minutes: warm, funny, theatrical. He hands over the Orb and the dossier.</li>
-<li><strong>The breach.</strong> Goons blow the door. Three rounds of combat: 4 Goon minions per PC and 1 Goon Enforcer. Goal: survive, not win.</li>
-<li><strong>The jump.</strong> On round 3 the Curator activates the Orb; a pulse round cracks it. Cut to black. Everyone makes a Con save DC 13; fail = arrive with 1 exhaustion.</li>
-<li><strong>Arrival.</strong> 2:14 a.m., June 13, 2003, the Halden State Conservatory. Strange plants, a buzzing CRT security monitor. A security guard (use 2003 security guard) stumbles in.</li>
-<li><strong>The chimera.</strong> A raptor-coyote bursts from the ferns. Fight or flee. Police arrive in 6 rounds.</li>
-<li><strong>Escape.</strong> Gunfire echoes across campus: Drake IceMan landed too.</li>
-<li><strong>Level</strong> stays at 3. Any Chrono-touched PC's power is dormant (Tier 0); the chimera fight is a good first trigger for a surge.</li>
+<li><strong>Open in 20XX,</strong> in the middle of a briefing in a concrete safehouse. The Curator talks for about two minutes, warm, funny and theatrical, then hands over the Orb and the dossier.</li>
+<li><strong>The breach.</strong> Goons blow the door in. Run three rounds of combat with 4 Goon minions per player character and 1 Goon Enforcer. The goal is to survive, not to win.</li>
+<li><strong>The jump.</strong> On round 3 the Curator activates the Orb, and a pulse round cracks it. Cut to black. Everyone makes a DC 13 Con save, and anyone who fails arrives with 1 level of exhaustion.</li>
+<li><strong>Arrival.</strong> It's 2:14 a.m. on June 13, 2003, in the Halden State Conservatory. There are strange plants everywhere and a CRT security monitor buzzing in the corner. A security guard (use the 2003 security guard stats) stumbles in.</li>
+<li><strong>The chimera.</strong> A raptor-coyote bursts out of the ferns. The party can fight or run, and the police arrive in 6 rounds either way.</li>
+<li><strong>Escape.</strong> As they flee, gunfire echoes across campus: Drake IceMan landed too.</li>
+<li><strong>Level:</strong> the party stays at level 3. Any Chrono-touched character's power is still dormant (Tier 0), and the chimera fight is a good first trigger for a surge.</li>
 </ul>
 <h3 id="act-1-stranded-session-2-nobody-from-nowhere">Session 2: Nobody from Nowhere</h3>
 <ul>
-<li><strong>Survival.</strong> Food, clothes, a place to sleep. Culture checks to understand 2003; slang slips.</li>
-<li><strong>Lt. Colombo</strong> opens a case. If the party left anything behind in the Conservatory, it's in the evidence lockup.</li>
-<li><strong>ARCHIVE</strong> decrypts page 1 of the dossier: fund the mission ($150,000 by October 1) and find the Inkwell.</li>
-<li><strong>First downtime week.</strong> Introduce the Mission Fund sheet and Heat.</li>
+<li><strong>Survival.</strong> The party needs food, clothes and somewhere to sleep. Use Culture checks for understanding 2003, and track their slang slips.</li>
+<li><strong>Lt. Colombo</strong> opens a case. Anything the party left behind in the Conservatory ends up in his evidence lockup.</li>
+<li><strong>ARCHIVE</strong> decrypts page 1 of the dossier, which gives them two goals: raise $150,000 for the mission by October 1, and find the Inkwell.</li>
+<li><strong>The first downtime week.</strong> Introduce the Mission Fund sheet and the Heat track.</li>
 </ul>
 <h3 id="act-1-stranded-session-3-the-clockmaker">Session 3: The Clockmaker</h3>
 <ul>
-<li><strong>The lead.</strong> A 1972 patent for a "chronometric inkwell" filed by P. Ashdown.</li>
-<li><strong>Ashdown Clock Repair.</strong> Wren denies everything, then sets a test: recover her stolen clock from Vinnie Castellano's warehouse without killing anyone.</li>
-<li><strong>The Sorrento Club job.</strong> Social infiltration or a warehouse break-in (mob enforcers).</li>
-<li><strong>Reveal.</strong> The Orb glows near Wren's workshop: it has one spark left. Wren gives them the Nib, the first of the five Inkwell components (the stylus that steers the time machine).</li>
-<li><strong>Level 4.</strong></li>
+<li><strong>The lead.</strong> The party finds a 1972 patent for a "chronometric inkwell," filed by someone named P. Ashdown.</li>
+<li><strong>Ashdown Clock Repair.</strong> Wren denies everything, then sets them a test: get her stolen clock back from Vinnie Castellano's warehouse without killing anyone.</li>
+<li><strong>The Sorrento Club job.</strong> The party can infiltrate socially or break into the warehouse, which is guarded by mob enforcers.</li>
+<li><strong>The reveal.</strong> The Orb starts glowing near Wren's workshop, which shows it has one spark left. Wren then gives them the Nib, the first of the Inkwell's five components and the stylus that steers the time machine.</li>
+<li><strong>The party reaches level 4.</strong></li>
 </ul>
 <h3 id="act-1-stranded-session-4-the-second-page">Session 4: The Second Page</h3>
 <ul>
-<li><strong>ARCHIVE</strong> decrypts page 2: Tom Okafor, Ennis &amp; Corr, October 31.</li>
-<li><strong>Ambush.</strong> Drake IceMan attacks, demanding the Orb. Sparing him starts his arc.</li>
-<li><strong>First Stitcher sighting</strong> (a man in two places at once).</li>
-<li><strong>Level 5:</strong> Tier 2 unlocks for powers that have awakened.</li>
-</ul></div></section><section id="act-2-the-startup"><h2><span class="num">03</span>Act 2: The Startup<a class="lk noprint" href="#act-2-the-startup" aria-label="Link to this section">#</a></h2><div class="body"><p>Sessions 5 to 10, levels 5 to 9. The party gets inside Ennis &amp; Corr, rebuilds the Inkwell, and discovers the Continuity Office is already here.</p>
+<li><strong>ARCHIVE</strong> decrypts page 2 of the dossier, which names Tom Okafor, Ennis &amp; Corr and the date October 31.</li>
+<li><strong>Ambush.</strong> Drake IceMan attacks and demands the Orb. If the party spares him, his redemption arc begins.</li>
+<li><strong>The first Stitcher sighting:</strong> the party spots a man who seems to be in two places at once.</li>
+<li><strong>The party reaches level 5,</strong> and Tier 2 unlocks for any powers that have awakened.</li>
+</ul></div></section><section id="act-2-the-startup"><h2><span class="num">03</span>Act 2: The Startup<a class="lk noprint" href="#act-2-the-startup" aria-label="Link to this section">#</a></h2><div class="body"><p>Act 2 covers sessions 5 to 10 and takes the party from level 5 to 9. They get inside Ennis &amp; Corr, rebuild the Inkwell and discover that the Continuity Office is already in 2003.</p>
 <h3 id="act-2-the-startup-session-5-inside-ennis-amp-corr">Session 5: Inside Ennis &amp; Corr</h3>
-<p>Get jobs, pose as investors, or break in at night (infiltration rules). Meet Marcus, Delia and young Tom; drop the Curator tells (the humming, "my dear," the tea). First look at Harvest's code: it records everything.</p>
+<p>The party can get jobs there, pose as investors or break in at night using the infiltration rules. They meet Marcus, Delia and young Tom, and this is the time to drop hints that Tom is the Curator: the humming, the way he says "my dear," the tea. It's also their first look at Harvest's code, which records everything.</p>
 <h3 id="act-2-the-startup-session-6-the-blackout-job-august-14">Session 6: The Blackout Job (August 14)</h3>
-<p>The city goes dark for 9 hours. Run a heist for money or the power core (the Inkwell component that supplies the energy for a jump) while Stitchers use the dark to hunt the party. Anomalies flare across the city: roll twice on the anomaly table.</p>
+<p>The whole city goes dark for 9 hours. Run a heist for money or for the power core (the Inkwell component that supplies the energy for a jump), while Stitchers use the darkness to hunt the party. Anomalies flare up across the city, so roll twice on the anomaly table.</p>
 <h3 id="act-2-the-startup-session-7-thorne-s-gala-september-5">Session 7: Thorne's Gala (September 5)</h3>
-<p>A black-tie party in Thorne's tower. Social combat, pickpocketing, and the safe with the Continuity relay. April O'Neal is there chasing a tip. Proof that Thorne isn't from 2003.</p>
+<p>A black-tie party in Thorne's tower, full of social combat and pickpocketing, with the safe holding the Continuity relay as the prize. April O'Neal is there chasing a tip. By the end, the party finds proof that Thorne isn't from 2003.</p>
 <h3 id="act-2-the-startup-session-8-the-loop-september-23">Session 8: The Loop (September 23)</h3>
-<p>The party is trapped in a repeating Tuesday. Each loop, a different ally dies. Break it by finding the Stitcher anchoring the loop inside the Kessler Observatory.</p>
+<p>The party is trapped in a Tuesday that keeps repeating, and on each loop a different ally dies. To break it, they have to find the Stitcher anchoring the loop inside the Kessler Observatory.</p>
 <h3 id="act-2-the-startup-session-9-mass-effect-arrives-october-10">Session 9: Mass Effect Arrives (October 10)</h3>
-<p>Inspector Mass Effect lands with a Goon squad and a Continuity pod. Set-piece fight in a parking garage. The pod is a possible Anchor (the Inkwell component that tells it where "home" is, so jumps can return). Drake must choose a side.</p>
+<p>Inspector Mass Effect arrives with a Goon squad and a Continuity pod, leading to a set-piece fight in a parking garage. The pod can serve as the Anchor, the Inkwell component that tells it where "home" is so jumps can return. Drake has to choose a side.</p>
 <h3 id="act-2-the-startup-session-10-the-curator-s-notes">Session 10: The Curator's Notes</h3>
-<p>In the pod's logs: the Curator's selection criteria, "Minimal historical weight. Acceptable losses." Let the players sit with it. Then the Inkwell's last component clicks in: with the Nib, ink reservoir, power core, navigation lattice and Anchor all installed, the time machine works. <strong>Level 9.</strong></p></div></section><section id="act-3-the-edit-and-the-endings"><h2><span class="num">04</span>Act 3: The Edit, and the endings<a class="lk noprint" href="#act-3-the-edit-and-the-endings" aria-label="Link to this section">#</a></h2><div class="body"><p>Sessions 11 to 15, levels 9 to 12. The party travels in time, faces October 31, and decides what future to write.</p>
+<p>In the pod's logs, the party finds the Curator's selection criteria: "Minimal historical weight. Acceptable losses." Give the players a moment to sit with it. Then the Inkwell's last component clicks into place, and with the Nib, ink reservoir, power core, navigation lattice and Anchor all installed, the time machine works. <strong>The party reaches level 9.</strong></p></div></section><section id="act-3-the-edit-and-the-endings"><h2><span class="num">04</span>Act 3: The Edit, and the endings<a class="lk noprint" href="#act-3-the-edit-and-the-endings" aria-label="Link to this section">#</a></h2><div class="body"><p>Act 3 covers sessions 11 to 15 and takes the party from level 9 to 12. They travel in time, face October 31 and decide what future to write.</p>
 <h3 id="act-3-the-edit-and-the-endings-session-11-first-jump">Session 11: First Jump</h3>
-<p>Test the Inkwell. Land in 1972 to see Wren defect, or in 2008 to see what their changes have done. Either way, they meet a future that's worse in a new way.</p>
+<p>The party tests the Inkwell. They can land in 1972 to watch Wren defect, or in 2008 to see what their changes have done. Either way, they find a future that's worse in a way they didn't expect.</p>
 <h3 id="act-3-the-edit-and-the-endings-session-12-october-31">Session 12: October 31</h3>
-<p>Halloween night. Tom meets April at the Courier at 9 p.m. Stitchers come for him in costumes among the trick-or-treaters. The party decides: protect him, let history happen, or take Tom with them. If they save him, reveal the CD-R's label in the Curator's handwriting. <strong>Level 11:</strong> Tier 3 powers unlock.</p>
+<p>It's Halloween night. Tom meets April at the Courier at 9 p.m., and Stitchers in costume come for him among the trick-or-treaters. The party has to decide whether to protect him, let history happen, or take Tom with them. If they save him, reveal that the label on his CD-R is in the Curator's handwriting. <strong>The party reaches level 11,</strong> and Tier 3 powers unlock.</p>
 <h3 id="act-3-the-edit-and-the-endings-session-13-fracture">Session 13: Fracture</h3>
-<p>Paradox spikes to 10. A district slips between 1890, 2003 and 20XX at once. Fight through all three eras to seal it.</p>
+<p>Paradox spikes to 10, and a whole district slips between 1890, 2003 and 20XX at the same time. The party has to fight its way through all three eras to seal the rift.</p>
 <h3 id="act-3-the-edit-and-the-endings-session-14-the-editor">Session 14: The Editor</h3>
-<p>The Ink Room, wherever and whenever the party chooses to strike. Reveal the Editor's identity and run the boss fight.</p>
+<p>The party strikes at the Ink Room, wherever and whenever they choose. Reveal who the Editor really is, and run the final boss fight.</p>
 <h3 id="act-3-the-edit-and-the-endings-session-15-revision">Session 15: Revision</h3>
 <div class="tw"><table>
 <thead>
@@ -266,7 +278,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>Return to the session 0 answers: what E-Corp took from each PC. In the final scene, show what happened to that thing in the new world.</p></div></section></div>
+<p>Go back to what each player said in session 0 about what E-Corp took from their character. In the final scene, show what became of that thing in the new world.</p></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
 </div>
@@ -345,6 +357,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

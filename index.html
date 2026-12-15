@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: DM guide</title>
-<meta name="claude:search" content="The Revisionists: DM guide: a page of The Revisionists, a time-travel tabletop RPG campaign. The full truth: secrets, twists, the timeline and every reveal. Spoilers throughout. Keep this away from players. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="The Revisionists: DM guide: a page of The Revisionists, a time-travel tabletop RPG campaign. Everything the players must not see: the secret story, every twist, the true timeline and when each reveal happens. Spoilers throughout, so keep this away from players. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,8 +188,8 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: DM guide</h2><p>The full truth: secrets, twists, the timeline and every reveal. Spoilers throughout. Keep this away from players.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="how-to-use-this-bible"><h2><span class="num">01</span>How to use this bible<a class="lk noprint" href="#how-to-use-this-bible" aria-label="Link to this section">#</a></h2><div class="body"><p>This is the DM's single source for everything the players must not read. The player-facing docs have been cleaned of spoilers; every secret they used to hint at now lives here.</p>
+  <div class="intro"><h2>The Revisionists: DM guide</h2><p>Everything the players must not see: the secret story, every twist, the true timeline and when each reveal happens. Spoilers throughout, so keep this away from players.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="how-to-use-this-bible"><h2><span class="num">01</span>How to use this bible<a class="lk noprint" href="#how-to-use-this-bible" aria-label="Link to this section">#</a></h2><div class="body"><p>This guide is where everything the players must not read lives. The player-facing pages have been cleaned of spoilers, so every secret they used to hint at is collected here instead, along with how and when to reveal it.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -229,18 +241,18 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>The adventure guide, bestiary and maps page are linked from the DM's campaign bible but not from the player handbook; they contain plot, so share them with care.</p></div></section><section id="the-truth-at-a-glance"><h2><span class="num">02</span>The truth at a glance<a class="lk noprint" href="#the-truth-at-a-glance" aria-label="Link to this section">#</a></h2><div class="body"><p>E-Corp exists because a secret office from its own future made sure of it. The party is a team of nobodies sent by an old man who is really the whistleblower they must save. Those two facts drive everything.</p>
+<p>The adventure guide, bestiary and maps page are linked from this guide and the campaign bible, but not from the player guide. They all contain plot, so be careful about sharing them.</p></div></section><section id="the-truth-at-a-glance"><h2><span class="num">02</span>The truth at a glance<a class="lk noprint" href="#the-truth-at-a-glance" aria-label="Link to this section">#</a></h2><div class="body"><p>Two facts drive the whole campaign. First, E-Corp only exists because a secret office from its own future made sure it would. Second, the party is a team of nobodies sent back by an old man who is secretly the whistleblower they've been sent to save.</p>
 <ul>
-<li><strong>The party is expendable by design.</strong> The Curator picked them because their deaths would barely ripple the timeline. They find his selection notes in session 10.</li>
-<li><strong>History is lying to them.</strong> E-Corp rewrote the records of the 2000s. Anything a PC "knows" about 2003 can be propaganda; this is why future-knowledge bets can fail, and why the resistance is called the Revisionists.</li>
-<li><strong>Someone is already editing 2003.</strong> E-Corp's Continuity Office plants Stitchers in the past to guarantee its rise. Their leader is the Editor.</li>
-<li><strong>The Curator is Tom Okafor (recommended).</strong> The whistleblower, archived forward in time on October 31, 2003, who grew old in E-Corp's world.</li>
-<li><strong>The Editor is Delia Corr's future self (recommended).</strong> She is guiding her own rise.</li>
-<li><strong>Wren Halloway is from 20XX.</strong> The rogue engineer who built and stole the Inkwell, hiding in 2003 as clockmaker Penny Ashdown.</li>
-<li><strong>Gordon Thorne is a Stitcher.</strong> E&amp;C's investor has lived in 2003 since 1998.</li>
-<li><strong>The Orb has one spark left.</strong> It can rewind six seconds, ignite the Inkwell, or open a 10-second window to the Curator, exactly once.</li>
-<li><strong>Two powers are secret.</strong> The speedster and Rewind exist but aren't on the players' list; they are twist powers.</li>
-</ul></div></section><section id="the-true-timeline"><h2><span class="num">03</span>The true timeline<a class="lk noprint" href="#the-true-timeline" aria-label="Link to this section">#</a></h2><div class="body"><p>The hinge of history is one night: October 31, 2003, when the Stitchers take Tom Okafor before his story runs.</p>
+<li><strong>The party is expendable by design.</strong> The Curator chose them because their deaths would barely disturb the timeline, not because they're special. They discover his selection notes in session 10.</li>
+<li><strong>History is lying to them.</strong> E-Corp rewrote the records of the 2000s, so anything a character "knows" about 2003 might be propaganda. That's why bets based on future knowledge can fail, and it's why the resistance calls itself the Revisionists.</li>
+<li><strong>Someone is already editing 2003.</strong> E-Corp's Continuity Office has planted agents called Stitchers in the past to make sure the company rises. Their leader is known only as the Editor.</li>
+<li><strong>The Curator is Tom Okafor (recommended).</strong> He's the whistleblower himself. On October 31, 2003 he was archived forward in time, and he grew old living in the world E-Corp built.</li>
+<li><strong>The Editor is Delia Corr's future self (recommended).</strong> She is reaching back through time to guide her own rise to power.</li>
+<li><strong>Wren Halloway is from 20XX.</strong> She's the rogue engineer who built the Inkwell and stole it, and she's been hiding in 2003 as a clockmaker named Penny Ashdown.</li>
+<li><strong>Gordon Thorne is a Stitcher.</strong> The investor backing Ennis &amp; Corr has been living in 2003 since 1998, building a fortune from what he knows of the future.</li>
+<li><strong>The Orb has one spark left.</strong> It can be used exactly once, for one of three things: rewinding six seconds, igniting the Inkwell, or opening a 10-second window to talk to the Curator.</li>
+<li><strong>Two powers are secret.</strong> The speedster and Rewind powers exist, but they aren't on the players' list. Save them for twists.</li>
+</ul></div></section><section id="the-true-timeline"><h2><span class="num">03</span>The true timeline<a class="lk noprint" href="#the-true-timeline" aria-label="Link to this section">#</a></h2><div class="body"><p>All of history hinges on a single night: October 31, 2003, when the Stitchers take Tom Okafor before his story can be published.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -332,7 +344,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>Tom landed in the future aged 26 and lived 44 years there. That is how the Curator knows 2003 so well.</p></div></section><section id="clue-trail"><h2><span class="num">04</span>Clue trail<a class="lk noprint" href="#clue-trail" aria-label="Link to this section">#</a></h2><div class="body"><p>Every secret has three clues in different places, so the party can miss two and still find it. Move clues to wherever the party actually goes.</p>
+<p>Tom was 26 when he landed in the future, and he lived another 44 years there. That's how the Curator knows 2003 so well: he lived it.</p></div></section><section id="clue-trail"><h2><span class="num">04</span>Clue trail<a class="lk noprint" href="#clue-trail" aria-label="Link to this section">#</a></h2><div class="body"><p>Every secret has three clues planted in different places, so the party can miss two of them and still find the truth. If the players go somewhere you didn't expect, move a clue there.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -415,7 +427,7 @@ section>h2:hover .lk{opacity:1}
 <td>Session 14</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="twist-options"><h2><span class="num">05</span>Twist options<a class="lk noprint" href="#twist-options" aria-label="Link to this section">#</a></h2><div class="body"><p>Pick one option for each before session 1 and seed its clues. The recommended pair fits together best.</p>
+</table></div></div></section><section id="twist-options"><h2><span class="num">05</span>Twist options<a class="lk noprint" href="#twist-options" aria-label="Link to this section">#</a></h2><div class="body"><p>Before session 1, choose one option for each question below and start seeding its clues. The recommended options fit together best, but any combination works.</p>
 <h3 id="twist-options-who-is-the-curator">Who is the Curator?</h3>
 <div class="tw"><table>
 <thead>
@@ -486,7 +498,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="twist-options-who-sold-out-the-safehouse">Who sold out the safehouse?</h3>
-<p>A Revisionist cell member with a sick child and a MedCare debt; ARCHIVE, whose code was compromised; or the Curator himself (if he called the raid).</p></div></section><section id="hidden-truths-of-places-factions-and-the-calendar"><h2><span class="num">06</span>Hidden truths of places, factions and the calendar<a class="lk noprint" href="#hidden-truths-of-places-factions-and-the-calendar" aria-label="Link to this section">#</a></h2><div class="body"><p>These truths were taken out of the player docs. The players see the public face; you know what's underneath.</p>
+<p>There are three good answers. It could be a Revisionist cell member with a sick child and a MedCare debt they couldn't pay. It could be ARCHIVE, whose code was quietly compromised. Or, if you chose that twist, it could be the Curator himself, who called the raid on purpose.</p></div></section><section id="hidden-truths-of-places-factions-and-the-calendar"><h2><span class="num">06</span>Hidden truths of places, factions and the calendar<a class="lk noprint" href="#hidden-truths-of-places-factions-and-the-calendar" aria-label="Link to this section">#</a></h2><div class="body"><p>These truths were taken out of the player pages. The players see each place and faction's public face, while you know what's really going on underneath.</p>
 <h3 id="hidden-truths-of-places-factions-and-the-calendar-places">Places</h3>
 <div class="tw"><table>
 <thead>
@@ -615,9 +627,9 @@ section>h2:hover .lk{opacity:1}
 <td>Harvest's public beta launches, unless stopped</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="the-orb-and-the-inkwell-what-s-really-where"><h2><span class="num">07</span>The Orb and the Inkwell: what&#x27;s really where<a class="lk noprint" href="#the-orb-and-the-inkwell-what-s-really-where" aria-label="Link to this section">#</a></h2><div class="body"><p>The players know the Inkwell has five components; only you know where each one is. The Nib steers it, the ink reservoir holds the chronal residue it writes with, the power core supplies the energy for a jump, the navigation lattice plots the route, and the Anchor tells it where "home" is so jumps can return.</p>
+</table></div></div></section><section id="the-orb-and-the-inkwell-what-s-really-where"><h2><span class="num">07</span>The Orb and the Inkwell: what&#x27;s really where<a class="lk noprint" href="#the-orb-and-the-inkwell-what-s-really-where" aria-label="Link to this section">#</a></h2><div class="body"><p>The players know the Inkwell needs five components, but only you know where each one is hidden. As a reminder of what each part does: the Nib steers the machine, the ink reservoir holds the chronal residue it writes with, the power core supplies the energy for a jump, the navigation lattice plots the route, and the Anchor tells it where "home" is so a jump can come back.</p>
 <h3 id="the-orb-and-the-inkwell-what-s-really-where-the-orb-s-last-spark">The Orb's last spark</h3>
-<p>The party learns of the spark in session 3, when the Orb glows near Wren's workshop. It can do one of these, ever: rewind six seconds for the whole party; ignite the Inkwell's power core (the energy source for a jump); or open a one-way window to 20XX for 10 seconds to speak to the Curator. Spending it on the Editor in the final fight removes their legendary actions. If it's used to rewind, one PC may come out Chrono-touched with dormant Rewind.</p>
+<p>The party learns about the spark in session 3, when the Orb starts glowing near Wren's workshop. It can do exactly one of three things, ever. It can rewind six seconds for the whole party, ignite the Inkwell's power core (the energy source for a jump), or open a one-way window to 20XX for 10 seconds so they can speak to the Curator. If they spend it on the Editor during the final fight, it strips away the Editor's legendary actions. If they use it to rewind, one character may come out of it Chrono-touched, with a dormant Rewind power.</p>
 <h3 id="the-orb-and-the-inkwell-what-s-really-where-inkwell-components">Inkwell components</h3>
 <div class="tw"><table>
 <thead>
@@ -654,7 +666,7 @@ section>h2:hover .lk{opacity:1}
 <td>A museum job, or a fight</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="npc-secrets-and-who-knows-what"><h2><span class="num">08</span>NPC secrets and who knows what<a class="lk noprint" href="#npc-secrets-and-who-knows-what" aria-label="Link to this section">#</a></h2><div class="body"><p>Many NPCs are pop-culture homages; the list of who references what is in the roster. Full NPC entries are in <a href="11%20NPC%20roster.html">NPC roster</a>. This is the short version for quick reference at the table.</p>
+</table></div></div></section><section id="npc-secrets-and-who-knows-what"><h2><span class="num">08</span>NPC secrets and who knows what<a class="lk noprint" href="#npc-secrets-and-who-knows-what" aria-label="Link to this section">#</a></h2><div class="body"><p>Many of the NPCs are homages to pop culture characters, and the NPC roster lists who references what. The roster also has every NPC's full entry. The table below is the short version, for quick reference during play.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -762,7 +774,7 @@ section>h2:hover .lk{opacity:1}
 <td>Never</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="dm-only-powers-and-power-notes"><h2><span class="num">09</span>DM-only powers and power notes<a class="lk noprint" href="#dm-only-powers-and-power-notes" aria-label="Link to this section">#</a></h2><div class="body"><p>Full rules for the speedster and Rewind are in <a href="03%20Story%20and%20secrets.html">Story, secrets and reserved powers</a>. Neither is on the players' power list; grant them with "Other (granted by DM)" on the character sheet.</p>
+</table></div></div></section><section id="dm-only-powers-and-power-notes"><h2><span class="num">09</span>DM-only powers and power notes<a class="lk noprint" href="#dm-only-powers-and-power-notes" aria-label="Link to this section">#</a></h2><div class="body"><p>The full rules for the speedster and Rewind powers are on the Story and secrets page. Neither appears on the players' power list. To give one to a character, choose "Other (granted by DM)" on their character sheet.</p>
 <h3 id="dm-only-powers-and-power-notes-speedster-twists">Speedster twists</h3>
 <div class="tw"><table>
 <thead>
@@ -839,11 +851,11 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="dm-only-powers-and-power-notes-notes-for-every-power">Notes for every power</h3>
 <ul>
-<li><strong>Dormant powers:</strong> let players pick a power but not use it, or keep it secret and reveal it with the first surge. Build each powered PC's trigger into an early session.</li>
-<li><strong>Awakening:</strong> three surges is the default; a story moment is better.</li>
-<li><strong>Fusion:</strong> memory bleed surfaces secrets after every fusion. A fused Stitcher can't recall home. The Continuity Office feels fusions: more than one a week brings a Stitcher. Twists: Drake fuses with a PC; a PC fuses with young Tom on Oct 31; the Editor is two people fused; two of Mass Effect's Enforcers fuse mid-fight.</li>
-<li><strong>Regeneration:</strong> a regenerated PC has a face no one is hunting (new IDs needed). Allies need a recognition scene. Stitchers lose track of them until they use their power. The Curator reacts strangely: he's seen one before. Mid-fight regenerations knock PCs out, so make holding one off tense and the trip to the regeneration bay a scene.</li>
-</ul></div></section><section id="the-session-arc-with-every-reveal"><h2><span class="num">10</span>The session arc with every reveal<a class="lk noprint" href="#the-session-arc-with-every-reveal" aria-label="Link to this section">#</a></h2><div class="body"><p>Fifteen sessions in three acts, levels 3 to 12. Scene-by-scene play is in <a href="12%20Adventure%20guide.html">Adventure guide</a>; this table tracks what the players learn and when.</p>
+<li><strong>Dormant powers:</strong> you can let players choose a power that they can't use yet, or keep it secret and let them discover it when it first surges. Either way, build each powered character's trigger into an early session so it actually happens.</li>
+<li><strong>Awakening:</strong> by default a power awakens after three surges, but tying it to a big story moment is usually more satisfying.</li>
+<li><strong>Fusion:</strong> after every fusion, memory bleed brings secrets to the surface, which is a good way to reveal backstory. A Stitcher who fuses can no longer recall home. The Continuity Office can sense fusions, and more than one in a week draws a Stitcher. Possible twists include Drake fusing with a player character, a character fusing with young Tom on October 31, the Editor turning out to be two people fused together, and two of Mass Effect's Enforcers fusing in the middle of a fight.</li>
+<li><strong>Regeneration:</strong> a regenerated character has a new face that nobody is hunting, though they'll need new IDs. Their allies won't recognize them, so give them a scene to prove who they are. Stitchers lose track of them until they use their power again. The Curator reacts strangely, because he's seen a regeneration before. Regenerating mid-fight can knock a character out, so make holding it off tense and turn the trip to the regeneration bay into a scene of its own.</li>
+</ul></div></section><section id="the-session-arc-with-every-reveal"><h2><span class="num">10</span>The session arc with every reveal<a class="lk noprint" href="#the-session-arc-with-every-reveal" aria-label="Link to this section">#</a></h2><div class="body"><p>The campaign runs for fifteen sessions over three acts, taking characters from level 3 to level 12. The adventure guide covers each session scene by scene. This table tracks what the players learn, and when.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -968,7 +980,7 @@ section>h2:hover .lk{opacity:1}
 <td>12</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="secret-handouts"><h2><span class="num">11</span>Secret handouts<a class="lk noprint" href="#secret-handouts" aria-label="Link to this section">#</a></h2><div class="body"><p>These were moved out of the player handouts doc. Give each one only when its session comes.</p>
+</table></div></div></section><section id="secret-handouts"><h2><span class="num">11</span>Secret handouts<a class="lk noprint" href="#secret-handouts" aria-label="Link to this section">#</a></h2><div class="body"><p>These handouts were moved out of the player pages so they can't be read early. Give each one to the players only when its session arrives.</p>
 <h3 id="secret-handouts-dossier-page-1-decoded-in-session-2">Dossier page 1 (decoded in session 2)</h3>
 <blockquote>
 <p>Objective one: secure funding of $150,000 by October 1. Objective two: locate the Inkwell, hidden in this era by a defector. Trust no one with a watch that has no numbers.</p>
@@ -1005,7 +1017,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="secret-handouts-the-cd-r-label-session-12">The CD-R label (session 12)</h3>
-<p>Tom's Harvest backup is labeled in looping handwriting: "For when it matters. —T." Show it after the players have seen the Curator's handwriting on the dossier.</p></div></section><section id="the-stitchers-of-halden-bay"><h2><span class="num">12</span>The Stitchers of Halden Bay<a class="lk noprint" href="#the-stitchers-of-halden-bay" aria-label="Link to this section">#</a></h2><div class="body"><p>Five named Stitchers work the city in 2003, plus Thorne. Each has a cover life, a habit that gives them away, and a reason to be in a scene. Use Stitcher stats from the bestiary.</p>
+<p>Tom's backup copy of Harvest is labeled in looping handwriting: "For when it matters. —T." Show it only after the players have seen the Curator's handwriting on the dossier, so they can make the connection themselves.</p></div></section><section id="the-stitchers-of-halden-bay"><h2><span class="num">12</span>The Stitchers of Halden Bay<a class="lk noprint" href="#the-stitchers-of-halden-bay" aria-label="Link to this section">#</a></h2><div class="body"><p>Five named Stitchers work the city in 2003, plus Thorne himself. Each one has a cover life, a habit that gives them away, and a reason to turn up in a scene. Use the Stitcher stat block from the bestiary for all of them.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1056,10 +1068,10 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="the-stitchers-of-halden-bay-using-them">Using them</h3>
 <ul>
-<li>One Stitcher per session at most until Act 2; let the players spot tells before they fight.</li>
-<li>A captured Stitcher talks only if their tether is broken first (they can't recall home).</li>
-<li>Each defeated Stitcher's tether can serve as the Inkwell's Anchor (the component that tells it where "home" is), or a Fusion Harness part.</li>
-</ul></div></section><section id="the-continuity-office-s-playbook"><h2><span class="num">13</span>The Continuity Office&#x27;s playbook<a class="lk noprint" href="#the-continuity-office-s-playbook" aria-label="Link to this section">#</a></h2><div class="body"><p>The Office reacts to the party in steps, driven by Paradox and by how close the party gets to Tom and Harvest. Move one rung at a time so every escalation feels earned.</p>
+<li>Until Act 2, use no more than one Stitcher per session, and give the players a chance to notice their tells before any fight breaks out.</li>
+<li>A captured Stitcher will only talk once their tether is broken, because until then they can't be recalled home and have nothing to lose by staying silent.</li>
+<li>Each defeated Stitcher's tether can be used as the Inkwell's Anchor (the part that tells it where "home" is) or as a part for a Fusion Harness.</li>
+</ul></div></section><section id="the-continuity-office-s-playbook"><h2><span class="num">13</span>The Continuity Office&#x27;s playbook<a class="lk noprint" href="#the-continuity-office-s-playbook" aria-label="Link to this section">#</a></h2><div class="body"><p>The Office responds to the party step by step, based on the Paradox score and on how close the party gets to Tom and Harvest. Move up one rung at a time so every escalation feels earned.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1104,10 +1116,10 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="the-continuity-office-s-playbook-what-the-office-never-does">What the Office never does</h3>
 <ul>
-<li>It never kills a historically important person; it archives them instead.</li>
-<li>It avoids public firefights in 2003; Goons appear only once the Office gives up on subtlety.</li>
+<li>It never kills a historically important person. It archives them instead, throwing them forward in time.</li>
+<li>It avoids public firefights in 2003. Goons only show up once the Office has given up on being subtle.</li>
 <li>It never tells Delia the whole truth about her future self.</li>
-</ul></div></section><section id="if-the-party-does-something-unexpected"><h2><span class="num">14</span>If the party does something unexpected<a class="lk noprint" href="#if-the-party-does-something-unexpected" aria-label="Link to this section">#</a></h2><div class="body"><p>Players will skip the plot, kill the wrong person or go to the press in week one. Here's how the world answers.</p>
+</ul></div></section><section id="if-the-party-does-something-unexpected"><h2><span class="num">14</span>If the party does something unexpected<a class="lk noprint" href="#if-the-party-does-something-unexpected" aria-label="Link to this section">#</a></h2><div class="body"><p>Players will skip the plot, kill the wrong person or go to the press in the first week. This section covers how the world reacts when they do.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1169,7 +1181,7 @@ section>h2:hover .lk{opacity:1}
 <td>Their player can take over Drake, Tom (after Oct 31) or Wren as a PC</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="future-echoes-and-the-endings-in-detail"><h2><span class="num">15</span>Future echoes and the endings in detail<a class="lk noprint" href="#future-echoes-and-the-endings-in-detail" aria-label="Link to this section">#</a></h2><div class="body"><p>Future echoes show the party what their changes did. Show one at the end of each act and whenever a Ripple card rolls a 6.</p>
+</table></div></div></section><section id="future-echoes-and-the-endings-in-detail"><h2><span class="num">15</span>Future echoes and the endings in detail<a class="lk noprint" href="#future-echoes-and-the-endings-in-detail" aria-label="Link to this section">#</a></h2><div class="body"><p>Future echoes are glimpses of 20XX that show the party what their changes have done. Show one at the end of each act, and whenever a Ripple card rolls a 6.</p>
 <h3 id="future-echoes-and-the-endings-in-detail-future-echoes">Future echoes</h3>
 <div class="tw"><table>
 <thead>
@@ -1245,7 +1257,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="future-echoes-and-the-endings-in-detail-the-last-scene">The last scene</h3>
-<p>Go back to session 0's answers: what E-Corp took from each PC. In the final scene, show what happened to that thing in the new world, one PC at a time. In the Rewrite ending, some PCs may never be born: let them choose to stay in 2003 as ghosts of a world that won't happen, or to fade.</p></div></section><section id="maps-and-handouts"><h2><span class="num">16</span>Maps and handouts<a class="lk noprint" href="#maps-and-handouts" aria-label="Link to this section">#</a></h2><div class="body"><p>Every key scene has a ready-made battle map, listed here in play order. Random tables (anomalies, encounters, 2003 flavor, names) and the player handouts (read-aloud text, the dossier, newspaper headlines, props) are on the full <a href="14%20Maps%20tables%20and%20handouts.html">Maps, tables and handouts</a> page. Many maps are free or pay-what-you-want; 2-Minute Tabletop is the best free source.</p>
+<p>Go back to what each player said in session 0 about what E-Corp took from their character. In the final scene, go around the table and show what became of that thing in the new world. In the Rewrite ending, some characters may never be born. Let those players choose whether to stay in 2003 as ghosts of a world that will never happen, or to quietly fade away.</p></div></section><section id="maps-and-handouts"><h2><span class="num">16</span>Maps and handouts<a class="lk noprint" href="#maps-and-handouts" aria-label="Link to this section">#</a></h2><div class="body"><p>Every key scene has a ready-made battle map, and they're listed here in the order you'll play them. The full Maps, tables and handouts page also has random tables for anomalies, encounters, 2003 details and names, plus the player handouts: read-aloud text, the dossier, newspaper headlines and table props. Many of these maps are free or pay-what-you-want, and 2-Minute Tabletop is the best free source.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1319,10 +1331,10 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="maps-and-handouts-tips">Tips</h3>
 <ul>
-<li><strong>City map:</strong> use a real city's 2003 satellite imagery (Google Earth's historical imagery) as Halden Bay, or draw one in Inkarnate. Mark the Conservatory, the clock shop, Ennis &amp; Corr, the Courier and the motel.</li>
-<li><strong>Make your own:</strong> Dungeondraft or Dungeon Alchemist build 2003 interiors quickly.</li>
-<li><strong>Bleed zones on any map:</strong> lay an older map at half opacity over the modern one in your virtual tabletop.</li>
-<li><strong>Chases:</strong> theater of the mind with the chase complication tables in the Core rules page.</li>
+<li><strong>City map:</strong> for Halden Bay, you can use a real city's 2003 satellite photos from Google Earth's historical imagery, or draw your own in Inkarnate. Either way, mark the Conservatory, the clock shop, Ennis &amp; Corr, the Courier and the motel.</li>
+<li><strong>Making your own maps:</strong> Dungeondraft and Dungeon Alchemist can both build 2003-style interiors quickly.</li>
+<li><strong>Showing bleed zones:</strong> in your virtual tabletop, lay an older map over the modern one at half opacity, and you instantly get two eras overlapping.</li>
+<li><strong>Chases:</strong> these work best in the theater of the mind, using the chase complication tables on the Core rules page.</li>
 </ul></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
@@ -1402,6 +1414,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

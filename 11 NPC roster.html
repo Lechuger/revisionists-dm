@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: NPC roster</title>
-<meta name="claude:search" content="NPC roster: a page of The Revisionists, a time-travel tabletop RPG campaign. Every NPC&#x27;s want, secret, voice and stats. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="NPC roster: a page of The Revisionists, a time-travel tabletop RPG campaign. Every NPC&#x27;s goals, secrets, voice and stats, and who knows what. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,8 +188,8 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: NPC roster</h2><p>Every NPC&#x27;s want, secret, voice and stats.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="npcs-from-20xx"><h2><span class="num">01</span>NPCs from 20XX<a class="lk noprint" href="#npcs-from-20xx" aria-label="Link to this section">#</a></h2><div class="body"><p>Four people from the future shape the campaign. Each entry gives a want, a secret, a voice and the stat block to use.</p>
+  <div class="intro"><h2>The Revisionists: NPC roster</h2><p>Every NPC&#x27;s goals, secrets, voice and stats, and who knows what.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="npcs-from-20xx"><h2><span class="num">01</span>NPCs from 20XX<a class="lk noprint" href="#npcs-from-20xx" aria-label="Link to this section">#</a></h2><div class="body"><p>Four people from the future shape the campaign. Each entry covers what they want, the secret they're keeping, how they talk, and which stat block to use.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -226,10 +238,10 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="npcs-from-20xx-playing-them">Playing them</h3>
 <ul>
-<li><strong>The Curator</strong> appears for two minutes in session 1 and then only in echoes, recordings and ARCHIVE glitches. Make those two minutes warm and funny so the betrayal stings.</li>
-<li><strong>Drake</strong> is the campaign's best redemption arc. Each time the party spares him, he gets one step closer to switching sides; by Act 3 he can choose between his daughter and the world.</li>
-<li><strong>Mass Effect</strong> never monologues. She is efficient, and she always has an exit.</li>
-</ul></div></section><section id="2003-allies-and-neutrals"><h2><span class="num">02</span>2003 allies and neutrals<a class="lk noprint" href="#2003-allies-and-neutrals" aria-label="Link to this section">#</a></h2><div class="body"><p>Nine people in Halden Bay can help, hinder or betray the party. Most start neutral; how the party treats them decides the rest.</p>
+<li><strong>The Curator</strong> is on screen for only two minutes in session 1. After that he appears only in echoes, recordings and ARCHIVE glitches, so make those two minutes warm and funny. That way the betrayal stings later.</li>
+<li><strong>Drake</strong> is the campaign's best redemption arc. Every time the party spares him, he moves one step closer to switching sides, and by Act 3 he may have to choose between his daughter and the world.</li>
+<li><strong>Mass Effect</strong> never gives speeches. She's efficient, and she always has an exit planned.</li>
+</ul></div></section><section id="2003-allies-and-neutrals"><h2><span class="num">02</span>2003 allies and neutrals<a class="lk noprint" href="#2003-allies-and-neutrals" aria-label="Link to this section">#</a></h2><div class="body"><p>Nine people in Halden Bay can help the party, get in their way or betray them. Most start out neutral, and how the party treats them decides which way they go.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -315,7 +327,7 @@ section>h2:hover .lk{opacity:1}
 <td>Noncombatant</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="antagonists"><h2><span class="num">03</span>Antagonists<a class="lk noprint" href="#antagonists" aria-label="Link to this section">#</a></h2><div class="body"><p>Four enemies drive the opposition; the first two are visible in Act 1, the last two emerge later.</p>
+</table></div></div></section><section id="antagonists"><h2><span class="num">03</span>Antagonists<a class="lk noprint" href="#antagonists" aria-label="Link to this section">#</a></h2><div class="body"><p>Four enemies drive the opposition. The first two are visible from Act 1, and the last two only step forward later in the campaign.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -363,7 +375,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="antagonists-escalation-ladder">Escalation ladder</h3>
-<p>When the party threatens history, the opposition escalates one rung at a time: Delia's lawyers → Vinnie's enforcers → a Stitcher → Thorne himself → Mass Effect's squad → the Editor.</p></div></section><section id="pop-culture-inspirations"><h2><span class="num">04</span>Pop culture inspirations<a class="lk noprint" href="#pop-culture-inspirations" aria-label="Link to this section">#</a></h2><div class="body"><p>Many NPCs are homages. Play up the reference as much or as little as your table enjoys.</p>
+<p>When the party threatens history, the opposition escalates one step at a time. First come Delia's lawyers, then Vinnie's enforcers, then a Stitcher, then Thorne himself, then Mass Effect's squad, and finally the Editor.</p></div></section><section id="pop-culture-inspirations"><h2><span class="num">04</span>Pop culture inspirations<a class="lk noprint" href="#pop-culture-inspirations" aria-label="Link to this section">#</a></h2><div class="body"><p>Many of the NPCs are homages to pop culture characters. Play up the reference as much or as little as your table enjoys.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -434,7 +446,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>Tom, Marcus, Delia, Wren, Ms. Sloane, Lena Cho and the Editor stay original.</p></div></section><section id="who-knows-what"><h2><span class="num">05</span>Who knows what<a class="lk noprint" href="#who-knows-what" aria-label="Link to this section">#</a></h2><div class="body"><p>Use this table when the party interrogates, befriends or bribes someone. It says what each NPC can reveal and what it takes.</p>
+<p>Tom, Marcus, Delia, Wren, Ms. Sloane, Lena Cho and the Editor are original characters, not references.</p></div></section><section id="who-knows-what"><h2><span class="num">05</span>Who knows what<a class="lk noprint" href="#who-knows-what" aria-label="Link to this section">#</a></h2><div class="body"><p>Use this table when the party interrogates, befriends or bribes someone. It shows what each NPC knows and what it takes to get them to share it.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -579,6 +591,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);
