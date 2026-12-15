@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#a61e4d">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Revisionists DM">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Revisionists: DM guide</title>
+<meta name="claude:search" content="The Revisionists: DM guide: a page of The Revisionists, a time-travel tabletop RPG campaign. The full truth: secrets, twists, the timeline and every reveal. Spoilers throughout. Keep this away from players. Searchable reference with a contents sidebar and a dice roller.">
+<style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+input,select,textarea,button{font:inherit;color:inherit}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+mark.cur{background:var(--markcur)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.icon{width:36px;padding:0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{color:var(--warn)}
+.btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.muted{color:var(--muted)}
+/* tables */
+.tw{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.45}
+th{text-align:left;font-weight:600;font-size:.85em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--soft);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--soft)}
+td:first-child{font-weight:500}
+/* dice roller */
+#dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
+#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#dicePanel .row .btn{flex:1 0 54px}
+#dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+#dicePanel input[type=number]{width:60px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+#dRes{font:700 40px/1.1 var(--mono);text-align:center;margin:6px 0 2px}
+#dDet{font-size:13px;color:var(--muted);text-align:center;min-height:1.4em}
+#dHist{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);max-height:120px;overflow:auto}
+#dHist li{display:flex;justify-content:space-between;gap:8px}
+#dHist b{color:var(--text);font-family:var(--mono)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nat20{color:#2f9e44}.nat1{color:var(--warn)}
+@media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.brand h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em}
+.badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.badge.dm{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.pages{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 8px;font-size:14px;cursor:pointer}
+.sbox{position:relative}
+.sbox input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 64px 0 34px;background:var(--bg);font-size:15px}
+.sbox input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.sbox svg{position:absolute;left:11px;top:12px;opacity:.5}
+.sbox kbd{position:absolute;right:10px;top:10px;font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.snav{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.snav span{flex:1}
+.snav .btn{min-height:28px;height:28px;font-size:13px;padding:0 8px}
+nav{display:flex;flex-direction:column;gap:1px;margin:0 -6px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:7px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a .n{font:12px var(--mono);color:var(--muted)}
+nav a.on .n{color:var(--accent)}
+nav .subs{display:none;flex-direction:column;margin:2px 0 6px 14px;border-left:1px solid var(--line)}
+nav .subs a{font-size:13px;color:var(--muted);padding:4px 10px;border-radius:0 7px 7px 0}
+nav .subs a.on{background:none;color:var(--accent);font-weight:500}
+nav .grp.open .subs{display:flex}
+nav .grp.none{display:none}
+.tools{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+main{padding:40px 48px 120px;max-width:860px;width:100%}
+.intro{margin:0 0 36px}
+.intro h2{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.keys{font-size:13px;color:var(--muted);margin-top:10px}
+.keys kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--panel)}
+section{padding-top:8px;margin-bottom:44px}
+section>h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px;display:flex;align-items:center;gap:10px;scroll-margin-top:16px}
+section>h2 .num{font:13px var(--mono);color:var(--muted);font-weight:500}
+section>h2 .lk{opacity:0;font-size:15px;text-decoration:none;color:var(--muted)}
+section>h2:hover .lk{opacity:1}
+.body h3{font-size:16px;margin:26px 0 8px;scroll-margin-top:16px}
+.body p{margin:0 0 12px}
+.body ul,.body ol{padding-left:22px;margin:0 0 14px}
+.body li{margin:3px 0}
+.body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.body blockquote p:last-child{margin:0}
+.body hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.empty{padding:40px 0;color:var(--muted);text-align:center}
+#top{position:fixed;left:calc(280px + 16px);bottom:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+.mbar{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);z-index:50;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgb(0 0 0/.25)}
+  body.drawer aside{transform:none}
+  body.drawer::after{content:"";position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:45}
+  .keys{display:none}
+  .mbar{display:flex;position:sticky;top:0;z-index:30;gap:8px;align-items:center;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .mbar .t{flex:1;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main{padding:24px 18px 120px}
+  #top{left:16px}
+  html{scroll-padding-top:70px}
+  section>h2,.body h3{scroll-margin-top:70px}
+}
+@media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
+</style>
+</head>
+<body>
+<div class="mbar noprint"><button class="btn icon" id="menu" aria-label="Open contents"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button><span class="t">DM guide</span><button class="btn" id="msearch">Search</button></div>
+<div class="app">
+<aside>
+  <div class="brand"><h1>DM guide</h1><span class="badge dm">DM only</span></div>
+  <select class="pages noprint" aria-label="Go to page" onchange="location.href=this.value"><option value="Player%20Guide.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="index.html" selected>DM guide</option><option value="Campaign%20Bible.html">Campaign bible</option><option value="03%20Story%20and%20secrets.html">Story and secrets</option><option value="11%20NPC%20roster.html">NPC roster</option><option value="12%20Adventure%20guide.html">Adventure guide</option><option value="13%20Bestiary.html">Bestiary</option><option value="14%20Maps%20tables%20and%20handouts.html">Maps and handouts</option><option value="Character%20Sheet.html">Character sheet</option></select>
+  <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
+  <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
+  <nav id="nav"><div class="grp"><a href="#how-to-use-this-bible"><span>How to use this bible</span><span class="n"></span></a></div><div class="grp"><a href="#the-truth-at-a-glance"><span>The truth at a glance</span><span class="n"></span></a></div><div class="grp"><a href="#the-true-timeline"><span>The true timeline</span><span class="n"></span></a></div><div class="grp"><a href="#clue-trail"><span>Clue trail</span><span class="n"></span></a></div><div class="grp"><a href="#twist-options"><span>Twist options</span><span class="n"></span></a><div class="subs"><a href="#twist-options-who-is-the-curator">Who is the Curator?</a><a href="#twist-options-who-is-the-editor">Who is the Editor?</a><a href="#twist-options-who-sold-out-the-safehouse">Who sold out the safehouse?</a></div></div><div class="grp"><a href="#hidden-truths-of-places-factions-and-the-calendar"><span>Hidden truths of places, factions and the calendar</span><span class="n"></span></a><div class="subs"><a href="#hidden-truths-of-places-factions-and-the-calendar-places">Places</a><a href="#hidden-truths-of-places-factions-and-the-calendar-factions">Factions</a><a href="#hidden-truths-of-places-factions-and-the-calendar-the-true-calendar">The true calendar</a></div></div><div class="grp"><a href="#the-orb-and-the-inkwell-what-s-really-where"><span>The Orb and the Inkwell: what&#x27;s really where</span><span class="n"></span></a><div class="subs"><a href="#the-orb-and-the-inkwell-what-s-really-where-the-orb-s-last-spark">The Orb&#x27;s last spark</a><a href="#the-orb-and-the-inkwell-what-s-really-where-inkwell-components">Inkwell components</a></div></div><div class="grp"><a href="#npc-secrets-and-who-knows-what"><span>NPC secrets and who knows what</span><span class="n"></span></a></div><div class="grp"><a href="#dm-only-powers-and-power-notes"><span>DM-only powers and power notes</span><span class="n"></span></a><div class="subs"><a href="#dm-only-powers-and-power-notes-speedster-twists">Speedster twists</a><a href="#dm-only-powers-and-power-notes-rewind-twists">Rewind twists</a><a href="#dm-only-powers-and-power-notes-notes-for-every-power">Notes for every power</a></div></div><div class="grp"><a href="#the-session-arc-with-every-reveal"><span>The session arc with every reveal</span><span class="n"></span></a></div><div class="grp"><a href="#secret-handouts"><span>Secret handouts</span><span class="n"></span></a><div class="subs"><a href="#secret-handouts-dossier-page-1-decoded-in-session-2">Dossier page 1 (decoded in session 2)</a><a href="#secret-handouts-dossier-page-2-decoded-in-session-4">Dossier page 2 (decoded in session 4)</a><a href="#secret-handouts-the-curator-s-selection-notes-session-10">The Curator&#x27;s selection notes (session 10)</a><a href="#secret-handouts-halden-courier-november-1-2003">Halden Courier, November 1, 2003</a><a href="#secret-handouts-the-cd-r-label-session-12">The CD-R label (session 12)</a></div></div><div class="grp"><a href="#the-stitchers-of-halden-bay"><span>The Stitchers of Halden Bay</span><span class="n"></span></a><div class="subs"><a href="#the-stitchers-of-halden-bay-using-them">Using them</a></div></div><div class="grp"><a href="#the-continuity-office-s-playbook"><span>The Continuity Office&#x27;s playbook</span><span class="n"></span></a><div class="subs"><a href="#the-continuity-office-s-playbook-what-the-office-never-does">What the Office never does</a></div></div><div class="grp"><a href="#if-the-party-does-something-unexpected"><span>If the party does something unexpected</span><span class="n"></span></a></div><div class="grp"><a href="#future-echoes-and-the-endings-in-detail"><span>Future echoes and the endings in detail</span><span class="n"></span></a><div class="subs"><a href="#future-echoes-and-the-endings-in-detail-future-echoes">Future echoes</a><a href="#future-echoes-and-the-endings-in-detail-the-endings">The endings</a><a href="#future-echoes-and-the-endings-in-detail-the-last-scene">The last scene</a></div></div></nav>
+  <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button></div>
+</aside>
+<main>
+  <div class="intro"><h2>The Revisionists: DM guide</h2><p>The full truth: secrets, twists, the timeline and every reveal. Spoilers throughout. Keep this away from players.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="how-to-use-this-bible"><h2><span class="num">01</span>How to use this bible<a class="lk noprint" href="#how-to-use-this-bible" aria-label="Link to this section">#</a></h2><div class="body"><p>This is the DM's single source for everything the players must not read. The player-facing docs have been cleaned of spoilers; every secret they used to hint at now lives here.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Doc</th>
+<th>What it holds</th>
+<th>Who reads it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This DM lore bible</td>
+<td>Every secret, twist, hidden location, reveal schedule and contingency</td>
+<td>DM only</td>
+</tr>
+<tr>
+<td><a href="03%20Story%20and%20secrets.html">Story, secrets and reserved powers</a></td>
+<td>Full rules for the DM-only powers (speedster, Rewind), Fusion twists, power notes</td>
+<td>DM only</td>
+</tr>
+<tr>
+<td><a href="11%20NPC%20roster.html">NPC roster</a></td>
+<td>Every NPC's want, secret, voice and stats</td>
+<td>DM only</td>
+</tr>
+<tr>
+<td><a href="12%20Adventure%20guide.html">Adventure guide</a></td>
+<td>Session-by-session play</td>
+<td>DM tool (contains plot)</td>
+</tr>
+<tr>
+<td><a href="13%20Bestiary.html">Bestiary</a></td>
+<td>Stat blocks, including the Editor</td>
+<td>DM tool (contains plot)</td>
+</tr>
+<tr>
+<td><a href="Campaign%20Bible.html">Campaign bible</a></td>
+<td>The DM's overview of every system, with links to every doc</td>
+<td>DM</td>
+</tr>
+<tr>
+<td><a href="Player%20Guide.html">The Revisionists: Player guide</a></td>
+<td>The player index: rules reference and links to player docs only</td>
+<td>Players</td>
+</tr>
+</tbody>
+</table></div>
+<p>The adventure guide and bestiary are linked from the DM's campaign bible but not from the player handbook; they contain plot, so share them with care.</p></div></section><section id="the-truth-at-a-glance"><h2><span class="num">02</span>The truth at a glance<a class="lk noprint" href="#the-truth-at-a-glance" aria-label="Link to this section">#</a></h2><div class="body"><p>E-Corp exists because a secret office from its own future made sure of it. The party is a team of nobodies sent by an old man who is really the whistleblower they must save. Those two facts drive everything.</p>
+<ul>
+<li><strong>The party is expendable by design.</strong> The Curator picked them because their deaths would barely ripple the timeline. They find his selection notes in session 10.</li>
+<li><strong>History is lying to them.</strong> E-Corp rewrote the records of the 2000s. Anything a PC "knows" about 2003 can be propaganda; this is why future-knowledge bets can fail, and why the resistance is called the Revisionists.</li>
+<li><strong>Someone is already editing 2003.</strong> E-Corp's Continuity Office plants Stitchers in the past to guarantee its rise. Their leader is the Editor.</li>
+<li><strong>The Curator is Tom Okafor (recommended).</strong> The whistleblower, archived forward in time on October 31, 2003, who grew old in E-Corp's world.</li>
+<li><strong>The Editor is Delia Corr's future self (recommended).</strong> She is guiding her own rise.</li>
+<li><strong>Wren Halloway is from 20XX.</strong> The rogue engineer who built and stole the Inkwell, hiding in 2003 as clockmaker Penny Ashdown.</li>
+<li><strong>Gordon Thorne is a Stitcher.</strong> E&amp;C's investor has lived in 2003 since 1998.</li>
+<li><strong>The Orb has one spark left.</strong> It can rewind six seconds, ignite the Inkwell, or open a 10-second window to the Curator, exactly once.</li>
+<li><strong>Two powers are secret.</strong> The speedster and Rewind exist but aren't on the players' list; they are twist powers.</li>
+</ul></div></section><section id="the-true-timeline"><h2><span class="num">03</span>The true timeline<a class="lk noprint" href="#the-true-timeline" aria-label="Link to this section">#</a></h2><div class="body"><p>The hinge of history is one night: October 31, 2003, when the Stitchers take Tom Okafor before his story runs.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>What really happened</th>
+<th>Who knows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20XX (early)</td>
+<td>Continuity engineer Wren Halloway builds the Inkwell prototype and the first Fusion Harness</td>
+<td>Wren, the Editor</td>
+</tr>
+<tr>
+<td>20XX (early)</td>
+<td>Wren sees what the Office does with time travel, steals the Inkwell and jumps to 1972</td>
+<td>Wren, the Editor</td>
+</tr>
+<tr>
+<td>1972</td>
+<td>Wren becomes Penny Ashdown, splits the Inkwell into parts and hides them. She files a cryptic patent for a "chronometric inkwell"</td>
+<td>Wren</td>
+</tr>
+<tr>
+<td>1974</td>
+<td>Wren builds a museum-grade clock with the Inkwell's Anchor (the component that tells it where "home" is) inside and donates it</td>
+<td>Wren</td>
+</tr>
+<tr>
+<td>1979</td>
+<td>A Continuity test jump goes wrong at the Kessler Observatory, which has been a bleed zone ever since</td>
+<td>The Editor</td>
+</tr>
+<tr>
+<td>1998</td>
+<td>The Editor sends Gordon Thorne back. He builds a fortune from future knowledge</td>
+<td>Thorne, the Editor</td>
+</tr>
+<tr>
+<td>1999 to 2002</td>
+<td>Five unexplained disappearances in Halden Bay, including Lt. Colombo's partner, lost in bleed zones</td>
+<td>Nobody</td>
+</tr>
+<tr>
+<td>2001</td>
+<td>Thorne shows Delia Corr her own future. She joins willingly</td>
+<td>Thorne, Delia</td>
+</tr>
+<tr>
+<td>2002</td>
+<td>Marcus Ennis and Delia Corr found Ennis &amp; Corr. Delia starts Harvest in secret</td>
+<td>Delia, Thorne</td>
+</tr>
+<tr>
+<td>Spring 2003</td>
+<td>QA engineer Tom Okafor finds Harvest secretly recording users and burns a copy to CD-R</td>
+<td>Tom</td>
+</tr>
+<tr>
+<td>Jun 13, 2003</td>
+<td>The party lands in the Conservatory. Sgt. Drake IceMan lands across campus</td>
+<td>Nobody, yet</td>
+</tr>
+<tr>
+<td>Oct 31, 2003</td>
+<td>Original history: Stitchers archive Tom, throwing him decades forward. April O'Neal's story never runs</td>
+<td>Thorne, the Editor</td>
+</tr>
+<tr>
+<td>2004</td>
+<td>Harvest launches. Marcus is pushed out; the company is renamed around Delia</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>2020s</td>
+<td>The Debt Winters and E-Corp's Stability Contracts</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>20XX</td>
+<td>Old Tom, now the Curator, founds the Revisionists and steals the Orb</td>
+<td>The Curator</td>
+</tr>
+<tr>
+<td>Raid night</td>
+<td>The Curator sends the party; the Goons breach; the Orb cracks</td>
+<td>Everyone</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tom landed in the future aged 26 and lived 44 years there. That is how the Curator knows 2003 so well.</p></div></section><section id="clue-trail"><h2><span class="num">04</span>Clue trail<a class="lk noprint" href="#clue-trail" aria-label="Link to this section">#</a></h2><div class="body"><p>Every secret has three clues in different places, so the party can miss two and still find it. Move clues to wherever the party actually goes.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Secret</th>
+<th>Clue 1</th>
+<th>Clue 2</th>
+<th>Clue 3</th>
+<th>Reveal by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The party was chosen for being unimportant</td>
+<td>ARCHIVE glitches: "subject historical weight: negligible"</td>
+<td>Mass Effect sneers: "He sent nobodies"</td>
+<td>The pod logs list the Curator's selection criteria</td>
+<td>Session 10</td>
+</tr>
+<tr>
+<td>20XX history of 2003 is propaganda</td>
+<td>A "famous" fact a PC remembers turns out wrong</td>
+<td>Fox Mullins has never heard of "Founder Corr"</td>
+<td>Wren laughs at the official story</td>
+<td>Session 3</td>
+</tr>
+<tr>
+<td>Stitchers are already in 2003</td>
+<td>A man at the Conservatory wears a watch with no numbers</td>
+<td>The same stranger in two places at once</td>
+<td>A dead Stitcher's tether</td>
+<td>Session 4</td>
+</tr>
+<tr>
+<td>Thorne is a Stitcher</td>
+<td>He knows a PC's 20XX name</td>
+<td>His 1998 photo shows him exactly the same age</td>
+<td>His safe holds a Continuity relay</td>
+<td>Session 7</td>
+</tr>
+<tr>
+<td>Delia was recruited from the future</td>
+<td>She uses the word "subbed"</td>
+<td>Her journal predicts events days early</td>
+<td>Thorne calls her "Founder"</td>
+<td>Session 7 or 8</td>
+</tr>
+<tr>
+<td>Wren is from 20XX</td>
+<td>A 20XX power cell as a paperweight</td>
+<td>She uses Goon rank names</td>
+<td>The 1972 patent's diagrams match the Orb; the Fusion Harness in her back room</td>
+<td>Session 3</td>
+</tr>
+<tr>
+<td>The Orb has one spark left</td>
+<td>It warms near Wren's shop</td>
+<td>A PC dreams of it whispering</td>
+<td>Wren confirms it</td>
+<td>Session 3</td>
+</tr>
+<tr>
+<td>Drake's family only exists if E-Corp rises</td>
+<td>He mentions a daughter born in 20XX</td>
+<td>He panics when the party talks of stopping E-Corp</td>
+<td>His locket photo flickers during a Ripple</td>
+<td>Session 9</td>
+</tr>
+<tr>
+<td>The Curator is Tom</td>
+<td>Tom hums the Curator's tune</td>
+<td>Tom says "my dear"</td>
+<td>Tom's CD-R is labeled in the Curator's handwriting</td>
+<td>Session 12</td>
+</tr>
+<tr>
+<td>The Editor's identity</td>
+<td>Red-ink notes</td>
+<td>The handwriting matches someone they've met</td>
+<td>The Ink Room</td>
+<td>Session 14</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="twist-options"><h2><span class="num">05</span>Twist options<a class="lk noprint" href="#twist-options" aria-label="Link to this section">#</a></h2><div class="body"><p>Pick one option for each before session 1 and seed its clues. The recommended pair fits together best.</p>
+<h3 id="twist-options-who-is-the-curator">Who is the Curator?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>The truth</th>
+<th>Payoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Old Tom (recommended)</strong></td>
+<td>The whistleblower, archived in 2003, grown old in 20XX</td>
+<td>On Oct 31 the party holds the Curator's past in their hands</td>
+</tr>
+<tr>
+<td>Controlled opposition</td>
+<td>An E-Corp executive testing how resistance forms</td>
+<td>The party was an experiment; now they can turn it on E-Corp</td>
+</tr>
+<tr>
+<td>Future PC</td>
+<td>One of the player characters, decades older</td>
+<td>That player chooses whether to become him</td>
+</tr>
+<tr>
+<td>He called the raid</td>
+<td>He tipped off the Goons so the jump looked like an accident</td>
+<td>He sacrificed his cell to hide the party</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="twist-options-who-is-the-editor">Who is the Editor?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>The truth</th>
+<th>Why it hurts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Delia Corr, older (recommended)</strong></td>
+<td>Delia in 20XX, guiding her own rise</td>
+<td>Stopping young Delia may erase the Editor, if the party will go that far</td>
+</tr>
+<tr>
+<td>Wren's former partner</td>
+<td>The engineer Wren left behind, hunting her</td>
+<td>Wren's past brought this on the party</td>
+</tr>
+<tr>
+<td>Marcus's daughter</td>
+<td>Born 2011, she exists only if E-Corp rises</td>
+<td>Saving the world erases her</td>
+</tr>
+<tr>
+<td>Two people fused</td>
+<td>A permanent fusion of Delia's future self and someone else</td>
+<td>Explains conflicting clues; splits in two at half HP</td>
+</tr>
+<tr>
+<td>The speedster</td>
+<td>The Editor is fast enough to appear in several eras</td>
+<td>A boss fight against Time Dilation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="twist-options-who-sold-out-the-safehouse">Who sold out the safehouse?</h3>
+<p>A Revisionist cell member with a sick child and a MedCare debt; ARCHIVE, whose code was compromised; or the Curator himself (if he called the raid).</p></div></section><section id="hidden-truths-of-places-factions-and-the-calendar"><h2><span class="num">06</span>Hidden truths of places, factions and the calendar<a class="lk noprint" href="#hidden-truths-of-places-factions-and-the-calendar" aria-label="Link to this section">#</a></h2><div class="body"><p>These truths were taken out of the player docs. The players see the public face; you know what's underneath.</p>
+<h3 id="hidden-truths-of-places-factions-and-the-calendar-places">Places</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Public face</th>
+<th>The truth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Conservatory</td>
+<td>Broken into on June 13; strange plants</td>
+<td>Some plants are 70 million years old; the room is chronal residue for the Inkwell's ink</td>
+</tr>
+<tr>
+<td>Dr. Sadler's lab</td>
+<td>A botanist's lab</td>
+<td>She has Orb fragments she hasn't reported</td>
+</tr>
+<tr>
+<td>Physics building basement</td>
+<td>A small particle accelerator</td>
+<td>It can power the Inkwell's core (heist)</td>
+</tr>
+<tr>
+<td>Ashdown Clock Repair</td>
+<td>A grumpy clockmaker's shop</td>
+<td>Wren Halloway's home; the Inkwell's Nib (the stylus that steers it) and the first Fusion Harness are in the locked back room</td>
+</tr>
+<tr>
+<td>Pier 9 Lofts</td>
+<td>E&amp;C's office</td>
+<td>Harvest's source code; the server farm can compute the Inkwell's navigation lattice (the map that plots each jump's route)</td>
+</tr>
+<tr>
+<td>Thorne Capital</td>
+<td>A VC firm's tower</td>
+<td>Thorne's penthouse safe holds a Continuity relay that tracks chronal activity</td>
+</tr>
+<tr>
+<td>Halden Mint Museum</td>
+<td>Coins and a traveling clock exhibit</td>
+<td>Wren's 1974 clock hides the Inkwell's Anchor (the component that tells it where "home" is)</td>
+</tr>
+<tr>
+<td>Kessler Observatory</td>
+<td>Abandoned since 1979</td>
+<td>A failed Continuity test jump; the worst bleed zone in the city</td>
+</tr>
+<tr>
+<td>The Sorrento Club</td>
+<td>Vinnie's social club</td>
+<td>Vinnie watches the docks for "odd arrivals" on Thorne's payroll</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hidden-truths-of-places-factions-and-the-calendar-factions">Factions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Faction</th>
+<th>What the players can learn</th>
+<th>What's really going on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thorne Capital</td>
+<td>Rich, connected, generous</td>
+<td>Two Stitchers work as Thorne's "assistants"; problems disappear</td>
+</tr>
+<tr>
+<td>Ennis &amp; Corr</td>
+<td>A hot startup</td>
+<td>Delia answers to Thorne and the Editor; Marcus is in the dark</td>
+</tr>
+<tr>
+<td>Halden Courier</td>
+<td>A paper in decline</td>
+<td>Thorne Capital is quietly buying it</td>
+</tr>
+<tr>
+<td>Federal Task Force 9</td>
+<td>A government unit hunting "phenomena"</td>
+<td>Agent Prentiss will become E-Corp's first government partner</td>
+</tr>
+<tr>
+<td>Continuity Office</td>
+<td>E-Corp's time police</td>
+<td>Run by the Editor through Thorne in 2003 and Mass Effect from 20XX</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hidden-truths-of-places-factions-and-the-calendar-the-true-calendar">The true calendar</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fri, Jul 4, 2003</td>
+<td>Fireworks over the harbor; an anomaly makes one rocket burst in 1890s gaslight colors</td>
+</tr>
+<tr>
+<td>Tue, Sep 23</td>
+<td>The loop Tuesday begins (repeats until a Stitcher's anchor is broken)</td>
+</tr>
+<tr>
+<td>Fri, Oct 10</td>
+<td>Inspector Mass Effect's squad arrives with a Continuity pod</td>
+</tr>
+<tr>
+<td>Fri, Oct 31</td>
+<td>Tom meets April at the Courier at 9 p.m.; Stitchers come for him among the trick-or-treaters</td>
+</tr>
+<tr>
+<td>Nov 2003</td>
+<td>Thorne Capital closes E&amp;C's big funding round and buys the Courier</td>
+</tr>
+<tr>
+<td>Jan 2004</td>
+<td>Harvest's public beta launches, unless stopped</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="the-orb-and-the-inkwell-what-s-really-where"><h2><span class="num">07</span>The Orb and the Inkwell: what&#x27;s really where<a class="lk noprint" href="#the-orb-and-the-inkwell-what-s-really-where" aria-label="Link to this section">#</a></h2><div class="body"><p>The players know the Inkwell has five components; only you know where each one is. The Nib steers it, the ink reservoir holds the chronal residue it writes with, the power core supplies the energy for a jump, the navigation lattice plots the route, and the Anchor tells it where "home" is so jumps can return.</p>
+<h3 id="the-orb-and-the-inkwell-what-s-really-where-the-orb-s-last-spark">The Orb's last spark</h3>
+<p>The party learns of the spark in session 3, when the Orb glows near Wren's workshop. It can do one of these, ever: rewind six seconds for the whole party; ignite the Inkwell's power core (the energy source for a jump); or open a one-way window to 20XX for 10 seconds to speak to the Curator. Spending it on the Editor in the final fight removes their legendary actions. If it's used to rewind, one PC may come out Chrono-touched with dormant Rewind.</p>
+<h3 id="the-orb-and-the-inkwell-what-s-really-where-inkwell-components">Inkwell components</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Where it really is</th>
+<th>The challenge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nib</td>
+<td>Wren's locked back room</td>
+<td>Earn her trust: recover her clock from Vinnie without killing anyone</td>
+</tr>
+<tr>
+<td>Ink reservoir</td>
+<td>Residue from 3 sealed anomalies (the Conservatory counts as one)</td>
+<td>Seal 3 anomalies</td>
+</tr>
+<tr>
+<td>Power core</td>
+<td>The Halden State accelerator, or the Orb's spark</td>
+<td>A heist, or a sacrifice</td>
+</tr>
+<tr>
+<td>Navigation lattice</td>
+<td>Computed on E&amp;C's server farm at Pier 9</td>
+<td>Infiltrate the enemy</td>
+</tr>
+<tr>
+<td>Anchor</td>
+<td>Wren's 1974 clock in the Mint Museum, or a Stitcher's chrono-tether, or Mass Effect's Continuity pod</td>
+<td>A museum job, or a fight</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="npc-secrets-and-who-knows-what"><h2><span class="num">08</span>NPC secrets and who knows what<a class="lk noprint" href="#npc-secrets-and-who-knows-what" aria-label="Link to this section">#</a></h2><div class="body"><p>Many NPCs are pop-culture homages; the list of who references what is in the roster. Full NPC entries are in <a href="11%20NPC%20roster.html">NPC roster</a>. This is the short version for quick reference at the table.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>NPC</th>
+<th>Secret</th>
+<th>Knows</th>
+<th>Shares it if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Curator</td>
+<td>He's Tom; he chose the party as acceptable losses</td>
+<td>Everything about 2003</td>
+<td>Only through ARCHIVE glitches or the Orb's window</td>
+</tr>
+<tr>
+<td>Sgt. Drake IceMan</td>
+<td>His daughter exists only if E-Corp rises</td>
+<td>Goon tactics; Mass Effect's arrival window</td>
+<td>He's spared twice</td>
+</tr>
+<tr>
+<td>Inspector Mass Effect</td>
+<td>Arrives Oct 10 with a pod</td>
+<td>Continuity procedures</td>
+<td>Never</td>
+</tr>
+<tr>
+<td>ARCHIVE</td>
+<td>A degrading copy of the Curator's mind</td>
+<td>Fragments of the plan</td>
+<td>Glitches at random moments</td>
+</tr>
+<tr>
+<td>Tom Okafor</td>
+<td>The CD-R is hidden in a history book</td>
+<td>Harvest records users</td>
+<td>He trusts them (two scenes of real help)</td>
+</tr>
+<tr>
+<td>Marcus Ennis</td>
+<td>Doesn't know what Harvest does</td>
+<td>Thorne's money came suspiciously early</td>
+<td>Shown proof; Persuasion DC 15</td>
+</tr>
+<tr>
+<td>Wren Halloway</td>
+<td>She's from 20XX</td>
+<td>Everything about the Inkwell and the Office</td>
+<td>Her clock is returned without bloodshed</td>
+</tr>
+<tr>
+<td>Dr. Sadler</td>
+<td>Has Orb fragments</td>
+<td>The plants are 70 million years old</td>
+<td>She can study the Orb for a day</td>
+</tr>
+<tr>
+<td>Lt. Colombo</td>
+<td>His partner vanished in a bleed zone</td>
+<td>Five disappearances since 1999</td>
+<td>They help find his partner's trail</td>
+</tr>
+<tr>
+<td>April O'Neal</td>
+<td>She's being followed</td>
+<td>Tom's meeting: Oct 31, 9 p.m.</td>
+<td>They give her a story worth printing</td>
+</tr>
+<tr>
+<td>Vinnie Castellano</td>
+<td>He fences for Thorne</td>
+<td>Thorne pays him to watch the docks</td>
+<td>$5,000, or a convincing threat</td>
+</tr>
+<tr>
+<td>Fox Mullins</td>
+<td>Hours of anomaly tapes</td>
+<td>A map of every sighting</td>
+<td>They come on his show (+1 Heat)</td>
+</tr>
+<tr>
+<td>J. Jonas Delgado</td>
+<td>Thorne is buying the Courier</td>
+<td>The sale date</td>
+<td>It's in his desk drawer</td>
+</tr>
+<tr>
+<td>Delia Corr</td>
+<td>Recruited from the future in 2001</td>
+<td>The Editor's orders</td>
+<td>Never willingly</td>
+</tr>
+<tr>
+<td>Gordon Thorne</td>
+<td>A Stitcher since 1998</td>
+<td>The Office's plan for 2003</td>
+<td>Never</td>
+</tr>
+<tr>
+<td>Agent Prentiss</td>
+<td>Future E-Corp partner</td>
+<td>A file on every powered person</td>
+<td>Never</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="dm-only-powers-and-power-notes"><h2><span class="num">09</span>DM-only powers and power notes<a class="lk noprint" href="#dm-only-powers-and-power-notes" aria-label="Link to this section">#</a></h2><div class="body"><p>Full rules for the speedster and Rewind are in <a href="03%20Story%20and%20secrets.html">Story, secrets and reserved powers</a>. Neither is on the players' power list; grant them with "Other (granted by DM)" on the character sheet.</p>
+<h3 id="dm-only-powers-and-power-notes-speedster-twists">Speedster twists</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>The reveal</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tom runs</td>
+<td>His dormant speed surges on Oct 31; that's how he "vanishes"</td>
+<td>Session 12</td>
+</tr>
+<tr>
+<td>Mass Effect is fast</td>
+<td>Her countdown is Time Dilation</td>
+<td>Session 9</td>
+</tr>
+<tr>
+<td>Drake awakens</td>
+<td>His speed surges when he saves a PC</td>
+<td>Session 9 or 13</td>
+</tr>
+<tr>
+<td>A PC's power was misread</td>
+<td>It surges as speed at the Fracture</td>
+<td>Session 13</td>
+</tr>
+<tr>
+<td>The Editor's secret</td>
+<td>How they appear in several eras so quickly</td>
+<td>Session 14</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dm-only-powers-and-power-notes-rewind-twists">Rewind twists</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>The reveal</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The loop's anchor</td>
+<td>The Stitcher running the loop Tuesday has Rewind and is dying of it</td>
+<td>Session 8</td>
+</tr>
+<tr>
+<td>Wren's secret</td>
+<td>Rewind is how she survived 31 years undetected</td>
+<td>Session 3 or 11</td>
+</tr>
+<tr>
+<td>Thorne's rewind</td>
+<td>His six-second rewind is a power, not a gadget</td>
+<td>Session 7</td>
+</tr>
+<tr>
+<td>The Orb's spark</td>
+<td>Spending it on a rewind leaves a PC with dormant Rewind</td>
+<td>Whenever it's spent</td>
+</tr>
+<tr>
+<td>The Curator's tell</td>
+<td>Old Tom has lived raid night many times</td>
+<td>Session 10 or 12</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dm-only-powers-and-power-notes-notes-for-every-power">Notes for every power</h3>
+<ul>
+<li><strong>Dormant powers:</strong> let players pick a power but not use it, or keep it secret and reveal it with the first surge. Build each powered PC's trigger into an early session.</li>
+<li><strong>Awakening:</strong> three surges is the default; a story moment is better.</li>
+<li><strong>Fusion:</strong> memory bleed surfaces secrets after every fusion. A fused Stitcher can't recall home. The Continuity Office feels fusions: more than one a week brings a Stitcher. Twists: Drake fuses with a PC; a PC fuses with young Tom on Oct 31; the Editor is two people fused; two of Mass Effect's Enforcers fuse mid-fight.</li>
+<li><strong>Regeneration:</strong> a regenerated PC has a face no one is hunting (new IDs needed). Allies need a recognition scene. Stitchers lose track of them until they use their power. The Curator reacts strangely: he's seen one before. Mid-fight regenerations knock PCs out, so make holding one off tense and the trip to the regeneration bay a scene.</li>
+</ul></div></section><section id="the-session-arc-with-every-reveal"><h2><span class="num">10</span>The session arc with every reveal<a class="lk noprint" href="#the-session-arc-with-every-reveal" aria-label="Link to this section">#</a></h2><div class="body"><p>Fifteen sessions in three acts, levels 3 to 12. Scene-by-scene play is in <a href="12%20Adventure%20guide.html">Adventure guide</a>; this table tracks what the players learn and when.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Title</th>
+<th>Core scene</th>
+<th>What's revealed</th>
+<th>Level after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Setup</td>
+<td>Characters, dossier, "what E-Corp took"</td>
+<td>Nothing; the dossier's praise is a lie</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>The Raid and the Fall</td>
+<td>Goon breach, the jump, the Conservatory chimera</td>
+<td>Drake landed too (gunfire across campus)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Nobody from Nowhere</td>
+<td>Survival in 2003; Colombo's case</td>
+<td>Dossier page 1: fund the mission, find the Inkwell</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The Clockmaker</td>
+<td>Wren's test at Vinnie's warehouse</td>
+<td>The Orb has one spark; history is propaganda; Wren is from 20XX (hinted)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The Second Page</td>
+<td>Drake ambush</td>
+<td>Dossier page 2: Tom, E&amp;C, Oct 31; Stitchers exist</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Inside Ennis &amp; Corr</td>
+<td>Infiltration</td>
+<td>Harvest records everything; young Tom feels familiar</td>
+<td>5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The Blackout Job</td>
+<td>Aug 14 heist</td>
+<td>Stitchers hunt in the dark; anomalies across the city</td>
+<td>6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Thorne's Gala</td>
+<td>Social heist</td>
+<td>Thorne is a Stitcher; Delia was recruited</td>
+<td>7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The Loop</td>
+<td>Repeating Tuesday</td>
+<td>A Stitcher anchors the loop (Rewind twist optional)</td>
+<td>7</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Mass Effect Arrives</td>
+<td>Parking garage fight</td>
+<td>Mass Effect's pod; Drake's daughter; Drake chooses a side</td>
+<td>8</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The Curator's Notes</td>
+<td>Reading the pod logs</td>
+<td>The party was chosen as acceptable losses</td>
+<td>9</td>
+</tr>
+<tr>
+<td>11</td>
+<td>First Jump</td>
+<td>The Inkwell's test</td>
+<td>A future that's worse in a new way</td>
+<td>10</td>
+</tr>
+<tr>
+<td>12</td>
+<td>October 31</td>
+<td>Halloween at the Courier</td>
+<td>The Curator is Tom (CD-R handwriting)</td>
+<td>11</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Fracture</td>
+<td>Three eras at once</td>
+<td>Paradox at 10; possible speedster twist</td>
+<td>11</td>
+</tr>
+<tr>
+<td>14</td>
+<td>The Editor</td>
+<td>The Ink Room</td>
+<td>The Editor's identity</td>
+<td>12</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Revision</td>
+<td>The ending</td>
+<td>What happened to what E-Corp took from each PC</td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="secret-handouts"><h2><span class="num">11</span>Secret handouts<a class="lk noprint" href="#secret-handouts" aria-label="Link to this section">#</a></h2><div class="body"><p>These were moved out of the player handouts doc. Give each one only when its session comes.</p>
+<h3 id="secret-handouts-dossier-page-1-decoded-in-session-2">Dossier page 1 (decoded in session 2)</h3>
+<blockquote>
+<p>Objective one: secure funding of $150,000 by October 1. Objective two: locate the Inkwell, hidden in this era by a defector. Trust no one with a watch that has no numbers.</p>
+</blockquote>
+<h3 id="secret-handouts-dossier-page-2-decoded-in-session-4">Dossier page 2 (decoded in session 4)</h3>
+<blockquote>
+<p>Ennis &amp; Corr, Pier 9 Lofts. Thomas Okafor, QA. October 31. He must reach the newspaper. Everything depends on it.</p>
+</blockquote>
+<h3 id="secret-handouts-the-curator-s-selection-notes-session-10">The Curator's selection notes (session 10)</h3>
+<blockquote>
+<p>Candidates chosen for minimal historical weight. No descendants of note. No associations that propagate. If lost in transit, timeline disturbance negligible. Acceptable losses. Tell them they are special. They will need to believe it.</p>
+</blockquote>
+<h3 id="secret-handouts-halden-courier-november-1-2003">Halden Courier, November 1, 2003</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>If</th>
+<th>Headline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tom is taken (original history)</td>
+<td>"Local Engineer Missing After Halloween Night"</td>
+</tr>
+<tr>
+<td>Tom is saved</td>
+<td>"Whistleblower Alleges Local Software Secretly Records Users"</td>
+</tr>
+<tr>
+<td>Tom is saved but April's story is killed</td>
+<td>"Courier Under New Ownership; Editor Resigns"</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="secret-handouts-the-cd-r-label-session-12">The CD-R label (session 12)</h3>
+<p>Tom's Harvest backup is labeled in looping handwriting: "For when it matters. —T." Show it after the players have seen the Curator's handwriting on the dossier.</p></div></section><section id="the-stitchers-of-halden-bay"><h2><span class="num">12</span>The Stitchers of Halden Bay<a class="lk noprint" href="#the-stitchers-of-halden-bay" aria-label="Link to this section">#</a></h2><div class="body"><p>Five named Stitchers work the city in 2003, plus Thorne. Each has a cover life, a habit that gives them away, and a reason to be in a scene. Use Stitcher stats from the bestiary.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stitcher</th>
+<th>Cover</th>
+<th>Tell</th>
+<th>Job</th>
+<th>Where you'll meet them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mr. Smith</td>
+<td>Thorne's executive assistant</td>
+<td>Calls everyone "Mister"; earpiece; straightens his tie before a fight; watch with no numbers</td>
+<td>Thorne's right hand; handles "problems"</td>
+<td>The gala; Thorne Capital</td>
+</tr>
+<tr>
+<td>Ms. Sloane</td>
+<td>E&amp;C's new head of HR</td>
+<td>Uses 20XX slang ("lapsed," "subbed") under stress</td>
+<td>Watches Tom; reports to Delia</td>
+<td>Inside E&amp;C</td>
+</tr>
+<tr>
+<td>"The Janitor"</td>
+<td>Night janitor at Halden State</td>
+<td>Nobody knows his real name; wages a petty prank war on one PC; knows every door code without being told</td>
+<td>Guards the Conservatory residue; anchored the July 4 anomaly</td>
+<td>Session 1 aftermath; physics building heist</td>
+</tr>
+<tr>
+<td>Lena Cho</td>
+<td>Courier intern</td>
+<td>Writes notes in red ink</td>
+<td>Watches April O'Neal; reports on Tom's contact</td>
+<td>The Courier; Oct 31</td>
+</tr>
+<tr>
+<td>The Grady twins</td>
+<td>Bike couriers</td>
+<td>Always arrive together, even when they shouldn't be able to; finish each other's sentences: "Come play with us"</td>
+<td>Muscle and pursuit; run the loop Tuesday anchor</td>
+<td>Chases; session 8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-stitchers-of-halden-bay-using-them">Using them</h3>
+<ul>
+<li>One Stitcher per session at most until Act 2; let the players spot tells before they fight.</li>
+<li>A captured Stitcher talks only if their tether is broken first (they can't recall home).</li>
+<li>Each defeated Stitcher's tether can serve as the Inkwell's Anchor (the component that tells it where "home" is), or a Fusion Harness part.</li>
+</ul></div></section><section id="the-continuity-office-s-playbook"><h2><span class="num">13</span>The Continuity Office&#x27;s playbook<a class="lk noprint" href="#the-continuity-office-s-playbook" aria-label="Link to this section">#</a></h2><div class="body"><p>The Office reacts to the party in steps, driven by Paradox and by how close the party gets to Tom and Harvest. Move one rung at a time so every escalation feels earned.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>The Office's response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Party lands (Paradox 0 to 2)</td>
+<td>Thorne notes a chronal spike at the Conservatory; The Janitor watches the site</td>
+</tr>
+<tr>
+<td>Paradox 3 to 4, or the party asks about E&amp;C</td>
+<td>A Stitcher tails one PC for a week; no contact</td>
+</tr>
+<tr>
+<td>Paradox 5 to 6, or the party gets inside E&amp;C</td>
+<td>Ms. Sloane starts feeding the party false leads; Vinnie is paid to make trouble</td>
+</tr>
+<tr>
+<td>The party contacts Tom or April</td>
+<td>Lena Cho and the Grady twins move to protect the October 31 plan; an "accident" is staged for one PC</td>
+</tr>
+<tr>
+<td>The party exposes Thorne</td>
+<td>Thorne goes to ground; two Stitchers hunt the party directly</td>
+</tr>
+<tr>
+<td>Paradox 7+, or the party gets a working Inkwell</td>
+<td>The Editor sends Mass Effect's squad early (move her arrival up to the next session)</td>
+</tr>
+<tr>
+<td>The party saves Tom</td>
+<td>Momentum: history tries again; someone else at E&amp;C finds Harvest's secret by Thanksgiving</td>
+</tr>
+<tr>
+<td>The party reaches the Ink Room</td>
+<td>The Editor fights personally</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-continuity-office-s-playbook-what-the-office-never-does">What the Office never does</h3>
+<ul>
+<li>It never kills a historically important person; it archives them instead.</li>
+<li>It avoids public firefights in 2003; Goons appear only once the Office gives up on subtlety.</li>
+<li>It never tells Delia the whole truth about her future self.</li>
+</ul></div></section><section id="if-the-party-does-something-unexpected"><h2><span class="num">14</span>If the party does something unexpected<a class="lk noprint" href="#if-the-party-does-something-unexpected" aria-label="Link to this section">#</a></h2><div class="body"><p>Players will skip the plot, kill the wrong person or go to the press in week one. Here's how the world answers.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>If the party...</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kills Delia early</td>
+<td>+3 Paradox; the Editor flickers and returns as someone else (Marcus's daughter option takes over). Thorne pushes Harvest through Marcus instead</td>
+</tr>
+<tr>
+<td>Kills Thorne</td>
+<td>His tether recalls him home unless broken; if he truly dies, the Editor sends Mass Effect early</td>
+</tr>
+<tr>
+<td>Tells Tom everything on day one</td>
+<td>He panics and goes to the police; Agent Prentiss takes the case and Tom's story is buried</td>
+</tr>
+<tr>
+<td>Goes straight to the press</td>
+<td>J. Jonas Delgado laughs them out, unless they have proof (the CD-R)</td>
+</tr>
+<tr>
+<td>Goes to the police</td>
+<td>Colombo listens; Prentiss takes over within a week (+2 Heat)</td>
+</tr>
+<tr>
+<td>Sells 20XX tech for money</td>
+<td>+3 Paradox; E-Corp's rise speeds up by a year in the future echoes</td>
+</tr>
+<tr>
+<td>Ignores the mission and lives in 2003</td>
+<td>Anomalies grow every month; by October, the Fracture comes to them</td>
+</tr>
+<tr>
+<td>Joins E-Corp's side</td>
+<td>Thorne welcomes them; the Curator's window (via the Orb) begs them to reconsider</td>
+</tr>
+<tr>
+<td>Kills Drake</td>
+<td>His daughter vanishes from a photo in a later session; Mass Effect arrives angrier</td>
+</tr>
+<tr>
+<td>Never finds Wren</td>
+<td>Fox Mullins' anomaly map points to her shop; Colombo finds the 1972 patent</td>
+</tr>
+<tr>
+<td>Spends the Orb's spark early</td>
+<td>The power core (the Inkwell's energy source) must come from the accelerator heist</td>
+</tr>
+<tr>
+<td>Destroys Harvest's servers</td>
+<td>A backup exists at Thorne Capital; destroying both is a large change (+3 Paradox)</td>
+</tr>
+<tr>
+<td>A PC dies for good</td>
+<td>Their player can take over Drake, Tom (after Oct 31) or Wren as a PC</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="future-echoes-and-the-endings-in-detail"><h2><span class="num">15</span>Future echoes and the endings in detail<a class="lk noprint" href="#future-echoes-and-the-endings-in-detail" aria-label="Link to this section">#</a></h2><div class="body"><p>Future echoes show the party what their changes did. Show one at the end of each act and whenever a Ripple card rolls a 6.</p>
+<h3 id="future-echoes-and-the-endings-in-detail-future-echoes">Future echoes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Echo the party sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tom is saved</td>
+<td>A 20XX headline: "Founder's Day cancelled"; Harvest never launched under that name</td>
+</tr>
+<tr>
+<td>Marcus turns on Delia</td>
+<td>E-Corp's logo has two bars instead of three</td>
+</tr>
+<tr>
+<td>Thorne exposed</td>
+<td>The Continuity Office's crest is cracked in every echo</td>
+</tr>
+<tr>
+<td>Courier saved from Thorne</td>
+<td>A 2010 newspaper still exists, investigating E-Corp</td>
+</tr>
+<tr>
+<td>20XX tech sold</td>
+<td>E-Corp's rise comes a year earlier; tiers are harsher</td>
+</tr>
+<tr>
+<td>Wren protected</td>
+<td>A small Revisionist museum of clocks exists in 20XX</td>
+</tr>
+<tr>
+<td>Drake spared and turned</td>
+<td>His daughter appears in an echo, unregistered and free</td>
+</tr>
+<tr>
+<td>Harvest servers destroyed</td>
+<td>The future is darker in a different way: a rival corp fills the gap</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="future-echoes-and-the-endings-in-detail-the-endings">The endings</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ending</th>
+<th>How it's reached</th>
+<th>The world after</th>
+<th>The Curator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restore</td>
+<td>Repair the timeline, keep Tom's story small, return to 20XX</td>
+<td>E-Corp exists but weaker: tiers soften, subscriptions are cheaper</td>
+<td>Lives; thanks them, and admits why he chose them</td>
+</tr>
+<tr>
+<td>Rewrite</td>
+<td>Save Tom, expose Harvest, break Thorne and the Editor</td>
+<td>E-Corp never forms; an unknown future</td>
+<td>Never exists; young Tom lives an ordinary life</td>
+</tr>
+<tr>
+<td>Create</td>
+<td>Stitch together the best pieces of several timelines with the Inkwell</td>
+<td>Something new that each player helps describe</td>
+<td>Becomes whoever the party decides</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="future-echoes-and-the-endings-in-detail-the-last-scene">The last scene</h3>
+<p>Go back to session 0's answers: what E-Corp took from each PC. In the final scene, show what happened to that thing in the new world, one PC at a time. In the Rewrite ending, some PCs may never be born: let them choose to stay in 2003 as ghosts of a world that won't happen, or to fade.</p></div></section></div>
+  <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
+</main>
+</div>
+<button class="btn noprint" id="top" aria-label="Back to top">↑ Top</button>
+<script>// shared: theme, text size, dice roller. Exposes window.R.roll(label, mod)
+(function(){
+const st={get(k){try{return localStorage.getItem('rev:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('rev:'+k,v)}catch(e){}}};
+window.RS=st;
+const root=document.documentElement;
+const th=st.get('theme');if(th)root.dataset.theme=th;
+const fs=+st.get('fs');if(fs)root.style.setProperty('--fs',fs+'px');
+window.toggleTheme=function(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';st.set('theme',root.dataset.theme)};
+window.textSize=function(d){let v=parseFloat(getComputedStyle(root).getPropertyValue('--fs'))||16;v=Math.min(21,Math.max(13,v+d));root.style.setProperty('--fs',v+'px');st.set('fs',v)};
+
+const wrap=document.createElement('div');wrap.id='dice';wrap.className='noprint';
+wrap.innerHTML=`<div id="dicePanel" hidden role="dialog" aria-label="Dice roller">
+<div class="row">${[4,6,8,10,12,20,100].map(n=>`<button class="btn" data-die="${n}">d${n}</button>`).join('')}</div>
+<div class="row" style="align-items:center;justify-content:space-between">
+<label>Dice <input type="number" id="dN" value="1" min="1" max="20"></label>
+<label>Bonus <input type="number" id="dM" value="0"></label></div>
+<div class="seg" style="margin-bottom:8px"><button id="dDis" aria-pressed="false">Disadvantage</button><button id="dNorm" aria-pressed="true">Normal</button><button id="dAdv" aria-pressed="false">Advantage</button></div>
+<div id="dRes" aria-live="polite">–</div><div id="dDet">Pick a die</div><ul id="dHist"></ul></div>
+<button class="btn primary" id="diceBtn" aria-expanded="false">Roll dice</button>`;
+document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(wrap));
+let mode='norm';
+const $=id=>wrap.querySelector('#'+id);
+const d=n=>1+Math.floor(Math.random()*n);
+function show(label,total,detail,cls){const r=$('dRes');r.textContent=total;r.className=cls||'';$('dDet').textContent=detail;
+  const li=document.createElement('li');li.innerHTML=`<span></span><b></b>`;li.firstChild.textContent=label;li.lastChild.textContent=total;$('dHist').prepend(li);while($('dHist').children.length>8)$('dHist').lastChild.remove()}
+function rollDie(n){const cnt=Math.max(1,Math.min(20,+$('dN').value||1)),mod=+$('dM').value||0;
+  if(n===20&&cnt===1&&mode!=='norm'){const a=d(20),b=d(20),k=mode==='adv'?Math.max(a,b):Math.min(a,b);show('d20 '+(mode==='adv'?'adv':'dis')+(mod?(mod>0?' +':' ')+mod:''),k+mod,`rolled ${a} and ${b}, kept ${k}`+(mod?` ${mod>0?'+':'−'} ${Math.abs(mod)}`:''),k===20?'nat20':k===1?'nat1':'');return}
+  const rs=Array.from({length:cnt},()=>d(n)),s=rs.reduce((x,y)=>x+y,0);
+  show(`${cnt}d${n}`+(mod?(mod>0?' +':' ')+mod:''),s+mod,`[${rs.join(', ')}]`+(mod?` ${mod>0?'+':'−'} ${Math.abs(mod)}`:''),n===20&&cnt===1?(rs[0]===20?'nat20':rs[0]===1?'nat1':''):'')}
+window.R={roll(label,mod){open(true);const a=d(20),b=d(20);let k=a,det='rolled '+a;
+  if(mode!=='norm'){k=mode==='adv'?Math.max(a,b):Math.min(a,b);det=`rolled ${a} and ${b}, kept ${k}`}
+  show(label+(mode==='adv'?' (adv)':mode==='dis'?' (dis)':''),k+mod,det+` ${mod>=0?'+':'−'} ${Math.abs(mod)}`,k===20?'nat20':k===1?'nat1':'')}};
+function open(v){const p=$('dicePanel');p.hidden=v===undefined?!p.hidden:!v;$('diceBtn').setAttribute('aria-expanded',String(!p.hidden));$('diceBtn').textContent=p.hidden?'Roll dice':'Close'}
+wrap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='diceBtn')return open();
+  if(b.dataset.die)return rollDie(+b.dataset.die);
+  if(['dDis','dNorm','dAdv'].includes(b.id)){mode={dDis:'dis',dNorm:'norm',dAdv:'adv'}[b.id];['dDis','dNorm','dAdv'].forEach(i=>$(i).setAttribute('aria-pressed',String(i===b.id)))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dicePanel').hidden&&!e.target.closest('input,textarea,select'))open(false)});
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const secs=[...document.querySelectorAll('#content section')];
+const bodies=secs.map(s=>s.querySelector('.body'));
+const orig=bodies.map(b=>b.innerHTML);
+const grps=[...document.querySelectorAll('nav .grp')];
+let marks=[],cur=-1,t=0,secN=0;
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function hl(el,re){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{if(!re.test(n.nodeValue)){re.lastIndex=0;return}re.lastIndex=0;const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(re,(m,i)=>{f.append(n.nodeValue.slice(last,i));const k=document.createElement('mark');k.textContent=m;f.append(k);last=i+m.length});f.append(n.nodeValue.slice(last));n.replaceWith(f)})}
+function search(){
+  const q=$('q').value.trim();const words=q.split(/\s+/).filter(w=>w.length>0);
+  secs.forEach((s,i)=>{bodies[i].innerHTML=orig[i];s.hidden=false});
+  grps.forEach(g=>{g.classList.remove('none');g.querySelector('.n').textContent=''});
+  $('none').hidden=true;marks=[];cur=-1;
+  if(!q){$('snav').hidden=true;spy();return}
+  const has=txt=>{txt=txt.toLowerCase();return words.every(w=>txt.includes(w.toLowerCase()))};
+  const re=new RegExp(words.map(esc).sort((a,b)=>b.length-a.length).join('|'),'gi');
+  let secCount=0;
+  secs.forEach((s,i)=>{const b=bodies[i];const title=s.querySelector('h2').textContent;
+    if(!has(title)){
+      // filter blocks inside, grouped by h3
+      let groupH=null,groupHit=false,groupEls=[];const kids=[...b.children];
+      const flushG=()=>{if(groupH){const hm=has(groupH.textContent);if(hm){groupEls.forEach(e=>{e.hidden=false;e.querySelectorAll('[hidden]').forEach(x=>x.hidden=false)})}groupH.hidden=!(hm||groupHit)}};
+      kids.forEach(el=>{
+        if(el.tagName==='H3'){flushG();groupH=el;groupHit=false;groupEls=[];return}
+        groupEls.push(el);let hit=false;
+        const tbl=el.matches('.tw')?el.querySelector('table'):null;
+        if(tbl){tbl.querySelectorAll('tbody tr').forEach(tr=>{const m=has(tr.textContent);tr.hidden=!m;hit=hit||m})}
+        else if(el.matches('ul,ol')){el.querySelectorAll(':scope>li').forEach(li=>{const m=has(li.textContent);li.hidden=!m;hit=hit||m})}
+        else hit=has(el.textContent);
+        el.hidden=!hit;if(hit)groupHit=true});
+      flushG();
+      if(!b.querySelector(':scope>:not([hidden])')){s.hidden=true;grps[i].classList.add('none');return}
+    }
+    hl(s,re);const n=s.querySelectorAll('mark').length;secCount++;
+    grps[i].querySelector('.n').textContent=n||'';
+  });
+  marks=[...document.querySelectorAll('#content mark')].filter(m=>!m.closest('[hidden]'));
+  $('snav').hidden=false;
+  $('qc').textContent=marks.length?`${marks.length} match${marks.length>1?'es':''} in ${secCount} section${secCount>1?'s':''}`:'No matches';
+  $('none').hidden=secCount>0;secN=secCount;
+  if(marks.length)go(0,false);spy();
+}
+function go(i,scroll=true){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(i+marks.length)%marks.length;marks[cur].classList.add('cur');
+  $('qc').textContent=`${cur+1} of ${marks.length} · ${secN} section${secN>1?'s':''}`;if(scroll)marks[cur].scrollIntoView({block:'center',behavior:'smooth'})}
+$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(search,140)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(marks.length)go(cur+(e.shiftKey?-1:1));closeDrawer()}if(e.key==='Escape'){$('q').value='';search();$('q').blur()}});
+$('q').addEventListener('focus',()=>$('kh').hidden=true);$('q').addEventListener('blur',()=>$('kh').hidden=!!$('q').value);
+$('qn').onclick=()=>go(cur+1);$('qp').onclick=()=>go(cur-1);$('qx').onclick=()=>{$('q').value='';search();$('kh').hidden=false};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,textarea,select')){e.preventDefault();openDrawer();$('q').focus()}});
+// drawer (mobile)
+const openDrawer=()=>{if(innerWidth<=900)document.body.classList.add('drawer')};
+const closeDrawer=()=>document.body.classList.remove('drawer');
+$('menu').onclick=openDrawer;$('msearch').onclick=()=>{openDrawer();setTimeout(()=>$('q').focus(),50)};
+document.addEventListener('click',e=>{if(document.body.classList.contains('drawer')&&!e.target.closest('aside,#menu,#msearch'))closeDrawer()});
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))closeDrawer()});
+// scrollspy
+const navA=grps.map(g=>g.querySelector(':scope>a'));
+function spy(){let idx=0;const y=Math.min(140,innerHeight*.25);secs.forEach((s,i)=>{if(!s.hidden&&s.getBoundingClientRect().top<=y)idx=i});
+  if(innerHeight+scrollY>=document.body.scrollHeight-4){for(let i=secs.length-1;i>=0;i--)if(!secs[i].hidden){idx=i;break}}
+  grps.forEach((g,i)=>{g.classList.toggle('open',i===idx);navA[i].classList.toggle('on',i===idx)});
+  const subs=[...grps[idx].querySelectorAll('.subs a')];let si=-1;subs.forEach((a,j)=>{const h=document.getElementById(a.hash.slice(1));if(h&&!h.hidden&&h.getBoundingClientRect().top<=y)si=j});
+  subs.forEach((a,j)=>a.classList.toggle('on',j===si));
+  $('top').classList.toggle('show',scrollY>600)}
+let raf=0;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(spy)},{passive:true});
+$('top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+spy();
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
