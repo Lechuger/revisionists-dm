@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -182,7 +185,7 @@ section>h2:hover .lk{opacity:1}
 <div class="app">
 <aside>
   <div class="brand"><h1>Bestiary</h1><span class="badge dm">DM only</span></div>
-  <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="Player%20Guide.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="index.html">DM guide</option><option value="Campaign%20Bible.html">Campaign bible</option><option value="03%20Story%20and%20secrets.html">Story and secrets</option><option value="11%20NPC%20roster.html">NPC roster</option><option value="12%20Adventure%20guide.html">Adventure guide</option><option value="13%20Bestiary.html" selected>Bestiary</option><option value="14%20Maps%20tables%20and%20handouts.html">Maps and handouts</option><option value="Character%20Sheet.html">Character sheet</option></select></div>
+  <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="Player%20Guide.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="index.html">DM guide</option><option value="Campaign%20Bible.html">Campaign bible</option><option value="03%20DM-only%20powers.html">DM-only powers</option><option value="11%20NPC%20roster.html">NPC roster</option><option value="12%20Adventure%20guide.html">Adventure guide</option><option value="13%20Bestiary.html" selected>Bestiary</option><option value="14%20Maps%20tables%20and%20handouts.html">Maps and handouts</option><option value="Character%20Sheet.html">Character sheet</option><option value="Wiki.html">Lore wiki</option></select></div>
   <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
   <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
   <nav id="nav"><div class="grp"><a href="#2003-opponents"><span>2003 opponents</span><span class="n"></span></a><div class="subs"><a href="#2003-opponents-named-variants">Named variants</a></div></div><div class="grp"><a href="#e-corp-forces"><span>E-Corp forces</span><span class="n"></span></a></div><div class="grp"><a href="#anomalies-and-the-final-boss"><span>Anomalies and the final boss</span><span class="n"></span></a><div class="subs"><a href="#anomalies-and-the-final-boss-the-editor-cr-12">The Editor (CR 12)</a></div></div></nav>
@@ -261,8 +264,8 @@ section>h2:hover .lk{opacity:1}
 <td>16</td>
 <td>45</td>
 <td>30</td>
-<td>Two attacks: assault rifle +5, 2d8+3; burst fire DC 13</td>
-<td>Flashbang once per fight; shields give three-quarters cover</td>
+<td>Two attacks: assault rifle +5, 2d8+3; burst fire DC 15</td>
+<td>Flashbang once per fight; riot shields (+2 AC, or braced for three-quarters cover against pistols)</td>
 <td>Stacks at doors, breaches with a flashbang, moves as a team of 4</td>
 </tr>
 </tbody>
@@ -270,7 +273,7 @@ section>h2:hover .lk{opacity:1}
 <h3 id="2003-opponents-named-variants">Named variants</h3>
 <ul>
 <li><strong>Lt. Ray Colombo:</strong> use the patrol officer stats with 45 HP, +6 to Insight and Investigation, and a .357 revolver that deals 2d8+2.</li>
-<li><strong>Agent Kay Prentiss:</strong> use the task force agent stats with 60 HP. She carries a dart gun loaded with sedatives: a target must pass a DC 14 Con save or fall unconscious for 1 minute, and powered targets make the save with disadvantage.</li>
+<li><strong>Agent Kay Prentiss:</strong> use the task force agent stats with 60 HP. He carries a dart gun loaded with sedatives: a target must pass a DC 14 Con save or fall unconscious for 1 minute, and powered targets make the save with disadvantage. A sleeping target wakes up if it takes damage, or if someone uses an action to shake it awake.</li>
 <li><strong>Vinnie Castellano</strong> never fights himself. There are always four mob enforcers at the Sorrento Club to do it for him.</li>
 </ul></div></section><section id="e-corp-forces"><h2><span class="num">02</span>E-Corp forces<a class="lk noprint" href="#e-corp-forces" aria-label="Link to this section">#</a></h2><div class="body"><p>E-Corp's troops outgun anything that exists in 2003. Send Goon minions in groups of four, and keep the named enemies rare so they feel dangerous.</p>
 <div class="tw"><table>
@@ -363,13 +366,13 @@ section>h2:hover .lk{opacity:1}
 <td>18</td>
 <td>136</td>
 <td>30</td>
-<td>Three attacks: antimatter pistol +8, 4d8 necrotic</td>
-<td>Countdown: says "three" on turn 1; on turn 3 every Goon she leads acts twice</td>
+<td>Three attacks: antimatter pistol +8, 2d8+4 necrotic</td>
+<td>Countdown: counts "one" on her first turn and "two" on her second; on "three" (her third turn) every Goon she leads takes two turns</td>
 <td>Stays at range behind minions; always keeps an exit</td>
 </tr>
 </tbody>
 </table></div>
-<p>If you use the twist where Mass Effect is a speedster (see the Story and secrets page), her countdown becomes Time Dilation: when she reaches "three," she takes two turns in a row.</p></div></section><section id="anomalies-and-the-final-boss"><h2><span class="num">03</span>Anomalies and the final boss<a class="lk noprint" href="#anomalies-and-the-final-boss" aria-label="Link to this section">#</a></h2><div class="body"><p>Anomalies are half creature and half broken physics. Each one has an era-based weakness that makes it fall apart, so reward players who work it out.</p>
+<p>If you use the twist where Mass Effect is a speedster (see the DM-only powers page), her countdown becomes Time Dilation: when she reaches "three," she takes two turns in a row.</p></div></section><section id="anomalies-and-the-final-boss"><h2><span class="num">03</span>Anomalies and the final boss<a class="lk noprint" href="#anomalies-and-the-final-boss" aria-label="Link to this section">#</a></h2><div class="body"><p>Anomalies are half creature and half broken physics. Each one has an era-based weakness that makes it fall apart, so reward players who work it out.</p>
 <div class="tw"><table>
 <thead>
 <tr>

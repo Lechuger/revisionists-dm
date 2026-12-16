@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -182,10 +185,10 @@ section>h2:hover .lk{opacity:1}
 <div class="app">
 <aside>
   <div class="brand"><h1>Campaign bible</h1><span class="badge dm">DM only</span></div>
-  <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="Player%20Guide.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="index.html">DM guide</option><option value="Campaign%20Bible.html" selected>Campaign bible</option><option value="03%20Story%20and%20secrets.html">Story and secrets</option><option value="11%20NPC%20roster.html">NPC roster</option><option value="12%20Adventure%20guide.html">Adventure guide</option><option value="13%20Bestiary.html">Bestiary</option><option value="14%20Maps%20tables%20and%20handouts.html">Maps and handouts</option><option value="Character%20Sheet.html">Character sheet</option></select></div>
+  <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="Player%20Guide.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="index.html">DM guide</option><option value="Campaign%20Bible.html" selected>Campaign bible</option><option value="03%20DM-only%20powers.html">DM-only powers</option><option value="11%20NPC%20roster.html">NPC roster</option><option value="12%20Adventure%20guide.html">Adventure guide</option><option value="13%20Bestiary.html">Bestiary</option><option value="14%20Maps%20tables%20and%20handouts.html">Maps and handouts</option><option value="Character%20Sheet.html">Character sheet</option><option value="Wiki.html">Lore wiki</option></select></div>
   <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
   <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
-  <nav id="nav"><div class="grp"><a href="#contents"><span>Contents</span><span class="n"></span></a><div class="subs"><a href="#contents-running-the-game">Running the game</a></div></div><div class="grp"><a href="#overview-and-dm-cheat-sheet"><span>Overview and DM cheat sheet</span><span class="n"></span></a><div class="subs"><a href="#overview-and-dm-cheat-sheet-pitch-for-players-read-aloud">Pitch for players (read aloud)</a><a href="#overview-and-dm-cheat-sheet-campaign-setup-defaults-change-freely">Campaign setup defaults (change freely)</a><a href="#overview-and-dm-cheat-sheet-what-do-i-roll-cheat-sheet">&quot;What do I roll?&quot; cheat sheet</a></div></div><div class="grp"><a href="#guns-how-they-roll"><span>Guns: how they roll</span><span class="n"></span></a><div class="subs"><a href="#guns-how-they-roll-core-gun-rules">Core gun rules</a><a href="#guns-how-they-roll-burst-and-full-auto-fire">Burst and full-auto fire</a><a href="#guns-how-they-roll-called-shots-optional">Called shots (optional)</a><a href="#guns-how-they-roll-cover-in-a-modern-world">Cover in a modern world</a><a href="#guns-how-they-roll-armor-in-2003">Armor in 2003</a><a href="#guns-how-they-roll-explosives">Explosives</a><a href="#guns-how-they-roll-making-gunfights-fun-not-swingy">Making gunfights fun, not swingy</a></div></div><div class="grp"><a href="#weapons-and-gear-2003-and-20xx"><span>Weapons and gear: 2003 and 20XX</span><span class="n"></span></a><div class="subs"><a href="#weapons-and-gear-2003-and-20xx-2003-weapons">2003 weapons</a><a href="#weapons-and-gear-2003-and-20xx-20xx-tech-the-party-may-have-brought">20XX tech the party may have brought</a><a href="#weapons-and-gear-2003-and-20xx-e-corp-only-hardware">E-Corp-only hardware</a><a href="#weapons-and-gear-2003-and-20xx-everyday-2003-prices-approximate">Everyday 2003 prices (approximate)</a></div></div><div class="grp"><a href="#superpowers"><span>Superpowers</span><span class="n"></span></a><div class="subs"><a href="#superpowers-how-a-power-works-at-the-table">How a power works at the table</a><a href="#superpowers-power-registry">Power registry</a><a href="#superpowers-powers-vs-2003-society">Powers vs 2003 society</a></div></div><div class="grp"><a href="#adapting-d-d-classes"><span>Adapting D&amp;D classes</span><span class="n"></span></a><div class="subs"><a href="#adapting-d-d-classes-global-changes">Global changes</a><a href="#adapting-d-d-classes-class-conversions">Class conversions</a><a href="#adapting-d-d-classes-spell-reflavor-cheat-sheet">Spell reflavor cheat sheet</a><a href="#adapting-d-d-classes-backgrounds-from-20xx">Backgrounds from 20XX</a><a href="#adapting-d-d-classes-ideas-for-a-well-balanced-party">Ideas for a well-balanced party</a></div></div><div class="grp"><a href="#time-mechanics-paradox-ripples-and-the-inkwell"><span>Time mechanics: Paradox, Ripples and the Inkwell</span><span class="n"></span></a><div class="subs"><a href="#time-mechanics-paradox-ripples-and-the-inkwell-what-changes-paradox">What changes Paradox</a><a href="#time-mechanics-paradox-ripples-and-the-inkwell-what-paradox-does">What Paradox does</a><a href="#time-mechanics-paradox-ripples-and-the-inkwell-ripples-tracking-consequences">Ripples: tracking consequences</a><a href="#time-mechanics-paradox-ripples-and-the-inkwell-anomalies">Anomalies</a><a href="#time-mechanics-paradox-ripples-and-the-inkwell-the-orb">The Orb</a><a href="#time-mechanics-paradox-ripples-and-the-inkwell-the-inkwell-the-party-s-time-machine">The Inkwell: the party&#x27;s time machine</a></div></div><div class="grp"><a href="#funding-the-mission"><span>Funding the mission</span><span class="n"></span></a><div class="subs"><a href="#funding-the-mission-what-the-money-buys">What the money buys</a><a href="#funding-the-mission-ways-to-earn-downtime-activities">Ways to earn: downtime activities</a><a href="#funding-the-mission-real-2003-events-a-time-traveler-could-exploit">Real 2003 events a time traveler could exploit</a><a href="#funding-the-mission-heist-hooks-in-halden-bay">Heist hooks in Halden Bay</a></div></div><div class="grp"><a href="#npcs"><span>NPCs</span><span class="n"></span></a></div><div class="grp"><a href="#campaign-structure"><span>Campaign structure</span><span class="n"></span></a></div><div class="grp"><a href="#enemy-stat-blocks"><span>Enemy stat blocks</span><span class="n"></span></a></div><div class="grp"><a href="#maps"><span>Maps</span><span class="n"></span></a><div class="subs"><a href="#maps-tips">Tips</a></div></div><div class="grp"><a href="#random-tables-and-extras"><span>Random tables and extras</span><span class="n"></span></a><div class="subs"><a href="#random-tables-and-extras-d20-anomalies">d20 anomalies</a><a href="#random-tables-and-extras-d12-2003-flavor">d12 2003 flavor</a><a href="#random-tables-and-extras-things-you-might-not-have-thought-of">Things you might not have thought of</a><a href="#random-tables-and-extras-handouts-to-make">Handouts to make</a><a href="#random-tables-and-extras-sources">Sources</a></div></div></nav>
+  <nav id="nav"><div class="grp"><a href="#contents"><span>Contents</span><span class="n"></span></a><div class="subs"><a href="#contents-running-the-game">Running the game</a></div></div><div class="grp"><a href="#overview-and-dm-cheat-sheet"><span>Overview and DM cheat sheet</span><span class="n"></span></a><div class="subs"><a href="#overview-and-dm-cheat-sheet-pitch-for-players-read-aloud">Pitch for players (read aloud)</a><a href="#overview-and-dm-cheat-sheet-campaign-setup-defaults-change-freely">Campaign setup defaults (change freely)</a><a href="#overview-and-dm-cheat-sheet-what-do-i-roll-cheat-sheet">&quot;What do I roll?&quot; cheat sheet</a></div></div><div class="grp"><a href="#every-system-in-brief"><span>Every system in brief</span><span class="n"></span></a><div class="subs"><a href="#every-system-in-brief-guns-and-combat">Guns and combat</a><a href="#every-system-in-brief-gear-and-tech">Gear and tech</a><a href="#every-system-in-brief-superpowers">Superpowers</a><a href="#every-system-in-brief-classes-and-backgrounds">Classes and backgrounds</a><a href="#every-system-in-brief-paradox-and-the-inkwell">Paradox and the Inkwell</a><a href="#every-system-in-brief-money-heat-and-heists">Money, Heat and heists</a><a href="#every-system-in-brief-maps-random-tables-and-handouts">Maps, random tables and handouts</a></div></div><div class="grp"><a href="#npcs"><span>NPCs</span><span class="n"></span></a></div><div class="grp"><a href="#campaign-structure"><span>Campaign structure</span><span class="n"></span></a></div></nav>
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
@@ -225,7 +228,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td><a href="07%20Superpowers.html">Superpowers</a></td>
-<td>Tiers, triggers and full rules for every player power, including Fusion</td>
+<td>Archetypes, picks, Traits and full rules for every player power, including Fusion</td>
 </tr>
 <tr>
 <td><a href="08%20Making%20a%20character.html">Making a character</a></td>
@@ -246,7 +249,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="contents-running-the-game">Running the game</h3>
-<p>These two pages are DM tools and contain plot, so keep them away from players.</p>
+<p>These pages are DM tools and contain plot, so keep them away from players. The DM guide (the DM lore bible) holds the true story, the clue trail and every twist.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -255,6 +258,14 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="03%20DM-only%20powers.html">DM-only powers and power notes</a></td>
+<td>The speedster, Rewind and Time energy, plus notes on Awakening, Fusion and regeneration</td>
+</tr>
+<tr>
+<td><a href="11%20NPC%20roster.html">NPC roster</a></td>
+<td>Every NPC's goals, secrets, voice and stats, and who knows what</td>
+</tr>
 <tr>
 <td><a href="12%20Adventure%20guide.html">Adventure guide</a></td>
 <td>Session-by-session play</td>
@@ -311,22 +322,26 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Hack a 2003 computer or network</td>
-<td>Int (Technology*) or Int + hacking kit; 20XX natives get advantage on 2003 systems</td>
+<td>Int (Technology); 20XX natives have advantage on 2003 systems</td>
 </tr>
 <tr>
-<td>Use a 2003 device for the first time (flip phone, fax, dial-up)</td>
-<td>Int (Technology) DC 10, or just let them fumble it for laughs</td>
+<td>Use a 2003 device for the first time</td>
+<td>Int (Technology) DC 10, or just let them fumble for laughs</td>
 </tr>
 <tr>
 <td>Recall a real 2003 fact</td>
 <td>Int (History) DC 15; on a fail, what you remember may not be right</td>
 </tr>
 <tr>
-<td>Blend in, act normal for 2003</td>
+<td>Blend in, act normal</td>
 <td>Cha (Deception) vs Wis (Insight); a bad roll means a future slang slip</td>
 </tr>
 <tr>
-<td>Fake ID, forged paperwork</td>
+<td>Know 2003 brands, slang, etiquette</td>
+<td>Int (Culture)</td>
+</tr>
+<tr>
+<td>Forge paperwork</td>
 <td>Dex + forgery kit DC 13 (DC 18 for passports or bank papers)</td>
 </tr>
 <tr>
@@ -335,31 +350,31 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Bypass an alarm, keypad or camera</td>
-<td>Int + electronics tools (or thieves' tools) DC 15</td>
+<td>Int + electronics tools DC 15</td>
 </tr>
 <tr>
 <td>Con a mark</td>
-<td>Cha (Deception) vs Insight; use Persuasion if they are telling the truth</td>
+<td>Cha (Deception) vs Insight; Persuasion if telling the truth</td>
 </tr>
 <tr>
 <td>Intimidate a thug</td>
-<td>Cha (Intimidation) DC = 10 + thug's Wis bonus + 2 per ally present</td>
+<td>Cha (Intimidation) DC 10 + thug's Wis bonus + 2 per ally present</td>
 </tr>
 <tr>
 <td>Spot a tail or a Stitcher</td>
 <td>Wis (Perception) vs Dex (Stealth)</td>
 </tr>
 <tr>
-<td>Research a person (library, early Google, microfiche)</td>
-<td>Int (Investigation); each hour gives one clue, DC 13</td>
+<td>Research a person</td>
+<td>Int (Investigation), one clue per hour, DC 13</td>
 </tr>
 <tr>
 <td>Street rumors</td>
-<td>Cha (Investigation) in the right neighborhood, or pay $20 to $200 for advantage</td>
+<td>Cha (Investigation) in the right neighborhood; paying $20 to $200 gives advantage</td>
 </tr>
 <tr>
 <td>Drive in a chase</td>
-<td>Dex + vehicles (land) proficiency; use the DMG chase complications</td>
+<td>Dex + vehicles (land)</td>
 </tr>
 <tr>
 <td>Repair or jury-rig tech</td>
@@ -367,511 +382,38 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>First aid on a gunshot</td>
-<td>Wis (Medicine) DC 12 stabilizes; DC 15 stops a Bleeding condition</td>
+<td>Wis (Medicine) DC 12 stabilizes; DC 15 ends Bleeding</td>
 </tr>
 <tr>
-<td>Card counting or gambling</td>
-<td>Int + gaming set vs house DC 15; three wins in a row draws casino security</td>
+<td>Gamble or count cards</td>
+<td>Int + gaming set vs DC 15</td>
 </tr>
 <tr>
 <td>Climb, jump, shove, break a door</td>
-<td>Str (Athletics); door DC 12 wood, 18 steel</td>
+<td>Str (Athletics); wooden door DC 12, steel DC 18</td>
 </tr>
 <tr>
 <td>Notice an anomaly</td>
-<td>Wis (Perception) DC 13, or Int (Arcana**) to understand it</td>
+<td>Wis (Perception) DC 13</td>
+</tr>
+<tr>
+<td>Understand an anomaly</td>
+<td>Int (Chronics) DC 15</td>
 </tr>
 </tbody>
-</table></div>
-<p>*Technology is a new Intelligence skill, covered in the class section. **Arcana is renamed Chronics, and covers knowledge of time physics and anomalies.</p></div></section><section id="guns-how-they-roll"><h2><span class="num">03</span>Guns: how they roll<a class="lk noprint" href="#guns-how-they-roll" aria-label="Link to this section">#</a></h2><div class="body"><p>A gun is just a ranged weapon. Roll a d20 and add your Dexterity modifier and proficiency bonus, then compare it to the target's AC. On a hit, roll the gun's damage dice and add your Dexterity modifier, and a natural 20 doubles the dice. That covers 90% of gunplay; everything below is optional flavor you can add as you like.</p>
-<p>The base numbers come from the official firearms table in the 5e Dungeon Master's Guide (p. 268): an automatic pistol deals 2d6, a revolver 2d8, an automatic rifle 2d8 with burst fire, a hunting rifle 2d10 and a shotgun 2d8. Both the <a target="_blank" rel="noopener" href="https://dnd5e.wikidot.com/firearms">DMG firearms rules on Wikidot</a> and <a target="_blank" rel="noopener" href="https://www.kassoon.com/dnd/2024/firearms-explosives">Kassoon's 2024 summary</a> are good references.</p>
-<h3 id="guns-how-they-roll-core-gun-rules">Core gun rules</h3>
-<ul>
-<li><strong>Proficiency.</strong> Pistols and revolvers count as simple weapons, while rifles, shotguns, SMGs and sniper rifles are martial. Anyone trained in martial weapons can use every gun.</li>
-<li><strong>Range.</strong> Every gun lists a normal and a long range in feet. Shooting past normal range gives you disadvantage, and you can't shoot past long range at all.</li>
-<li><strong>Point blank.</strong> Firing a rifle or shotgun while an enemy is within 5 feet gives you disadvantage. Pistols ignore this rule, because they're built for close work.</li>
-<li><strong>Reload.</strong> Each gun has a magazine size. When it runs dry, swapping in a new magazine takes a bonus action, while loading loose shells or a revolver takes a full action.</li>
-<li><strong>Ammo die (recommended).</strong> Instead of counting bullets, treat each spare magazine as an ammo die: a d8 for pistols and a d6 for rifles. After each fight, roll it, and on a 1 or 2 it shrinks a step, from d8 to d6 to d4 and then empty. This keeps ammo scarce without any bookkeeping.</li>
-<li><strong>Jams (optional).</strong> Cheap or improvised guns jam on a natural 1, and clearing the jam takes an action.</li>
-<li><strong>Sneak Attack works with guns.</strong> Rogues get it on any ranged hit when they have advantage or an ally next to the target.</li>
-</ul>
-<h3 id="guns-how-they-roll-burst-and-full-auto-fire">Burst and full-auto fire</h3>
-<ul>
-<li><strong>Burst fire (from the DMG).</strong> Instead of making one attack, spend 10 rounds to spray a 10-foot cube within normal range. Every creature in it makes a DC 15 Dexterity save, and those who fail take the gun's normal damage, without adding any modifier.</li>
-<li><strong>Suppressing fire (house rule).</strong> Spend 10 rounds and your action to cover a 15-foot cone or a doorway until your next turn. Any enemy who starts its turn there or moves into it makes a Wisdom save (DC 8 + proficiency + Dex). On a fail it cannot move closer to you and has disadvantage on attacks until its next turn. This is how you make firefights feel like firefights: people hide.</li>
-<li><strong>Double tap.</strong> With a semi-automatic pistol, you can fire twice with a single Attack action by taking −2 on both shots. You can only do it once per turn.</li>
-</ul>
-<h3 id="guns-how-they-roll-called-shots-optional">Called shots (optional)</h3>
-<p>A called shot aims at something specific. You take −5 on the attack, but if it hits you deal normal damage plus one of these effects:</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Target</th>
-<th>Effect on hit</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Legs</td>
-<td>Speed halved until healed or the end of the scene</td>
-</tr>
-<tr>
-<td>Weapon hand</td>
-<td>Con save (DC 8 + your prof + Dex) or drop what it holds</td>
-</tr>
-<tr>
-<td>Cover or light</td>
-<td>Destroy a light source, shatter glass, pop a tire</td>
-</tr>
-<tr>
-<td>Head</td>
-<td>Only on surprised or unaware targets: the hit is a critical</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="guns-how-they-roll-cover-in-a-modern-world">Cover in a modern world</h3>
-<p>The standard 5e cover rules apply: half cover gives +2 AC, three-quarters cover gives +5, and full cover blocks the shot entirely. But modern building materials change what actually counts as cover, as shown below.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Material</th>
-<th>Against pistols</th>
-<th>Against rifles</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Drywall, office cubicle</td>
-<td>Half cover (rounds punch through)</td>
-<td>No cover</td>
-</tr>
-<tr>
-<td>Car door</td>
-<td>Three-quarters</td>
-<td>Half</td>
-</tr>
-<tr>
-<td>Engine block, concrete pillar</td>
-<td>Full</td>
-<td>Full</td>
-</tr>
-<tr>
-<td>Brick wall</td>
-<td>Full</td>
-<td>Three-quarters after 3 hits</td>
-</tr>
-<tr>
-<td>Overturned table</td>
-<td>Half</td>
-<td>No cover</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="guns-how-they-roll-armor-in-2003">Armor in 2003</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Armor</th>
-<th>Type</th>
-<th>AC</th>
-<th>Notes</th>
-<th>2003 price</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Leather jacket</td>
-<td>Light</td>
-<td>11 + Dex</td>
-<td>Looks normal</td>
-<td>$150</td>
-</tr>
-<tr>
-<td>Concealable vest</td>
-<td>Light</td>
-<td>13 + Dex</td>
-<td>Invisible under a shirt</td>
-<td>$500</td>
-</tr>
-<tr>
-<td>Tactical vest with plates</td>
-<td>Medium</td>
-<td>15 + Dex (max 2)</td>
-<td>Disadvantage on Stealth; obvious</td>
-<td>$1,200</td>
-</tr>
-<tr>
-<td>Riot or SWAT armor</td>
-<td>Heavy</td>
-<td>17</td>
-<td>Str 13 needed; nobody blends in with this</td>
-<td>Police issue only</td>
-</tr>
-<tr>
-<td>E-Corp Goon carapace (20XX)</td>
-<td>Heavy</td>
-<td>18</td>
-<td>Resistance to piercing from 2003 guns</td>
-<td>Can't buy</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="guns-how-they-roll-explosives">Explosives</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Explosive</th>
-<th>Area</th>
-<th>Save</th>
-<th>Damage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Fragmentation grenade</td>
-<td>20-ft radius</td>
-<td>DC 15 Dex, half on success</td>
-<td>5d6 piercing</td>
-</tr>
-<tr>
-<td>Pipe bomb / dynamite stick</td>
-<td>5-ft radius</td>
-<td>DC 12 Dex, half on success</td>
-<td>3d6 bludgeoning (+1d6 per extra stick)</td>
-</tr>
-<tr>
-<td>Flashbang</td>
-<td>20-ft radius</td>
-<td>DC 13 Con</td>
-<td>Blinded and deafened until end of next turn</td>
-</tr>
-<tr>
-<td>Smoke grenade</td>
-<td>20-ft radius</td>
-<td>None</td>
-<td>Heavily obscured for 1 minute</td>
-</tr>
-<tr>
-<td>Molotov</td>
-<td>5-ft radius</td>
-<td>DC 12 Dex</td>
-<td>2d6 fire now, area burns for 1 minute</td>
-</tr>
-</tbody>
-</table></div>
-<p>Throwing a grenade takes your action and reaches up to 60 feet. Setting a timed charge takes a DC 13 Int check with thieves' tools or a demolitions kit, and if you fail by 5 or more it goes off early.</p>
-<h3 id="guns-how-they-roll-making-gunfights-fun-not-swingy">Making gunfights fun, not swingy</h3>
-<ul>
-<li>Run faceless Goons as <strong>minions</strong>. Any single hit kills one, but they still deal full damage, so send lots of them.</li>
-<li>Hold enemies to the same cover rules as the players. A good firefight is about moving from cover to cover, not standing still.</li>
-<li>Lean on <strong>morale</strong>. Most 2003 criminals and cops will run or surrender once they've lost half their number.</li>
-<li>Firing a gun in 2003 always has a cost: in the city, police arrive in 1d4 + 2 rounds, and witnesses remember what they saw.</li>
-</ul></div></section><section id="weapons-and-gear-2003-and-20xx"><h2><span class="num">04</span>Weapons and gear: 2003 and 20XX<a class="lk noprint" href="#weapons-and-gear-2003-and-20xx" aria-label="Link to this section">#</a></h2><div class="body"><p>Weapons in 2003 are cheap, loud and easy to find, while 20XX tech is devastating but can't be replaced. That tension drives the campaign, because every energy cell the party burns is one they can never buy back.</p>
-<h3 id="weapons-and-gear-2003-and-20xx-2003-weapons">2003 weapons</h3>
-<p>The prices below are rough 2003 street prices. Buying legally takes ID and a background check, and on the black market you pay roughly double.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Weapon</th>
-<th>Type</th>
-<th>Damage</th>
-<th>Range (ft)</th>
-<th>Mag</th>
-<th>Properties</th>
-<th>Price</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Holdout pistol (.380)</td>
-<td>Simple</td>
-<td>2d4 piercing</td>
-<td>30/90</td>
-<td>6</td>
-<td>Light, concealable (advantage to hide it)</td>
-<td>$250</td>
-</tr>
-<tr>
-<td>9mm pistol</td>
-<td>Simple</td>
-<td>2d6 piercing</td>
-<td>50/150</td>
-<td>15</td>
-<td>Light</td>
-<td>$500</td>
-</tr>
-<tr>
-<td>.357 revolver</td>
-<td>Simple</td>
-<td>2d8 piercing</td>
-<td>40/120</td>
-<td>6</td>
-<td>Never jams</td>
-<td>$450</td>
-</tr>
-<tr>
-<td>.50 hand cannon</td>
-<td>Martial</td>
-<td>2d10 piercing</td>
-<td>40/120</td>
-<td>7</td>
-<td>Str 13 or disadvantage</td>
-<td>$1,200</td>
-</tr>
-<tr>
-<td>Submachine gun</td>
-<td>Martial</td>
-<td>2d6 piercing</td>
-<td>50/150</td>
-<td>30</td>
-<td>Burst fire</td>
-<td>$1,000 (illegal)</td>
-</tr>
-<tr>
-<td>Pump shotgun</td>
-<td>Martial</td>
-<td>2d8 piercing</td>
-<td>30/90</td>
-<td>5</td>
-<td>Two-handed; +1d8 within 15 ft</td>
-<td>$350</td>
-</tr>
-<tr>
-<td>Sawed-off shotgun</td>
-<td>Martial</td>
-<td>2d8 piercing</td>
-<td>15/45</td>
-<td>2</td>
-<td>Concealable; burst fire as a 15-ft cone</td>
-<td>$200 (illegal)</td>
-</tr>
-<tr>
-<td>Hunting rifle</td>
-<td>Martial</td>
-<td>2d10 piercing</td>
-<td>80/240</td>
-<td>5</td>
-<td>Two-handed, scope</td>
-<td>$700</td>
-</tr>
-<tr>
-<td>Assault rifle</td>
-<td>Martial</td>
-<td>2d8 piercing</td>
-<td>80/240</td>
-<td>30</td>
-<td>Two-handed, burst fire</td>
-<td>$1,500 (illegal)</td>
-</tr>
-<tr>
-<td>Sniper rifle</td>
-<td>Martial</td>
-<td>2d12 piercing</td>
-<td>150/600</td>
-<td>5</td>
-<td>Heavy, two-handed; must brace (no move that turn)</td>
-<td>$3,000</td>
-</tr>
-<tr>
-<td>Taser</td>
-<td>Simple</td>
-<td>1d4 lightning</td>
-<td>15</td>
-<td>1</td>
-<td>Con save DC 13 or incapacitated until end of its next turn</td>
-<td>$300</td>
-</tr>
-<tr>
-<td>Pepper spray</td>
-<td>Simple</td>
-<td>none</td>
-<td>10</td>
-<td>5</td>
-<td>Con save DC 12 or blinded 1 round</td>
-<td>$15</td>
-</tr>
-<tr>
-<td>Stun baton</td>
-<td>Simple</td>
-<td>1d6 lightning</td>
-<td>Melee</td>
-<td>n/a</td>
-<td>On a crit, target is stunned 1 round</td>
-<td>$80</td>
-</tr>
-<tr>
-<td>Baseball bat, crowbar</td>
-<td>Simple</td>
-<td>1d6 bludgeoning</td>
-<td>Melee</td>
-<td>n/a</td>
-<td>Nobody questions a crowbar</td>
-<td>$20</td>
-</tr>
-<tr>
-<td>Combat knife</td>
-<td>Simple</td>
-<td>1d4 slashing</td>
-<td>Melee</td>
-<td>n/a</td>
-<td>Finesse, light, thrown 20/60</td>
-<td>$60</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="weapons-and-gear-2003-and-20xx-20xx-tech-the-party-may-have-brought">20XX tech the party may have brought</h3>
-<p>At session 0, the Curator gives each character one item from this list, or the player can roll a d12. Energy cells can't be bought anywhere in 2003. Recharging one takes 8 hours, a car battery or wall socket, and a DC 15 Int (Technology) check, and if you fail by 5 or more the cell is ruined.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>d12</th>
-<th>Item</th>
-<th>Rules</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Laser pistol</td>
-<td>3d6 radiant, 40/120, 50 shots per cell (DMG). Silent; leaves cauterized wounds cops can't explain</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Laser rifle</td>
-<td>3d8 radiant, 100/300, 30 shots, two-handed (DMG)</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Smart pistol</td>
-<td>2d6 piercing, 60/180. Rounds curve: ignores half and three-quarters cover</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Arc knuckles</td>
-<td>1d6 bludgeoning + 1d6 lightning. 2003 electronics touched by them fry</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Holo-mask</td>
-<td>Disguise self (as the spell) 3 times per day; flickers if hit by water or EMP</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Optical camo cloak</td>
-<td>Invisibility (as the spell) for 1 minute, once per long rest</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Nanite injector</td>
-<td>3 doses. Action: heal 2d8 + 2; or end one poison or disease</td>
-</tr>
-<tr>
-<td>8</td>
-<td>Wrist deck</td>
-<td>+2 on Technology checks; can crack a 2003 password in 1 minute (no roll for basic ones)</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Pocket drone</td>
-<td>Fly 40 ft, 1 hit point, sees and hears for you up to 1 mile; 2 hours per charge</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Kinetic barrier bracer</td>
-<td>Reaction: +5 AC against one attack (shield spell), 3 times per cell</td>
-</tr>
-<tr>
-<td>11</td>
-<td>EMP grenade</td>
-<td>30-ft radius: all electronics off for 1 minute; robots and cyborgs take 4d6 lightning</td>
-</tr>
-<tr>
-<td>12</td>
-<td>Translator lozenge</td>
-<td>Understand and speak any human language; also decodes 2003 slang (no Deception slips)</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="weapons-and-gear-2003-and-20xx-e-corp-only-hardware">E-Corp-only hardware</h3>
-<ul>
-<li><strong>Antimatter rifle:</strong> deals 6d8 necrotic damage, with a range of 120/360 and 2 shots per cell, and takes two hands (from the DMG). Only Goon officers and the Editor carry these.</li>
-<li><strong>Goon carapace:</strong> see the armor table for its stats. When a Goon dies, its carapace locks and melts itself down within 1 minute, unless someone passes a DC 18 Int (Technology) check to disable the kill switch.</li>
-<li><strong>Chrono-tether:</strong> every Stitcher wears one. It lets them blink 30 ft as a bonus action, and pulls them back to their home timeline when they drop to 0 hit points.</li>
-</ul>
-<h3 id="weapons-and-gear-2003-and-20xx-everyday-2003-prices-approximate">Everyday 2003 prices (approximate)</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Price</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Motel room</td>
-<td>$45 per night</td>
-</tr>
-<tr>
-<td>One-bedroom apartment</td>
-<td>$900 per month, plus first and last month and a credit check</td>
-</tr>
-<tr>
-<td>Used car that runs</td>
-<td>$2,500</td>
-</tr>
-<tr>
-<td>Prepaid flip phone</td>
-<td>$80 plus $25 of minutes</td>
-</tr>
-<tr>
-<td>Laptop</td>
-<td>$1,200</td>
-</tr>
-<tr>
-<td>Fake driver's license</td>
-<td>$300 to $500 (a good one); a bad one gives disadvantage when checked</td>
-</tr>
-<tr>
-<td>Fake Social Security number and birth certificate</td>
-<td>$2,000</td>
-</tr>
-<tr>
-<td>Pager</td>
-<td>$40</td>
-</tr>
-<tr>
-<td>Internet café hour</td>
-<td>$5</td>
-</tr>
-<tr>
-<td>Police scanner</td>
-<td>$150</td>
-</tr>
-<tr>
-<td>Diner meal</td>
-<td>$7</td>
-</tr>
-</tbody>
-</table></div></div></section><section id="superpowers"><h2><span class="num">05</span>Superpowers<a class="lk noprint" href="#superpowers" aria-label="Link to this section">#</a></h2><div class="body"><p>Powers come from the jump. The broken Orb dragged the party through raw time, and some of them came out Chrono-touched. The harder a power bends reality, the more it frays the timeline.</p>
-<h3 id="superpowers-how-a-power-works-at-the-table">How a power works at the table</h3>
-<p>Powers work the way they do in the Tiny Supers game, with 5e numbers underneath. Every character builds a super profile: an archetype (Paragon, Defender, Striker, Gadgeteer, Expert, Controller, Mastermind), a set of <strong>picks</strong>, a weakness and a belief. The full rules are on the Superpowers page.</p>
-<ul>
-<li><strong>Picks:</strong> 3 at level 1, and one more at levels 5, 11 and 17. A pick buys a power at Tier 1, raises a power you have by one tier, or buys a Trait (a smaller knack, like Sneaky or Lucky).</li>
-<li><strong>Tiers:</strong> Tier 1 is at will. Tier 2 (from level 5) adds a stronger effect. Tier 3 (from level 11) adds a permanent upgrade plus an <strong>Overdrive</strong>, about a 6th- or 7th-level spell, once per long rest for +1 Paradox and +1 exhaustion.</li>
-<li><strong>Passive or Active:</strong> Passive powers are always on. Active ones take the action their tier names.</li>
-<li><strong>Dormant first:</strong> a new power starts at Tier 0 and only surges when its trigger happens (DC 13 Con save, then 1 exhaustion). It awakens after three surges or a story moment.</li>
-<li><strong>Who gets powers:</strong> only Chrono-touched characters can spend picks on powers, and no more than one player in three should start that way. Everyone else spends their picks on Traits.</li>
-<li><strong>Numbers:</strong> power save DC = 8 + proficiency bonus + power ability modifier; power attack = d20 + proficiency bonus + power ability modifier. The power ability is Con, Int, Wis or Cha, chosen when the power is gained.</li>
-</ul>
-<h3 id="superpowers-power-registry">Power registry</h3>
-<p>Twenty-two powers are available to player characters. Speedster, Rewind and Time energy stay DM-only.</p>
+</table></div></div></section><section id="every-system-in-brief"><h2><span class="num">03</span>Every system in brief<a class="lk noprint" href="#every-system-in-brief" aria-label="Link to this section">#</a></h2><div class="body"><p>Each system below has one page with the full rules, and that page is the only place its tables live. This summary is here so you can hold the whole campaign in your head.</p>
+<h3 id="every-system-in-brief-guns-and-combat">Guns and combat</h3>
+<p>A gun is a ranged weapon: d20 + Dex + proficiency against AC, and on a hit the gun's damage + Dex. Spare magazines are tracked as an ammo die instead of counted bullets, burst fire sprays a 10-ft cube (DC 15 Dex save), and suppressing fire pins people down. Modern walls are thin, so the cover table says what actually stops a bullet. Run faceless Goons as minions that die to any hit. Full rules: <em>Combat and firearms</em>.</p>
+<h3 id="every-system-in-brief-gear-and-tech">Gear and tech</h3>
+<p>2003 guns are cheap and loud; 20XX tech is devastating but runs on energy cells nobody in 2003 can make. Each PC gets one issued item from the Curator. The black market sells almost anything for double, and characters who understand 20XX tech can build gadgets from 2003 parts (a Gadgeteer builds them faster). Full rules: <em>Gear and tech</em>.</p>
+<h3 id="every-system-in-brief-superpowers">Superpowers</h3>
+<p>Powers work the way they do in the Tiny Supers game, with 5e numbers underneath. Every character has an archetype, a weakness, a belief and 3 picks (plus one at levels 5, 11 and 17). A pick buys a power at Tier 1, raises it a tier, or buys a Trait. Tier 3 adds an Overdrive, once per long rest for +1 Paradox and +1 exhaustion. A new power sleeps until its trigger first happens, then fires once for free and works from then on. Characters with powers are called Chrono-touched, whatever the origin of the power; start with no more than one in three, and let more characters become Chrono-touched later (see <em>Superpowers</em>, Who gets powers). Speedster, Rewind and Time energy stay DM-only. Full rules: <em>Superpowers</em>.</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Power</th>
 <th>Type</th>
 <th>Choices</th>
-<th>Tier 0 trigger</th>
 <th>Main check</th>
 </tr>
 </thead>
@@ -880,669 +422,144 @@ section>h2:hover .lk{opacity:1}
 <td>Armored</td>
 <td>Passive</td>
 <td>–</td>
-<td>A weapon hit would drop you below half your HP.</td>
 <td>Con saves</td>
 </tr>
 <tr>
 <td>Super strength</td>
 <td>Passive</td>
 <td>–</td>
-<td>Someone you care about is pinned, crushed or trapped.</td>
 <td>Str (Athletics)</td>
 </tr>
 <tr>
 <td>Flight</td>
 <td>Passive</td>
 <td>–</td>
-<td>You fall 20 ft or more.</td>
 <td>Dex (Acrobatics)</td>
 </tr>
 <tr>
 <td>Telekinesis</td>
 <td>Active</td>
 <td>–</td>
-<td>Something is about to hit you or an ally.</td>
 <td>Power save DC vs Str</td>
 </tr>
 <tr>
 <td>Teleportation</td>
 <td>Active</td>
 <td>–</td>
-<td>You're trapped with no way out and in mortal danger.</td>
 <td>Int (Investigation) to land unseen</td>
 </tr>
 <tr>
 <td>Invisibility</td>
 <td>Active</td>
 <td>–</td>
-<td>You're hiding from someone who means to kill you.</td>
 <td>Dex (Stealth)</td>
 </tr>
 <tr>
 <td>Energy blast</td>
 <td>Active</td>
 <td>–</td>
-<td>You take damage while already below half your HP.</td>
 <td>Power attack or save</td>
 </tr>
 <tr>
 <td>Elemental control</td>
 <td>Active</td>
 <td>Air, Earth, Fire, Water</td>
-<td>Your element surrounds you in danger: fire, deep water, a collapse or a storm.</td>
 <td>Power save DC</td>
 </tr>
 <tr>
 <td>Energy control</td>
 <td>Active</td>
 <td>Absorption, Darkness, Electricity, Light</td>
-<td>Raw energy hits you or someone next to you: a live wire, a blast, a blinding light.</td>
 <td>Power save DC or Con saves</td>
 </tr>
 <tr>
 <td>Telepathy</td>
 <td>Active</td>
 <td>–</td>
-<td>Someone within 30 ft is terrified, or lying about life and death.</td>
 <td>Power save DC vs Wis</td>
 </tr>
 <tr>
 <td>Technopathy</td>
 <td>Active</td>
 <td>–</td>
-<td>A machine is about to kill you or an ally: a car, an elevator, a door.</td>
 <td>Power ability replaces Int (Technology)</td>
 </tr>
 <tr>
 <td>Shapeshifting</td>
 <td>Active</td>
 <td>Mimic, Stretching, Growth, Shrinking</td>
-<td>An enemy recognizes you and you're cornered.</td>
 <td>Cha (Deception)</td>
 </tr>
 <tr>
 <td>Healing factor</td>
 <td>Passive</td>
 <td>–</td>
-<td>You drop to 0 HP.</td>
 <td>Con saves</td>
 </tr>
 <tr>
 <td>Healing touch</td>
 <td>Active</td>
 <td>–</td>
-<td>Someone dies in front of you, or is about to.</td>
 <td>Wis (Medicine)</td>
 </tr>
 <tr>
 <td>Immunity</td>
 <td>Passive</td>
 <td>Pick from a list</td>
-<td>Something that should kill you outright doesn't: gas, a fall into ice water, a fire.</td>
 <td>Con saves</td>
 </tr>
 <tr>
 <td>Phasing</td>
 <td>Active</td>
 <td>–</td>
-<td>You're about to be crushed, shot point blank or restrained.</td>
 <td>Con save to hold the phase</td>
 </tr>
 <tr>
 <td>Duplication</td>
 <td>Active</td>
 <td>–</td>
-<td>You're alone and outnumbered three to one.</td>
 <td>None</td>
 </tr>
 <tr>
 <td>Precognition</td>
 <td>Passive</td>
 <td>–</td>
-<td>An ally is about to be hit by a surprise attack.</td>
 <td>Wis (Insight)</td>
 </tr>
 <tr>
 <td>Force fields</td>
 <td>Active</td>
 <td>–</td>
-<td>An explosion or burst fire hits you and your allies.</td>
 <td>Con save under fire</td>
 </tr>
 <tr>
 <td>Gravity</td>
 <td>Active</td>
 <td>–</td>
-<td>You fall, or a building collapses around you.</td>
 <td>Power save DC vs Str</td>
 </tr>
 <tr>
 <td>Luck manipulation</td>
 <td>Active</td>
 <td>–</td>
-<td>You roll a natural 1 on a death save.</td>
 <td>None</td>
 </tr>
 <tr>
 <td>Fusion</td>
 <td>Active</td>
 <td>–</td>
-<td>You and an ally within 5 ft both drop below half your HP.</td>
 <td>Con save to hold the fusion</td>
 </tr>
 </tbody>
 </table></div>
-<p>Fusion can also be done with tech, using the <strong>Fusion Harness</strong>: a pair of linked wristbands. Once per long rest, they allow a Tier 2 fusion for the cost of 1 energy cell and a DC 13 Int (Chronics) check. The full fusion rules are on the Superpowers page.</p>
-<h3 id="superpowers-powers-vs-2003-society">Powers vs 2003 society</h3>
-<ul>
-<li>Using a power where people can see takes a Cha (Deception) check to play it off. If it fails, someone catches it on a camcorder.</li>
-<li>After three public incidents, a government task force enters the story (see Agent Kay Prentiss in the NPCs).</li>
-<li>Stitchers wearing a chrono-tether are harder to affect, so they have advantage on saves against powers.</li>
-</ul></div></section><section id="adapting-d-d-classes"><h2><span class="num">06</span>Adapting D&amp;D classes<a class="lk noprint" href="#adapting-d-d-classes" aria-label="Link to this section">#</a></h2><div class="body"><p>Keep every class's rules exactly as written and only change the story around them. Magic doesn't exist openly in this world, so spells are explained as tech, training, drugs or Chrono-touched powers. A Fireball still deals 8d6 in a 20-ft radius; it's just an incendiary grenade now.</p>
-<h3 id="adapting-d-d-classes-global-changes">Global changes</h3>
-<ul>
-<li><strong>A new skill, Technology (Int),</strong> covers computers, hacking, electronics and 20XX gadgets. Any character born in 20XX can swap one of their class skills for it.</li>
-<li><strong>Arcana is renamed Chronics (Int)</strong> and covers knowledge of time physics, anomalies and the Orb.</li>
-<li><strong>Religion is renamed Culture (Int)</strong> and covers 2003 pop culture, brands, slang and manners. Characters from 20XX have disadvantage on it until they've lived in 2003 for 4 weeks.</li>
-<li><strong>New tools:</strong> the hacking kit, electronics tools, demolitions kit and vehicles (land). Lockpicks are covered by thieves' tools as usual.</li>
-<li><strong>Spell slots are charges.</strong> Tech casters recover them on a long rest by plugging their gear in. If they can't recharge, because there's no power, an EMP hit or they're in jail, they don't get their slots back.</li>
-<li><strong>Spell components become gear.</strong> Losing your rig works just like losing a spellcasting focus.</li>
-</ul>
-<h3 id="adapting-d-d-classes-class-conversions">Class conversions</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Class</th>
-<th>In this setting</th>
-<th>Gun proficiency</th>
-<th>Subclass picks that fit</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Fighter</td>
-<td>Ex-soldier, Goon washout, bodyguard</td>
-<td>All guns</td>
-<td>Battle Master (tactical shooting), Gunslinger-style Champion, Eldritch Knight = cyber-soldier</td>
-</tr>
-<tr>
-<td>Rogue</td>
-<td>Hacker, burglar, con artist, assassin</td>
-<td>Pistols + one martial gun</td>
-<td>Thief (infiltrator), Mastermind (con artist), Arcane Trickster = hacker with gadgets</td>
-</tr>
-<tr>
-<td>Ranger</td>
-<td>Bounty hunter, tracker, sniper</td>
-<td>All guns</td>
-<td>Gloom Stalker (urban shadow), Beast Master (dog or drone companion), Hunter</td>
-</tr>
-<tr>
-<td>Monk</td>
-<td>Parkour runner, street fighter</td>
-<td>Pistols</td>
-<td>Way of Shadow (ninja-style infiltrator), Mercy (back-alley doctor), pairs well with Teleportation or Phasing</td>
-</tr>
-<tr>
-<td>Barbarian</td>
-<td>Stim-fueled brawler; Rage is an adrenal implant</td>
-<td>All guns</td>
-<td>Berserker, Totem/Wild Heart reflavored as animal-gene splices</td>
-</tr>
-<tr>
-<td>Paladin</td>
-<td>Sworn Revisionist, defector cop; Smite is an overcharged weapon or pure conviction</td>
-<td>All guns</td>
-<td>Vengeance (hunting E-Corp), Devotion (the idealist), Oath of the Watchers (anti-anomaly)</td>
-</tr>
-<tr>
-<td>Cleric</td>
-<td>Field medic, nanite doctor; spells are med-tech and drones</td>
-<td>Pistols</td>
-<td>Life (medic), Knowledge (analyst), Tempest (shock tech), Trickery (spy)</td>
-</tr>
-<tr>
-<td>Wizard</td>
-<td>Technomancer, engineer; spellbook is a laptop of firmware</td>
-<td>Pistols</td>
-<td>Evocation (weapons engineer), Divination (data analyst), Chronurgy (perfect for time)</td>
-</tr>
-<tr>
-<td>Artificer</td>
-<td>Gunsmith, inventor, gadgeteer</td>
-<td>All guns</td>
-<td>Battle Smith (robot dog), Artillerist (turrets), Armorer (power armor)</td>
-</tr>
-<tr>
-<td>Sorcerer</td>
-<td>Chrono-touched: powers from the jump</td>
-<td>Pistols</td>
-<td>Clockwork Soul or Aberrant Mind; gets one extra superpower</td>
-</tr>
-<tr>
-<td>Warlock</td>
-<td>Bound to a patron: the Curator, an AI, a future self, or E-Corp itself</td>
-<td>Pistols</td>
-<td>Pact of the Blade = smart weapon; Pact of the Chain = drone; Pact of the Tome = encrypted drive</td>
-</tr>
-<tr>
-<td>Druid</td>
-<td>Biohacker; or bonded to the strange plants from the landing site</td>
-<td>Pistols</td>
-<td>Circle of Spores or Land; Wild Shape is nanite morphing</td>
-</tr>
-<tr>
-<td>Bard</td>
-<td>Influencer, grifter, pirate-radio DJ, hacker with a mouth</td>
-<td>Pistols</td>
-<td>Eloquence (con artist), Lore (info broker), Swords = knife-and-gun showman</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="adapting-d-d-classes-spell-reflavor-cheat-sheet">Spell reflavor cheat sheet</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Spell</th>
-<th>Becomes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cure Wounds, Healing Word</td>
-<td>Nanite shot, med-drone burst</td>
-</tr>
-<tr>
-<td>Shield</td>
-<td>Hard-light barrier from a bracer</td>
-</tr>
-<tr>
-<td>Misty Step</td>
-<td>Short-range blink belt</td>
-</tr>
-<tr>
-<td>Invisibility</td>
-<td>Optical camo</td>
-</tr>
-<tr>
-<td>Fireball, Burning Hands</td>
-<td>Incendiary grenade, flamethrower glove</td>
-</tr>
-<tr>
-<td>Magic Missile</td>
-<td>Micro-missiles from a wrist launcher (never miss: smart-guided)</td>
-</tr>
-<tr>
-<td>Detect Magic</td>
-<td>Chrono-scanner: detects anomalies and future tech</td>
-</tr>
-<tr>
-<td>Comprehend Languages</td>
-<td>Translator lozenge</td>
-</tr>
-<tr>
-<td>Message, Sending</td>
-<td>Encrypted earpiece, burner text</td>
-</tr>
-<tr>
-<td>Identify</td>
-<td>Diagnostics scan</td>
-</tr>
-<tr>
-<td>Counterspell</td>
-<td>Jammer</td>
-</tr>
-<tr>
-<td>Haste</td>
-<td>Combat stim</td>
-</tr>
-<tr>
-<td>Hold Person</td>
-<td>Neural disruptor</td>
-</tr>
-<tr>
-<td>Find Familiar</td>
-<td>Pocket drone or trained animal</td>
-</tr>
-<tr>
-<td>Disguise Self</td>
-<td>Holo-mask</td>
-</tr>
-<tr>
-<td>Knock</td>
-<td>Electronic lock spike</td>
-</tr>
-<tr>
-<td>Fly</td>
-<td>Jetpack (loud: no stealth)</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="adapting-d-d-classes-backgrounds-from-20xx">Backgrounds from 20XX</h3>
-<p>Each background gives two skills and one feature. Every character's dossier also names the special talent the Curator chose them for.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Background</th>
-<th>Skills</th>
-<th>Feature</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Subscription Debtor</td>
-<td>Deception, Survival</td>
-<td>You know every scam for living without paying; free shelter in any city with a day's looking</td>
-</tr>
-<tr>
-<td>Tier-9 Laborer</td>
-<td>Athletics, Technology</td>
-<td>You can fix almost anything mechanical with junk; no need for tools on DC 13 or lower repairs</td>
-</tr>
-<tr>
-<td>Goon Washout</td>
-<td>Intimidation, Perception</td>
-<td>You know Goon tactics; once per fight, predict their next move (advantage on one save or attack)</td>
-</tr>
-<tr>
-<td>Data Scavenger</td>
-<td>Investigation, Technology</td>
-<td>You can find buried or deleted information in half the time</td>
-</tr>
-<tr>
-<td>Underground Medic</td>
-<td>Medicine, Insight</td>
-<td>You can patch gunshots without a hospital; stabilizing is automatic</td>
-</tr>
-<tr>
-<td>Corporate Defector</td>
-<td>Persuasion, Culture</td>
-<td>You know how executives think; advantage on Insight against corporate types</td>
-</tr>
-<tr>
-<td>History Smuggler</td>
-<td>History, Sleight of Hand</td>
-<td>You collected banned pre-E-Corp media; you know which history is real (reroll one failed History check per session)</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="adapting-d-d-classes-ideas-for-a-well-balanced-party">Ideas for a well-balanced party</h3>
-<p>A balanced party has someone to do the talking (a Bard or Mastermind Rogue), someone to hack (a Rogue, Wizard or Artificer), someone to shoot (a Fighter or Ranger) and someone to heal (a Cleric). Start with no more than one Chrono-touched character for every three players, and grant more powers later as Paradox rises.</p></div></section><section id="time-mechanics-paradox-ripples-and-the-inkwell"><h2><span class="num">07</span>Time mechanics: Paradox, Ripples and the Inkwell<a class="lk noprint" href="#time-mechanics-paradox-ripples-and-the-inkwell" aria-label="Link to this section">#</a></h2><div class="body"><p>The party shares one Paradox score from 0 to 10, tracked openly on the table. It rises when they bend history and falls when they repair it. Think of it as the campaign's pressure gauge: if it stays too low they aren't changing anything, and if it climbs too high reality starts eating them alive.</p>
-<h3 id="time-mechanics-paradox-ripples-and-the-inkwell-what-changes-paradox">What changes Paradox</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Action</th>
-<th>Paradox</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Use 20XX tech where a 2003 civilian sees it</td>
-<td>+1</td>
-</tr>
-<tr>
-<td>Profit from future knowledge (a bet, a stock, an invention)</td>
-<td>+1 per big win</td>
-</tr>
-<tr>
-<td>Use a Tier 3 power</td>
-<td>+1</td>
-</tr>
-<tr>
-<td>Get photographed, filmed or written about</td>
-<td>+1</td>
-</tr>
-<tr>
-<td>Kill or save someone history recorded differently</td>
-<td>+2 to +3</td>
-</tr>
-<tr>
-<td>Meet someone who will become important, and change their mind</td>
-<td>+2</td>
-</tr>
-<tr>
-<td>Seal an anomaly (see below)</td>
-<td>−2</td>
-</tr>
-<tr>
-<td>Restore an event to its "correct" outcome</td>
-<td>−1 to −3</td>
-</tr>
-<tr>
-<td>Lie low for a full month of game time</td>
-<td>−1</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="time-mechanics-paradox-ripples-and-the-inkwell-what-paradox-does">What Paradox does</h3>
-<ol>
-<li><strong>0 to 2, Stable.</strong> Nothing strange happens, which makes it a good time for downtime.</li>
-<li><strong>3 to 4, Glitches.</strong> At the start of each session, roll once on the anomaly table at the end of this page. Expect small oddities, like clocks running backward or strangers saying a character's name.</li>
-<li><strong>5 to 6, Anomaly.</strong> Run one full anomaly encounter each session. At this level, the Stitchers notice that the party exists.</li>
-<li><strong>7 to 8, Ripple.</strong> The DM changes one fact about a character's past. The player can make a DC 15 Wis save to remember how it used to be.</li>
-<li><strong>9, Fracture warning.</strong> The sky flickers, and every character has disadvantage on death saves.</li>
-<li><strong>10, Fracture.</strong> A boss-level event: part of the city slips into another era for a whole session. Once it's resolved, Paradox resets to 5.</li>
-</ol>
-<h3 id="time-mechanics-paradox-ripples-and-the-inkwell-ripples-tracking-consequences">Ripples: tracking consequences</h3>
-<p>Keep a Ripple Ledger, with one line for every big change the party makes. At the end of each arc, roll a d6 for each line. On a 6, that change echoes forward and the party sees its result as a <strong>future echo</strong>, a brief vision when they touch the Orb: a newspaper headline, a changed logo, or a person who now does or doesn't exist.</p>
-<h3 id="time-mechanics-paradox-ripples-and-the-inkwell-anomalies">Anomalies</h3>
-<ul>
-<li><strong>Déjà vu loops.</strong> A scene repeats itself. At the start of each loop, every character makes a DC 13 Wis save, and those who succeed remember the last loop and get advantage on one roll. The loop breaks when someone does something truly unexpected.</li>
-<li><strong>Chronal chimeras.</strong> These are creatures stitched together from different eras, like a coyote with feathered raptor legs or a pigeon made of 1950s neon. Their stats are on the Bestiary page.</li>
-<li><strong>Out-of-place people.</strong> Someone dressed for 1974 asks what year it is, or a stranger knows a character's future name. Some of these people are lost in time, and some are Stitchers.</li>
-<li><strong>Bleed zones.</strong> In a bleed zone, two years overlap in the same room, and both versions of the furniture exist half-solid. The area counts as difficult terrain, and every gunshot has a 1 in 6 chance of arriving a round late.</li>
-<li><strong>Sealing an anomaly</strong> takes three successful DC 15 Int (Chronics) checks before three failures, using the Orb or a scanner. Other characters can help with Technology or Wisdom checks.</li>
-</ul>
-<h3 id="time-mechanics-paradox-ripples-and-the-inkwell-the-orb">The Orb</h3>
-<p>The Temporal Transit Orb came through the jump cracked and dark. Whether it can still do anything is something the party will have to find out.</p>
-<h3 id="time-mechanics-paradox-ripples-and-the-inkwell-the-inkwell-the-party-s-time-machine">The Inkwell: the party's time machine</h3>
-<p>The Inkwell is not a vehicle; it's a refrigerator-sized device of brass, carbon and glass that "writes" a course through time. Install it in any enclosed vehicle and that vehicle becomes the time machine. Let the party choose the vehicle (a used minivan, a city bus, a food truck, a sailboat). It becomes their mobile base for the rest of the campaign.</p>
-<p>Finding the Inkwell is the goal of Act 1, and repairing it is the goal of Act 2. Each of its components is a quest of its own.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Component</th>
-<th>What it does</th>
-<th>Check to install</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Nib</td>
-<td>Writes the course through time</td>
-<td>Int (Chronics) DC 13</td>
-</tr>
-<tr>
-<td>Ink reservoir</td>
-<td>Holds chronal fluid gathered from sealed anomalies</td>
-<td>Wis (Medicine or Survival) DC 15</td>
-</tr>
-<tr>
-<td>Power core</td>
-<td>Powers the jump</td>
-<td>Int (Technology) DC 18</td>
-</tr>
-<tr>
-<td>Navigation lattice</td>
-<td>Plots the route; needs serious computing power</td>
-<td>Int (Technology) DC 15, three successes</td>
-</tr>
-<tr>
-<td>Anchor</td>
-<td>Tells the Inkwell where "home" is</td>
-<td>No check; finding one is the challenge</td>
-</tr>
-</tbody>
-</table></div>
-<p>Where each component is hidden is for the party to discover.</p>
-<p>Once the Inkwell is built, every jump costs $5,000 from the Mission Fund for fuel and parts, and raises Paradox by 1. The navigator makes a DC 15 Int (Chronics) check at departure, and if it fails, the jump lands 1d10 years off target.</p></div></section><section id="funding-the-mission"><h2><span class="num">08</span>Funding the mission<a class="lk noprint" href="#funding-the-mission" aria-label="Link to this section">#</a></h2><div class="body"><p>The dossier's first objective is money: $150,000 in the Mission Fund by October 1, 2003. That pays for a safehouse, fake identities, Inkwell parts and bribes. Track the fund on a sheet everyone can see. The party arrives with no 2003 cash at all, since 20XX credits are just plastic here.</p>
-<h3 id="funding-the-mission-what-the-money-buys">What the money buys</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Goal</th>
-<th>Cost</th>
-<th>What it unlocks</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Fake IDs for the whole party</td>
-<td>$2,000 per person</td>
-<td>Rent, jobs, bank accounts, no arrest on a traffic stop</td>
-</tr>
-<tr>
-<td>Safehouse (rented warehouse or house)</td>
-<td>$3,000 setup + $1,200/month</td>
-<td>Long rests without random encounters; a workshop</td>
-</tr>
-<tr>
-<td>Inkwell components</td>
-<td>$40,000 total across parts</td>
-<td>Act 2</td>
-</tr>
-<tr>
-<td>A car</td>
-<td>$2,500+</td>
-<td>Fast travel across the city; the possible Inkwell vehicle</td>
-</tr>
-<tr>
-<td>Bribes and informants</td>
-<td>Varies</td>
-<td>Advantage on investigation in the right place</td>
-</tr>
-<tr>
-<td>A legal front business</td>
-<td>$20,000</td>
-<td>Launders income; stops the IRS subplot</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="funding-the-mission-ways-to-earn-downtime-activities">Ways to earn: downtime activities</h3>
-<p>In each week of downtime, every character picks one activity and rolls for it, and the results go into the fund.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Activity</th>
-<th>Roll</th>
-<th>Earnings per week</th>
-<th>Risk</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Honest job (bartender, tech support, mechanic)</td>
-<td>Relevant check DC 10</td>
-<td>$300 (needs fake ID)</td>
-<td>None</td>
-</tr>
-<tr>
-<td>Freelance IT work</td>
-<td>Int (Technology) DC 13</td>
-<td>$800; $1,500 on 20+</td>
-<td>20XX skills look like genius: attracts recruiters</td>
-</tr>
-<tr>
-<td>Street gambling, pool hustling</td>
-<td>Cha or Dex check vs DC 15</td>
-<td>Win: $1d6 x 200; lose: −$500</td>
-<td>A loser with friends</td>
-</tr>
-<tr>
-<td>Casino card counting</td>
-<td>Int + gaming set DC 15, three times</td>
-<td>$1,000 per success</td>
-<td>Three wins in a row: banned and photographed (+1 Paradox)</td>
-</tr>
-<tr>
-<td>Sports betting with "future knowledge"</td>
-<td>Int (History) DC 15 first</td>
-<td>Odds from 3:1 to 20:1</td>
-<td>On a failed History check the memory is wrong: they lose the bet</td>
-</tr>
-<tr>
-<td>Cons and grifts</td>
-<td>Cha (Deception) vs mark's Insight</td>
-<td>$1,000 to $10,000</td>
-<td>Revenge, police</td>
-</tr>
-<tr>
-<td>Bounty hunting (bail skips)</td>
-<td>Wis (Survival) or Int (Investigation) DC 15</td>
-<td>$2,000 per skip</td>
-<td>Combat encounter</td>
-</tr>
-<tr>
-<td>Selling a 20XX invention idea</td>
-<td>Int (Technology) DC 18</td>
-<td>$25,000 once</td>
-<td>+2 Paradox; may speed up E-Corp's tech</td>
-</tr>
-<tr>
-<td>Selling actual 20XX tech</td>
-<td>No roll</td>
-<td>$50,000+</td>
-<td>+3 Paradox; Stitchers hunt the buyer</td>
-</tr>
-<tr>
-<td>Heist</td>
-<td>Run it as a full session</td>
-<td>$20,000 to $100,000</td>
-<td>Everything</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="funding-the-mission-real-2003-events-a-time-traveler-could-exploit">Real 2003 events a time traveler could exploit</h3>
-<p>These events happened in our own history. Whether they happen in the campaign's 2003 is up to you, and any character trying to recall one has to pass a DC 15 Int (History) check first.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Date</th>
-<th>Event</th>
-<th>Exploit</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Apr 28, 2003</td>
-<td>Apple's iTunes Music Store launches</td>
-<td>Early talk of digital music, Apple stock is cheap</td>
-</tr>
-<tr>
-<td>May 3, 2003</td>
-<td>Funny Cide, a long shot, wins the Kentucky Derby</td>
-<td>Racing bet (if the party lands in time; otherwise move it later)</td>
-</tr>
-<tr>
-<td>Aug 2003</td>
-<td>Skype and Myspace launch</td>
-<td>Startup investment, early domain names</td>
-</tr>
-<tr>
-<td>Aug 14, 2003</td>
-<td>The Northeast blackout darkens 50 million people</td>
-<td>Move it to Halden Bay: the perfect heist night</td>
-</tr>
-<tr>
-<td>Oct 2003</td>
-<td>The Florida Marlins beat the Yankees in the World Series</td>
-<td>A huge long-odds bet; Vinnie the bookie will notice</td>
-</tr>
-<tr>
-<td>Feb 2004</td>
-<td>Facebook launches; New England wins Super Bowl XXXVIII</td>
-<td>Late-campaign plays</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="funding-the-mission-heist-hooks-in-halden-bay">Heist hooks in Halden Bay</h3>
-<ul>
-<li><strong>The Blackout Job.</strong> On August 14, the city goes dark for 9 hours. Every vault, every casino, every alarm is offline, and the party may be the only ones who know it's coming.</li>
-<li><strong>The Ennis &amp; Corr launch party.</strong> A crowd of rich investors, an open bar and an unguarded server room.</li>
-<li><strong>Vinnie's book.</strong> The bookie keeps $80,000 in a back-room safe. Robbing him means making an enemy for life.</li>
-<li><strong>The Halden Mint Museum.</strong> A traveling exhibit of antique clocks and rare coins, only lightly guarded.</li>
-</ul></div></section><section id="npcs"><h2><span class="num">09</span>NPCs<a class="lk noprint" href="#npcs" aria-label="Link to this section">#</a></h2><div class="body"><p>These are the people the party will meet, as they appear in public. Their secrets are in the DM guide.</p>
+<h3 id="every-system-in-brief-classes-and-backgrounds">Classes and backgrounds</h3>
+<p>Every class keeps its rules; only the story changes. Spells are tech, training, drugs or Chrono-touched powers, and spell slots are charges that refill when the gear is plugged in. Arcana becomes Chronics, Religion becomes Culture, and Technology is a new Int skill. A Chrono-touched Sorcerer gets one extra pick, which must go on a power. Full rules: <em>Making a character</em>.</p>
+<h3 id="every-system-in-brief-paradox-and-the-inkwell">Paradox and the Inkwell</h3>
+<p>The party shares one Paradox score from 0 to 10. It rises only when history changes (profiting from future knowledge, 2003 people studying 20XX tech, saving or killing someone history recorded differently, an Overdrive, a Rewind, a regeneration or a jump) and falls when they seal anomalies or lie low. Higher Paradox brings glitches, anomalies, Ripples and finally a Fracture. The Inkwell needs five components and turns any enclosed vehicle into a time machine. Full rules: <em>Time travel and Paradox</em>.</p>
+<h3 id="every-system-in-brief-money-heat-and-heists">Money, Heat and heists</h3>
+<p>All money is the Mission Fund: $150,000 by October 1, 2003. Each week of downtime, every PC picks one way to earn, and the party pays weekly upkeep for where it lives. Heat (0 to 10) is people noticing the party: being seen using a power, gunfire or 20XX tech, reported crimes and newspaper stories raise it, and Colombo, Prentiss, warrants and raids follow. Heists use a Prep pool and flashbacks. Full rules: <em>Money, heists and downtime</em>.</p>
+<h3 id="every-system-in-brief-maps-random-tables-and-handouts">Maps, random tables and handouts</h3>
+<p>Battle maps for every key scene, the d20 anomaly table, encounter and 2003 flavor tables, names, read-aloud text and props are all on <em>Maps, tables and handouts</em>. Enemy stats are in the <em>Bestiary</em>.</p></div></section><section id="npcs"><h2><span class="num">04</span>NPCs<a class="lk noprint" href="#npcs" aria-label="Link to this section">#</a></h2><div class="body"><p>These are the people the party will meet, as they appear in public. Their secrets are in the DM guide.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1561,7 +578,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Inspector Mass Effect</td>
-<td>The Goon commander who led the raid</td>
+<td>The Goon inspector who led the raid</td>
 </tr>
 <tr>
 <td>Marcus Ennis</td>
@@ -1608,7 +625,7 @@ section>h2:hover .lk{opacity:1}
 <td>A federal agent who hunts "unexplained phenomena"</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="campaign-structure"><h2><span class="num">10</span>Campaign structure<a class="lk noprint" href="#campaign-structure" aria-label="Link to this section">#</a></h2><div class="body"><p>The campaign runs in three acts over about 15 sessions, taking characters from level 3 to level 12.</p>
+</table></div></div></section><section id="campaign-structure"><h2><span class="num">05</span>Campaign structure<a class="lk noprint" href="#campaign-structure" aria-label="Link to this section">#</a></h2><div class="body"><p>The campaign runs in three acts over about 15 sessions, taking characters from level 3 to level 12.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1640,264 +657,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>How it ends is up to the party: they can restore the future they came from, rewrite it entirely, or create something new.</p></div></section><section id="enemy-stat-blocks"><h2><span class="num">11</span>Enemy stat blocks<a class="lk noprint" href="#enemy-stat-blocks" aria-label="Link to this section">#</a></h2><div class="body"><p>Enemy stats are on the Bestiary page.</p></div></section><section id="maps"><h2><span class="num">12</span>Maps<a class="lk noprint" href="#maps" aria-label="Link to this section">#</a></h2><div class="body"><p>Most scenes in the campaign have a ready-made battle map, and many of them are free or pay-what-you-want. The best free source for this campaign is 2-Minute Tabletop, which has a greenhouse, cyberpunk apartments, a secret research facility and modern street tiles.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Scene</th>
-<th>Map</th>
-<th>Price</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Session 1: 20XX safehouse raid</td>
-<td><a target="_blank" rel="noopener" href="https://2minutetabletop.com/product/cyberpunk-apartments/">Cyberpunk Apartments</a> (6 maps, 2-Minute Tabletop)</td>
-<td>Free / PWYW</td>
-</tr>
-<tr>
-<td>Session 1: 20XX safehouse raid (premium)</td>
-<td><a target="_blank" rel="noopener" href="https://marketplace.roll20.net/browse/set/21861/netrunner-safehouse-battlemap">Netrunner Safehouse</a> (Miska's Maps, Roll20)</td>
-<td>Paid</td>
-</tr>
-<tr>
-<td>Session 1: landing in the conservatory</td>
-<td><a target="_blank" rel="noopener" href="https://2minutetabletop.com/greenhouse-battle-map/">Greenhouse battle map</a> (18x24, 2-Minute Tabletop)</td>
-<td>Free / PWYW</td>
-</tr>
-<tr>
-<td>Session 1: alternate conservatory</td>
-<td><a target="_blank" rel="noopener" href="https://nicsatlas.itch.io/the-botanist-greenhouse">Botanist Greenhouse 32x48</a> (Nic's Atlas, itch.io)</td>
-<td>Name your price</td>
-</tr>
-<tr>
-<td>Act 1: street chases and fights</td>
-<td><a target="_blank" rel="noopener" href="https://2minutetabletop.com/cyberpunk-apartment-battle-maps/">Modern street tiles and cyberpunk street assets</a> (2-Minute Tabletop)</td>
-<td>Free / PWYW</td>
-</tr>
-<tr>
-<td>Session 3: Vinnie's warehouse</td>
-<td><a target="_blank" rel="noopener" href="https://marketplace.roll20.net/browse/set/6136/modern-warehouse-battlemap">Modern warehouse battlemap</a> (Pluto City Maps, 3 floors)</td>
-<td>Paid</td>
-</tr>
-<tr>
-<td>Clock shop / Detective office</td>
-<td><a target="_blank" rel="noopener" href="https://dreadmaps.itch.io/detective-agency">Detective Agency</a> (Dread Maps, 20x20, day and night)</td>
-<td>itch.io</td>
-</tr>
-<tr>
-<td>Session 5: Ennis &amp; Corr offices</td>
-<td><a target="_blank" rel="noopener" href="https://marketplace.roll20.net/browse/set/20162/corporate-office-noir-battlemaps">Corporate office noir battlemaps</a> (lobby, open plan, executive floor)</td>
-<td>Paid</td>
-</tr>
-<tr>
-<td>Server farm, physics lab</td>
-<td><a target="_blank" rel="noopener" href="https://2minutetabletop.com/?p=879899">Secret Research Facility</a> (2-Minute Tabletop)</td>
-<td>Free / PWYW</td>
-</tr>
-<tr>
-<td>Many urban scenes</td>
-<td><a target="_blank" rel="noopener" href="https://sagaillustrates.itch.io/map-pack2">Modern Urban Map Pack 2</a> (12 hand-drawn modern locations, includes a warehouse)</td>
-<td>itch.io</td>
-</tr>
-<tr>
-<td>Free cyberpunk extras (hospital, train station, night market, interrogation warehouse)</td>
-<td><a target="_blank" rel="noopener" href="https://www.patreon.com/Dice_Chronicles/sitemap">Dice Chronicles free maps</a> (Patreon, free posts)</td>
-<td>Free</td>
-</tr>
-<tr>
-<td>A big industrial set for Act 3</td>
-<td><a target="_blank" rel="noopener" href="https://marketplace.roll20.net/browse/set/36264/battle-terrains-industrial-buildings-maps">Battle Terrains: Industrial Buildings</a> (25 maps, 50x50)</td>
-<td>Paid</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="maps-tips">Tips</h3>
-<ul>
-<li><strong>City map.</strong> For Halden Bay, you can use a real city's 2003 satellite photos from Google Earth's historical imagery, or draw one in a free tool like Inkarnate. Mark the Conservatory, the clock shop, Ennis &amp; Corr, the Courier and the motel.</li>
-<li><strong>Making your own maps.</strong> Dungeondraft and Dungeon Alchemist (both paid) can build any 2003 interior quickly, and 2-Minute Tabletop's apartment pack includes Dungeondraft assets.</li>
-<li><strong>Showing bleed zones.</strong> In your virtual tabletop, lay a second, older map over the modern one at half opacity, and you instantly get two eras overlapping.</li>
-<li><strong>Chases.</strong> These work better in the theater of the mind, using the DMG's chase complications instead of a map.</li>
-</ul></div></section><section id="random-tables-and-extras"><h2><span class="num">13</span>Random tables and extras<a class="lk noprint" href="#random-tables-and-extras" aria-label="Link to this section">#</a></h2><div class="body"><p>Roll on these whenever the table goes quiet. The checklist after them covers the things a time-travel campaign usually forgets.</p>
-<h3 id="random-tables-and-extras-d20-anomalies">d20 anomalies</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>d20</th>
-<th>Anomaly</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Every clock in the room reads 4:14 and won't change</td>
-</tr>
-<tr>
-<td>2</td>
-<td>A PC's reflection moves a half-second late</td>
-</tr>
-<tr>
-<td>3</td>
-<td>A payphone rings; the caller is a PC, from tomorrow, saying "don't open it"</td>
-</tr>
-<tr>
-<td>4</td>
-<td>It snows indoors for 10 seconds; the snow is ash</td>
-</tr>
-<tr>
-<td>5</td>
-<td>A stranger hands a PC a 20XX E-Corp subscription card with the PC's name on it</td>
-</tr>
-<tr>
-<td>6</td>
-<td>A newspaper headline changes while they read it</td>
-</tr>
-<tr>
-<td>7</td>
-<td>A 1950s car idles at the curb, engine running, no driver</td>
-</tr>
-<tr>
-<td>8</td>
-<td>All TVs in sight show the same news anchor, who looks at the party</td>
-</tr>
-<tr>
-<td>9</td>
-<td>A dog barks in a voice the party recognizes as the Curator's</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Raptor-coyote tracks across fresh concrete</td>
-</tr>
-<tr>
-<td>11</td>
-<td>A déjà vu loop of the last 60 seconds (Wis save DC 13 to notice)</td>
-</tr>
-<tr>
-<td>12</td>
-<td>A child's drawing on a wall shows the Inkwell, perfectly</td>
-</tr>
-<tr>
-<td>13</td>
-<td>Neon pigeons roost on a power line</td>
-</tr>
-<tr>
-<td>14</td>
-<td>A building's sign flickers between "Ennis &amp; Corr" and "E-CORP"</td>
-</tr>
-<tr>
-<td>15</td>
-<td>One PC smells their 20XX home for a moment (advantage on their next Wis save)</td>
-</tr>
-<tr>
-<td>16</td>
-<td>Gravity weakens in a 30-ft area for 1 minute (jumps are tripled)</td>
-</tr>
-<tr>
-<td>17</td>
-<td>A Stitcher is watching; Perception DC 16 to spot them</td>
-</tr>
-<tr>
-<td>18</td>
-<td>A man in 1890s clothing asks the way to the ferry that sank in 1906</td>
-</tr>
-<tr>
-<td>19</td>
-<td>The Orb warms; one PC sees a 3-second vision of the future</td>
-</tr>
-<tr>
-<td>20</td>
-<td>A bleed zone opens: roll for an anomaly encounter</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="random-tables-and-extras-d12-2003-flavor">d12 2003 flavor</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>d12</th>
-<th>Flavor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Someone's ringtone is a polyphonic pop song, played loudly</td>
-</tr>
-<tr>
-<td>2</td>
-<td>A coworker asks if they've been "on the MSN"</td>
-</tr>
-<tr>
-<td>3</td>
-<td>A Blockbuster late fee is someone's biggest worry</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Dial-up screeching from an apartment window</td>
-</tr>
-<tr>
-<td>5</td>
-<td>A man assures them flip phones are the peak of technology</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Airport-style security has just arrived at government buildings</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Someone is burning a mix CD for a crush</td>
-</tr>
-<tr>
-<td>8</td>
-<td>News of the war in Iraq plays on every bar TV</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Cash is king: nobody takes cards at the taco truck</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Directions are on a printed MapQuest sheet</td>
-</tr>
-<tr>
-<td>11</td>
-<td>A teenager has a pager on their belt for no reason</td>
-</tr>
-<tr>
-<td>12</td>
-<td>A digital camera has 3 megapixels and the owner is very proud</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="random-tables-and-extras-things-you-might-not-have-thought-of">Things you might not have thought of</h3>
-<ul>
-<li><strong>No smartphones.</strong> No GPS in pockets, no instant search, no photos to share. A 20XX PC reaching for a phone that doesn't exist is great roleplay.</li>
-<li><strong>Identity is paper.</strong> Without a birth certificate and Social Security number, you can't rent, work or open a bank account. Make the fake ID quest real.</li>
-<li><strong>Cash and records.</strong> Depositing more than $10,000 in cash triggers a federal report, so laundering money can become a subplot of its own.</li>
-<li><strong>Medical care.</strong> Hospitals report gunshot wounds to police. The party needs an Underground Medic PC, a nanite injector, or a veterinarian who asks no questions.</li>
-<li><strong>Language drift.</strong> Give the players some 20XX slang, like "subbed," "tiered" and "harvested." Using it in public takes a Deception check to cover.</li>
-<li><strong>Health.</strong> Bodies from 20XX have no immunity to some 2003 viruses, and 2003 food tastes impossibly real to them.</li>
-<li><strong>Grief.</strong> The people they love in 20XX may not exist in the future they create. Ask each player what their character would be willing to sacrifice.</li>
-<li><strong>Meeting your own ancestors.</strong> If a PC's grandparent lives in Halden Bay, make it a session.</li>
-<li><strong>Found family.</strong> These strangers only have each other in 2003. Give them quiet scenes to become a crew; that's the emotional core of the campaign.</li>
-<li><strong>Milestone rewards.</strong> Give a story item at each level, like the first fake ID, the safehouse key or the Inkwell's Nib.</li>
-</ul>
-<h3 id="random-tables-and-extras-handouts-to-make">Handouts to make</h3>
-<ul>
-<li><strong>The dossier.</strong> A battered folder holding one page per character full of flattering lies, the mission objectives, and two encrypted pages that get decoded in sessions 2 and 4.</li>
-<li><strong>The Mission Fund sheet.</strong> A ledger the players fill in themselves.</li>
-<li><strong>The Paradox gauge.</strong> A track from 0 to 10 with a token on it, placed where everyone can see.</li>
-<li><strong>The Ripple Ledger.</strong> One index card for each change to history, flipped over at the end of each arc.</li>
-<li><strong>Halden Courier front pages.</strong> Mock front pages from the campaign's fictional newspaper, which change as the party acts.</li>
-<li><strong>A 2003 playlist</strong> for atmosphere, built from songs on that summer's charts.</li>
-</ul>
-<h3 id="random-tables-and-extras-sources">Sources</h3>
-<ul>
-<li><a target="_blank" rel="noopener" href="https://dnd5e.wikidot.com/firearms">Firearms, Dungeon Master's Guide (Wikidot)</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.kassoon.com/dnd/2024/firearms-explosives">Firearms and explosives, 2024 rules (Kassoon)</a></li>
-<li><a target="_blank" rel="noopener" href="https://dotesports.com/dnd/news/dnd-5e-how-firearms-work-in-5e">How firearms work in 5e (Dot Esports)</a></li>
-<li>The map sources are linked in the Maps table above.</li>
-</ul></div></section></div>
+<p>How it ends is up to the party: they can restore the future they came from, rewrite it entirely, or create something new.</p></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
 </div>

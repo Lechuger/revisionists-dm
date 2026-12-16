@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-title" content="Revisionists DM">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Revisionists: Story, secrets and reserved powers</title>
-<meta name="claude:search" content="Story, secrets and reserved powers: a page of The Revisionists, a time-travel tabletop RPG campaign. The hidden story, the two DM-only powers (the speedster and Rewind), and advice for running powers. Searchable reference with a contents sidebar and a dice roller.">
+<title>The Revisionists: DM-only powers and power notes</title>
+<meta name="claude:search" content="DM-only powers and power notes: a page of The Revisionists, a time-travel tabletop RPG campaign. The DM-only powers (the speedster, Rewind and Time energy), their twists, and notes for running Awakening, Fusion and regeneration. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -178,251 +181,34 @@ section>h2:hover .lk{opacity:1}
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
-<div class="mbar noprint"><button class="btn icon" id="menu" aria-label="Open contents"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button><span class="t">Story and secrets</span><button class="btn" id="msearch">Search</button></div>
+<div class="mbar noprint"><button class="btn icon" id="menu" aria-label="Open contents"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button><span class="t">DM-only powers</span><button class="btn" id="msearch">Search</button></div>
 <div class="app">
 <aside>
-  <div class="brand"><h1>Story and secrets</h1><span class="badge dm">DM only</span></div>
-  <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="Player%20Guide.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="index.html">DM guide</option><option value="Campaign%20Bible.html">Campaign bible</option><option value="03%20Story%20and%20secrets.html" selected>Story and secrets</option><option value="11%20NPC%20roster.html">NPC roster</option><option value="12%20Adventure%20guide.html">Adventure guide</option><option value="13%20Bestiary.html">Bestiary</option><option value="14%20Maps%20tables%20and%20handouts.html">Maps and handouts</option><option value="Character%20Sheet.html">Character sheet</option></select></div>
+  <div class="brand"><h1>DM-only powers</h1><span class="badge dm">DM only</span></div>
+  <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="Player%20Guide.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="index.html">DM guide</option><option value="Campaign%20Bible.html">Campaign bible</option><option value="03%20DM-only%20powers.html" selected>DM-only powers</option><option value="11%20NPC%20roster.html">NPC roster</option><option value="12%20Adventure%20guide.html">Adventure guide</option><option value="13%20Bestiary.html">Bestiary</option><option value="14%20Maps%20tables%20and%20handouts.html">Maps and handouts</option><option value="Character%20Sheet.html">Character sheet</option><option value="Wiki.html">Lore wiki</option></select></div>
   <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
   <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
-  <nav id="nav"><div class="grp"><a href="#the-true-timeline"><span>The true timeline</span><span class="n"></span></a></div><div class="grp"><a href="#secrets-and-the-clues-that-reveal-them"><span>Secrets and the clues that reveal them</span><span class="n"></span></a></div><div class="grp"><a href="#the-curator-and-the-editor-twist-options"><span>The Curator and the Editor: twist options</span><span class="n"></span></a><div class="subs"><a href="#the-curator-and-the-editor-twist-options-who-is-the-curator">Who is the Curator?</a><a href="#the-curator-and-the-editor-twist-options-who-is-the-editor">Who is the Editor?</a><a href="#the-curator-and-the-editor-twist-options-who-sold-out-the-safehouse">Who sold out the safehouse?</a></div></div><div class="grp"><a href="#dm-only-power-the-speedster"><span>DM-only power: the speedster</span><span class="n"></span></a><div class="subs"><a href="#dm-only-power-the-speedster-twist-options">Twist options</a><a href="#dm-only-power-the-speedster-tiers">Tiers</a><a href="#dm-only-power-the-speedster-ruling-speedster-moves">Ruling speedster moves</a><a href="#dm-only-power-the-speedster-costs-and-drawback">Costs and drawback</a><a href="#dm-only-power-the-speedster-if-you-give-it-to-a-pc">If you give it to a PC</a></div></div><div class="grp"><a href="#dm-only-power-rewind"><span>DM-only power: Rewind</span><span class="n"></span></a><div class="subs"><a href="#dm-only-power-rewind-twist-options">Twist options</a><a href="#dm-only-power-rewind-tiers">Tiers</a></div></div><div class="grp"><a href="#dm-notes-powers"><span>DM notes: powers</span><span class="n"></span></a><div class="subs"><a href="#dm-notes-powers-dormant-powers-tier-0">Dormant powers (Tier 0)</a><a href="#dm-notes-powers-fusion">Fusion</a><a href="#dm-notes-powers-fusion-twist-options">Fusion twist options</a><a href="#dm-notes-powers-healing-factor-regeneration">Healing factor: regeneration</a></div></div></nav>
+  <nav id="nav"><div class="grp"><a href="#three-secret-powers"><span>Three secret powers</span><span class="n"></span></a><div class="subs"><a href="#three-secret-powers-if-you-give-one-to-a-pc">If you give one to a PC</a></div></div><div class="grp"><a href="#speedster"><span>Speedster</span><span class="n"></span></a><div class="subs"><a href="#speedster-tiers-in-detail">Tiers in detail</a><a href="#speedster-twist-options">Twist options</a><a href="#speedster-ruling-speedster-moves">Ruling speedster moves</a><a href="#speedster-costs">Costs</a></div></div><div class="grp"><a href="#rewind"><span>Rewind</span><span class="n"></span></a><div class="subs"><a href="#rewind-tiers-in-detail">Tiers in detail</a><a href="#rewind-twist-options">Twist options</a></div></div><div class="grp"><a href="#time-energy"><span>Time energy</span><span class="n"></span></a><div class="subs"><a href="#time-energy-tiers-in-detail">Tiers in detail</a></div></div><div class="grp"><a href="#dm-notes-powers"><span>DM notes: powers</span><span class="n"></span></a><div class="subs"><a href="#dm-notes-powers-awakening">Awakening</a><a href="#dm-notes-powers-fusion">Fusion</a><a href="#dm-notes-powers-fusion-twist-options">Fusion twist options</a><a href="#dm-notes-powers-healing-factor-regeneration">Healing factor: regeneration</a></div></div></nav>
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Story, secrets and reserved powers</h2><p>The hidden story, the two DM-only powers (the speedster and Rewind), and advice for running powers.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="the-true-timeline"><h2><span class="num">01</span>The true timeline<a class="lk noprint" href="#the-true-timeline" aria-label="Link to this section">#</a></h2><div class="body"><p>E-Corp exists because the Continuity Office made sure it would. Everything hinges on a single night, October 31, 2003, when the Stitchers take Tom Okafor before his story can be published. Keep this page away from the players.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>When</th>
-<th>What really happened</th>
-<th>Who knows</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>20XX (early)</td>
-<td>Continuity engineer Wren Halloway builds the Inkwell prototype</td>
-<td>Wren, the Editor</td>
-</tr>
-<tr>
-<td>20XX (early)</td>
-<td>Wren sees what the Office does with it, steals the Inkwell and jumps to 1972</td>
-<td>Wren, the Editor</td>
-</tr>
-<tr>
-<td>1972</td>
-<td>Wren arrives, takes the name Penny Ashdown, splits the Inkwell into parts and hides them. She files a cryptic patent for a "chronometric inkwell"</td>
-<td>Wren</td>
-</tr>
-<tr>
-<td>1974</td>
-<td>Wren builds a museum-grade clock with the Inkwell's Anchor (the component that tells it where "home" is) inside, and donates it</td>
-<td>Wren</td>
-</tr>
-<tr>
-<td>1998</td>
-<td>The Editor sends Gordon Thorne back. He builds a fortune from future knowledge</td>
-<td>Thorne, the Editor</td>
-</tr>
-<tr>
-<td>2001</td>
-<td>Thorne shows Delia Corr her own future. She joins willingly</td>
-<td>Thorne, Delia</td>
-</tr>
-<tr>
-<td>2002</td>
-<td>Marcus Ennis and Delia Corr found Ennis &amp; Corr. Delia starts Harvest in secret</td>
-<td>Delia, Thorne</td>
-</tr>
-<tr>
-<td>Spring 2003</td>
-<td>QA engineer Tom Okafor finds Harvest secretly recording users. He burns a copy to CD-R</td>
-<td>Tom</td>
-</tr>
-<tr>
-<td>Jun 13, 2003</td>
-<td>The party lands (also: Sgt. Drake IceMan, across campus)</td>
-<td>Nobody, yet</td>
-</tr>
-<tr>
-<td>Oct 31, 2003</td>
-<td>Original history: Stitchers archive Tom, throwing him decades forward. April O'Neal's story never runs</td>
-<td>Thorne, the Editor</td>
-</tr>
-<tr>
-<td>2004</td>
-<td>Harvest launches. Marcus is pushed out; the company is renamed around Delia</td>
-<td>Public</td>
-</tr>
-<tr>
-<td>2020s</td>
-<td>The Debt Winters; E-Corp's Stability Contracts begin</td>
-<td>Public</td>
-</tr>
-<tr>
-<td>20XX</td>
-<td>Old Tom, now the Curator, founds the Revisionists and steals the Orb</td>
-<td>The Curator</td>
-</tr>
-<tr>
-<td>Raid night</td>
-<td>The Curator sends the party; the Goons breach; the Orb cracks</td>
-<td>Everyone</td>
-</tr>
-</tbody>
-</table></div>
-<p>Tom was 26 when he landed in the future, and he lived another 44 years there. That's how the Curator knows 2003 so well: he lived it, and he's spent decades rehearsing his return.</p></div></section><section id="secrets-and-the-clues-that-reveal-them"><h2><span class="num">02</span>Secrets and the clues that reveal them<a class="lk noprint" href="#secrets-and-the-clues-that-reveal-them" aria-label="Link to this section">#</a></h2><div class="body"><p>Every secret has three clues planted in different places, so the party can miss two of them and still find the truth. Plant each clue in the session listed, and if the party goes somewhere else, move the clue there.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Secret</th>
-<th>Clue 1</th>
-<th>Clue 2</th>
-<th>Clue 3</th>
-<th>Reveal by</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The party was chosen for being unimportant</td>
-<td>ARCHIVE glitches and reads a line: "subject historical weight: negligible"</td>
-<td>Mass Effect sneers: "He sent nobodies"</td>
-<td>The pod logs list the Curator's selection criteria</td>
-<td>Session 10</td>
-</tr>
-<tr>
-<td>20XX history of 2003 is propaganda</td>
-<td>A "famous" 2003 fact a PC remembers turns out wrong</td>
-<td>Fox Mullins has never heard of a "Founder Corr"</td>
-<td>Wren laughs at the official story</td>
-<td>Session 3</td>
-</tr>
-<tr>
-<td>Stitchers are already in 2003</td>
-<td>A man at the Conservatory wears a watch with no numbers</td>
-<td>The same stranger appears in two places at once</td>
-<td>A dead Stitcher's tether</td>
-<td>Session 4</td>
-</tr>
-<tr>
-<td>Thorne is a Stitcher</td>
-<td>He knows a PC's 20XX name</td>
-<td>His 1998 photo shows him exactly the same age</td>
-<td>His safe holds a Continuity relay</td>
-<td>Session 7</td>
-</tr>
-<tr>
-<td>Delia was recruited from the future</td>
-<td>She uses the word "subbed"</td>
-<td>Her journal predicts events days early</td>
-<td>Thorne calls her "Founder"</td>
-<td>Session 7 or 8</td>
-</tr>
-<tr>
-<td>Wren is from 20XX</td>
-<td>Her shop has a 20XX power cell as a paperweight</td>
-<td>She uses Goon rank names</td>
-<td>The 1972 patent's diagrams match the Orb</td>
-<td>Session 3</td>
-</tr>
-<tr>
-<td>The Orb has one spark left</td>
-<td>It warms near Wren's shop</td>
-<td>A PC dreams of it whispering</td>
-<td>Wren confirms it</td>
-<td>Session 3</td>
-</tr>
-<tr>
-<td>Drake's family only exists if E-Corp rises</td>
-<td>He mentions a daughter born in 20XX</td>
-<td>He panics when the party talks of stopping E-Corp</td>
-<td>His locket photo flickers during a Ripple</td>
-<td>Session 9</td>
-</tr>
-<tr>
-<td>The Curator is Tom</td>
-<td>Tom hums the same tune as the Curator</td>
-<td>Tom says the Curator's catchphrase, "my dear"</td>
-<td>Tom's CD-R is labeled in the Curator's handwriting</td>
-<td>Session 12</td>
-</tr>
-<tr>
-<td>The Editor's identity</td>
-<td>Red ink notes</td>
-<td>See the options below</td>
-<td>The Ink Room</td>
-<td>Session 14</td>
-</tr>
-</tbody>
-</table></div></div></section><section id="the-curator-and-the-editor-twist-options"><h2><span class="num">03</span>The Curator and the Editor: twist options<a class="lk noprint" href="#the-curator-and-the-editor-twist-options" aria-label="Link to this section">#</a></h2><div class="body"><p>Before session 1, choose one option for each question below and start seeding its clues. The recommended choices fit together best, but every combination works.</p>
-<h3 id="the-curator-and-the-editor-twist-options-who-is-the-curator">Who is the Curator?</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Option</th>
-<th>The truth</th>
-<th>Best for</th>
-<th>Payoff</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Old Tom (recommended)</strong></td>
-<td>The whistleblower, archived in 2003, grown old in 20XX</td>
-<td>A story about saving one man to save the world</td>
-<td>On Oct 31 the party holds the Curator's past in their hands</td>
-</tr>
-<tr>
-<td>Controlled opposition</td>
-<td>An E-Corp executive testing how resistance would form</td>
-<td>Paranoid, twisty tables</td>
-<td>The party was a lab experiment; now they can turn it on E-Corp</td>
-</tr>
-<tr>
-<td>Future PC</td>
-<td>One of the player characters, decades older</td>
-<td>Emotional, character-focused tables</td>
-<td>That player chooses whether to become him</td>
-</tr>
-<tr>
-<td>He called the raid</td>
-<td>He tipped off the Goons so the jump looked like an accident</td>
-<td>Dark, morally grey tables</td>
-<td>He sacrificed his cell to keep the party hidden</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="the-curator-and-the-editor-twist-options-who-is-the-editor">Who is the Editor?</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Option</th>
-<th>The truth</th>
-<th>Why it hurts</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Delia Corr, older (recommended)</strong></td>
-<td>The Editor is Delia in 20XX, guiding her own rise</td>
-<td>Stopping young Delia may erase the Editor, if the party is willing to go that far</td>
-</tr>
-<tr>
-<td>Wren's former partner</td>
-<td>The engineer Wren left behind, hunting her through time</td>
-<td>Wren's past brought this on the party</td>
-</tr>
-<tr>
-<td>Marcus's daughter</td>
-<td>Born 2011, she exists only if E-Corp rises</td>
-<td>Saving the world means erasing her</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="the-curator-and-the-editor-twist-options-who-sold-out-the-safehouse">Who sold out the safehouse?</h3>
-<p>Choose one. It could be a Revisionist cell member with a sick child and a MedCare debt they couldn't pay. It could be ARCHIVE, whose code was quietly compromised. Or, if you chose the twist where the Curator called the raid, there's no traitor at all: he did it himself.</p></div></section><section id="dm-only-power-the-speedster"><h2><span class="num">04</span>DM-only power: the speedster<a class="lk noprint" href="#dm-only-power-the-speedster" aria-label="Link to this section">#</a></h2><div class="body"><p>The speedster isn't on the players' power list. Hold it back for a twist, and only give it to a player character if you decide to. It uses the same four tiers as every other power.</p>
-<h3 id="dm-only-power-the-speedster-twist-options">Twist options</h3>
+  <div class="intro"><h2>The Revisionists: DM-only powers and power notes</h2><p>The DM-only powers (the speedster, Rewind and Time energy), their twists, and notes for running Awakening, Fusion and regeneration.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="three-secret-powers"><h2><span class="num">01</span>Three secret powers<a class="lk noprint" href="#three-secret-powers" aria-label="Link to this section">#</a></h2><div class="body"><p>Three powers never appear on the players' list: the speedster, Rewind and Time energy. Hold them back for twists, and only give one to a player character if you decide to. They're built exactly like the powers on the Superpowers page, with a type, a trigger, a main check, a suggested weakness and three tiers ending in an Overdrive, so a character can buy and raise them with picks like any other power.</p>
+<p>The true story, the clue trail and the twist options for the Curator and the Editor are in the DM guide (the DM lore bible).</p>
+<h3 id="three-secret-powers-if-you-give-one-to-a-pc">If you give one to a PC</h3>
+<p>Tell that player privately, and let the first time the power wakes be the reveal at the table. The character sheet doesn't list these powers. To give one to a character, choose "Other (granted by DM)" in the sheet's power box and type in the power's name and tiers.</p></div></section><section id="speedster"><h2><span class="num">02</span>Speedster<a class="lk noprint" href="#speedster" aria-label="Link to this section">#</a></h2><div class="body"><p>The character moves faster than anyone alive, and at full strength fast enough to step outside time for a few heartbeats.</p>
+<h3 id="speedster-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Type:</strong> Passive. It's always on.</li>
+<li><strong>Trigger (wakes it up):</strong> Someone you love is about to die and you're too far away.</li>
+<li><strong>Main check:</strong> Dex (Acrobatics)</li>
+<li><strong>Suggested weakness:</strong> Ravenous hunger. You eat four times as much as a normal person, and each skipped meal costs you 1 level of exhaustion.</li>
+<li><strong>Tier 1.</strong> Your walking speed rises by 15 ft, you can Dash as a bonus action, and you add your power ability modifier to initiative. Crowds and debris aren't difficult terrain for you.</li>
+<li><strong>Tier 2.</strong> As a bonus action, you can make one extra weapon attack or take the Disengage, Help, Hide or Use Object action, and opportunity attacks against you have disadvantage until your next turn. Proficiency bonus times per long rest, as a reaction, you gain +5 AC against one firearm attack.</li>
+<li><strong>Tier 3.</strong> You can run up walls and across water as long as you keep moving. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): Time Dilation: you take two full turns in a row, and enemies can't take reactions. It ends early if you attack a creature that isn't surprised (that attack has advantage).</li>
+</ul>
+<p>The first time it wakes, the character crosses up to 120 ft in an instant and can take one action on arrival.</p>
+<h3 id="speedster-twist-options">Twist options</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -434,7 +220,7 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td><strong>Tom runs</strong></td>
-<td>The party's arrival Chrono-touched young Tom. On October 31 his dormant speed surges, and that's how he "vanishes": he outruns the Stitchers into a bleed zone</td>
+<td>The party's arrival Chrono-touched young Tom. On October 31 his sleeping speed wakes, and that's how he "vanishes": he outruns the Stitchers into a bleed zone</td>
 <td>Session 12</td>
 </tr>
 <tr>
@@ -449,7 +235,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td><strong>A PC's power was misread</strong></td>
-<td>A PC's dormant power was never what they thought; at the Fracture, it surges as speed</td>
+<td>A PC's power was never what they thought; at the Fracture, it wakes as speed</td>
 <td>Session 13</td>
 </tr>
 <tr>
@@ -459,34 +245,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<h3 id="dm-only-power-the-speedster-tiers">Tiers</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Tier</th>
-<th>Ability</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0: Dormant</td>
-<td><strong>Trigger:</strong> someone the character loves is about to die and they're too far away. On a surge, they cross up to 120 ft instantly and can take one action on arrival</td>
-</tr>
-<tr>
-<td>1: Quick</td>
-<td>+15 ft walking speed. Dash as a bonus action. Add the power ability modifier to initiative. Crowds and debris aren't difficult terrain</td>
-</tr>
-<tr>
-<td>2: Blur</td>
-<td>Bonus action: one extra Attack (one weapon), Dash, Disengage, Help, Hide or Use Object; opportunity attacks against them have disadvantage until their next turn. Or, as a reaction, +5 AC against one firearm attack</td>
-</tr>
-<tr>
-<td>3: Time Dilation</td>
-<td>Two full turns in a row; enemies can't react. Ends early if they attack a creature that isn't surprised (that attack has advantage). +1 Paradox, +1 exhaustion</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="dm-only-power-the-speedster-ruling-speedster-moves">Ruling speedster moves</h3>
+<h3 id="speedster-ruling-speedster-moves">Ruling speedster moves</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -509,11 +268,11 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Dodging a bullet</td>
-<td>Tier 2 use as a reaction: +5 AC against one firearm attack</td>
+<td>Tier 2 reaction (proficiency bonus times per long rest): +5 AC against one firearm attack</td>
 </tr>
 <tr>
 <td>Running up a wall or across water</td>
-<td>Dash first; Dex (Athletics) DC 15; end on solid ground or fall</td>
+<td>Free at Tier 3. Before that: Dash first, then Dex (Athletics) DC 15, and end on solid ground or fall</td>
 </tr>
 <tr>
 <td>Speed-reading files</td>
@@ -524,8 +283,8 @@ section>h2:hover .lk{opacity:1}
 <td>Dex (Sleight of Hand) with advantage vs their Str (Athletics)</td>
 </tr>
 <tr>
-<td>Vibrating through a wall (Tier 3)</td>
-<td>Con save DC 15 per 5 ft of wall; fail = 2d10 force, stuck halfway</td>
+<td>Vibrating through a wall (Tier 3 only)</td>
+<td>Con save DC 15 per 5 ft of wall; on a fail, 2d10 force and stuck halfway</td>
 </tr>
 <tr>
 <td>Foot chases</td>
@@ -541,14 +300,23 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<h3 id="dm-only-power-the-speedster-costs-and-drawback">Costs and drawback</h3>
+<h3 id="speedster-costs">Costs</h3>
 <ul>
-<li><strong>Drawback:</strong> the speedster is ravenously hungry. They eat four times as much as a normal person, and every skipped meal costs them 1 level of exhaustion.</li>
 <li>They wear through a pair of shoes every session, at about $60 a pair.</li>
-<li>Cameras catch them as a blur, so using the power in public risks a news story and adds 1 Paradox.</li>
+<li>Cameras catch them as a blur. Using the power in public counts as being seen (see Heat on the <em>Money, heists and downtime</em> page), and footage of a blur that outruns a car is exactly the kind of record that makes the news.</li>
+</ul></div></section><section id="rewind"><h2><span class="num">03</span>Rewind<a class="lk noprint" href="#rewind" aria-label="Link to this section">#</a></h2><div class="body"><p>The character can pull the last few seconds back and play them again. It's the rarest power in the campaign, and the one the Continuity Office fears most.</p>
+<h3 id="rewind-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
+<li><strong>Trigger (wakes it up):</strong> An ally dies in front of you.</li>
+<li><strong>Main check:</strong> Wis saves, to keep your memories of a loop</li>
+<li><strong>Suggested weakness:</strong> You remember timelines that no longer exist, and sometimes call people by names they had in another version of events.</li>
+<li><strong>Tier 1.</strong> You always know whether anything around you changed in the last day.</li>
+<li><strong>Tier 2.</strong> Proficiency bonus times per long rest, as a reaction, you rewind the last 6 seconds: one creature rerolls one roll. Each use adds 1 Paradox, because it rewrites those seconds for everyone.</li>
+<li><strong>Tier 3.</strong> Overdrive (once per long rest; +1 Paradox and +1 exhaustion): rewind a full round. Everyone redoes their last turn, and only you remember the first version.</li>
 </ul>
-<h3 id="dm-only-power-the-speedster-if-you-give-it-to-a-pc">If you give it to a PC</h3>
-<p>Tell that player privately, and let the first surge be the reveal at the table. The character sheet doesn't list the speedster or Rewind. To give one to a character, choose "Other (granted by DM)" in the sheet's power box and type in the power's name and tiers.</p></div></section><section id="dm-only-power-rewind"><h2><span class="num">05</span>DM-only power: Rewind<a class="lk noprint" href="#dm-only-power-rewind" aria-label="Link to this section">#</a></h2><div class="body"><h3 id="dm-only-power-rewind-twist-options">Twist options</h3>
+<p>The first time it wakes, the last 6 seconds rewind, and the ally who died is alive again with 1 HP.</p>
+<h3 id="rewind-twist-options">Twist options</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -575,7 +343,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td><strong>The Orb's spark</strong></td>
-<td>Using the Orb's last spark to rewind leaves one PC Chrono-touched with dormant Rewind</td>
+<td>Using the Orb's last spark to rewind leaves one PC Chrono-touched with Rewind, asleep until its trigger</td>
 <td>Whenever the spark is spent</td>
 </tr>
 <tr>
@@ -584,43 +352,21 @@ section>h2:hover .lk{opacity:1}
 <td>Session 10 or 12</td>
 </tr>
 </tbody>
-</table></div>
-<h3 id="dm-only-power-rewind-tiers">Tiers</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Tier</th>
-<th>Ability</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0: Dormant</td>
-<td><strong>Trigger:</strong> an ally dies in front of them. On a surge, the last 6 seconds rewind and that ally is alive, with 1 HP</td>
-</tr>
-<tr>
-<td>1: Awakened</td>
-<td>Know whether anything here changed in the last day</td>
-</tr>
-<tr>
-<td>2: Major</td>
-<td>Reaction: rewind 6 seconds; one creature rerolls one roll</td>
-</tr>
-<tr>
-<td>3: Overdrive</td>
-<td>Rewind a full round: everyone redoes their last turn. +2 Paradox total, +1 exhaustion</td>
-</tr>
-</tbody>
-</table></div>
+</table></div></div></section><section id="time-energy"><h2><span class="num">04</span>Time energy<a class="lk noprint" href="#time-energy" aria-label="Link to this section">#</a></h2><div class="body"><p>Time energy is a fifth kind of Energy control, alongside Absorption, Darkness, Electricity and Light. A character who has Energy control can only take it if you grant it. It's a good reward for a character who survives the Fracture, or a power for a Stitcher who has gone native.</p>
+<h3 id="time-energy-tiers-in-detail">Tiers in detail</h3>
 <ul>
-<li><strong>Main check:</strong> a Wis save, to hold on to memories of a loop.</li>
-<li><strong>Drawback:</strong> they remember timelines that no longer exist, and sometimes call people by names they had in another version of events.</li>
-<li><strong>Paradox cost:</strong> when a player character uses it, every Tier 2 use adds 1 Paradox, because it rewrites the last six seconds for everyone.</li>
-</ul></div></section><section id="dm-notes-powers"><h2><span class="num">06</span>DM notes: powers<a class="lk noprint" href="#dm-notes-powers" aria-label="Link to this section">#</a></h2><div class="body"><h3 id="dm-notes-powers-dormant-powers-tier-0">Dormant powers (Tier 0)</h3>
+<li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
+<li><strong>Trigger (wakes it up):</strong> Time breaks around you: a bleed zone opens, a loop resets, or the Orb flares.</li>
+<li><strong>Main check:</strong> Power save DC vs Wis</li>
+<li><strong>Suggested weakness:</strong> Clocks near you drift. Watches run fast, timers misfire, and anyone checking the time around you gets a different answer.</li>
+<li><strong>Tier 1.</strong> As an action, you slow a creature you can see within 60 ft. It makes a Wis save, and on a fail its speed is halved and it can't take reactions until the end of your next turn.</li>
+<li><strong>Tier 2.</strong> Proficiency bonus times per long rest, you can cast Haste or Slow (as 3rd-level spells).</li>
+<li><strong>Tier 3.</strong> You gain Speedster at Tier 1. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): Time Stop.</li>
+</ul></div></section><section id="dm-notes-powers"><h2><span class="num">05</span>DM notes: powers<a class="lk noprint" href="#dm-notes-powers" aria-label="Link to this section">#</a></h2><div class="body"><h3 id="dm-notes-powers-awakening">Awakening</h3>
 <ul>
-<li>You can let players choose a power they can't use yet, or keep it secret and reveal it with the first surge.</li>
-<li>Plan each first trigger. Most triggers are emergencies, so build one into an early session for every powered character. The chimera fight in session 1 works well.</li>
-<li>You decide when a power awakens. By default it's after three surges, but tying it to a story moment, like saving someone or a choice that defines the character, is more satisfying.</li>
+<li>You can let players choose a power they can't use yet, or keep it secret and reveal it the first time it fires.</li>
+<li>Plan each first trigger. Most triggers are emergencies, so build one into session 1 or 2 for every powered character. The chimera fight in session 1 works well.</li>
+<li>The first time the trigger happens, the power simply fires at Tier 1 for free, and from then on it's awake. If you want more drama, make that first surge public or a little too strong (+1 Heat).</li>
 </ul>
 <h3 id="dm-notes-powers-fusion">Fusion</h3>
 <ul>
